@@ -6,6 +6,7 @@
  * Confirmed Studio Element IDs:
  * - #countyFaqRepeater (comp-mvseipzo) — FAQ repeater
  * - #text65 (comp-mvsebxpk) — FAQ section heading ("Questions families ask")
+ * - #smsBondsmanBtn (comp-mvl645vm) — hero "Text 239-955-0178" button (link set in code)
  *
  * Element IDs for Brendan to confirm in Studio:
  * - Dynamic dataset ID: #dynamicDataset (or #countyDataset)
@@ -17,7 +18,8 @@ import wixLocationFrontend from 'wix-location-frontend';
 import wixSeoFrontend from 'wix-seo-frontend';
 import { generateCountyPage } from 'backend/county-generator';
 import { resolvePrimaryHeroH1 } from 'public/cityHeroHeadline';
-import { buildFloridaCountyDirectoryHtml, buildLocalLinksHtml } from 'public/floridaCountyDirectory';
+import { buildFloridaCountyDirectoryHtml, buildLocalLinksHtml, FLORIDA_CITY_PAGES } from 'public/floridaCountyDirectory';
+import { applyAaButtonFill, AA_BUTTONS } from 'public/aaButtonFill';
 import { applyLeeDowntownBooking, softenLeeCountyPage } from 'public/sanitizeLandingCopy';
 
 // Hero and about candidates from the classic county template. Studio Layers
@@ -260,26 +262,14 @@ export function bindFaqRepeaterItem($item, itemData) {
         }
     }
 
-    try {
-        const allTextNodes = $item('Text');
-        if (Array.isArray(allTextNodes) && allTextNodes.length > 0) {
-            if (!questionBound && allTextNodes[0]) {
-                allTextNodes[0].text = questionText;
-                questionBound = true;
-            }
-            if (!answerBound && allTextNodes.length > 1 && allTextNodes[1]) {
-                allTextNodes[1].text = answerText;
-                answerBound = true;
-            }
-            for (let i = 0; i < allTextNodes.length; i++) {
-                const current = String(allTextNodes[i].text || '').trim();
-                if (EDITOR_PLACEHOLDER_RE.test(current)) {
-                    allTextNodes[i].text = '';
-                    collapseNode(allTextNodes[i]);
-                }
-            }
-        }
-    } catch (e) { /* $item('Text') not supported in stub */ }
+    // No $item('Text') sweep here. A type selector is not limited to this item:
+    // it also returns repeated elements in other repeaters, and reading their
+    // template text ("Question", "Heading 6") then writing '' blanked every
+    // #leeAnswersRepeater card and the first FAQ card. #faqQuestion and
+    // #faqAnswer exist on the page, so only those ids are set.
+    if (!questionBound || !answerBound) {
+        console.warn('[County] FAQ repeater item ids missing', { questionBound, answerBound });
+    }
 }
 
 /**
@@ -343,6 +333,15 @@ export function buildCountyLocalBusinessSchema(countyItem) {
                     closes: '23:59'
                 }
             }
+        ],
+        sameAs: [
+            'https://www.facebook.com/ShamrockBail',
+            'https://www.instagram.com/shamrock_bail_bonds',
+            'https://www.youtube.com/@ShamrockBailBonds_FL',
+            'https://www.linkedin.com/company/shamrock-bail-bonds-llc',
+            'https://t.me/Shamrock_Bail_Bonds',
+            'https://www.tiktok.com/@shamrockbailbonds',
+            'https://www.yelp.com/biz/shamrock-bail-bonds-fort-myers'
         ]
     };
 }
@@ -581,6 +580,15 @@ export async function initCountyFaqSection($wFn = $w, dataApi = wixData, locApi 
             if (rendered) {
                 expandNode(heading);
                 expandNode(repeater);
+                // #dataset1 (bound to this repeater, county filter) can finish after
+                // this and empty the repeater on city/jail pages; put the FAQs back.
+                reapplyAfterDatasetBinding($wFn, repeater, () => {
+                    try {
+                        repeater.data = faqs.map((f) => Object.assign({}, f));
+                        expandNode(heading);
+                        expandNode(repeater);
+                    } catch (e) { /* noop */ }
+                }, ['#dataset1']);
             } else {
                 collapseNode(repeater);
                 collapseNode(heading);
@@ -790,6 +798,82 @@ export async function buildNeighborLinksHtml(item, dataApi = wixData) {
 }
 
 /**
+ * City and jail items have no neighborCounties of their own. Use the parent
+ * county (from the city page directory) and its neighbors, so a city page's
+ * "Nearby Florida counties" box lists real nearby county pages instead of all 67.
+ * @param {string} slug city or jail slug
+ * @param {any} dataApi
+ * @returns {Promise<string>} '<ul>...</ul>' or ''
+ */
+export async function buildParentCountyNeighborLinksHtml(slug, dataApi = wixData) {
+    const key = String(slug || '').trim().toLowerCase();
+    const page = FLORIDA_CITY_PAGES.filter((p) => p.slug === key)[0];
+    if (!page || !dataApi || typeof dataApi.query !== 'function') return '';
+    try {
+        const res = await dataApi.query(COUNTIES_COLLECTION).eq('countySlug', page.county).limit(1).find();
+        const parent = res && Array.isArray(res.items) ? res.items[0] : null;
+        if (!parent || !parent.countySlug || !parent.countyName) return '';
+        const own = `<li><a href="/florida-bail-bonds/${parent.countySlug}">${String(parent.countyName).replace(/[<>&"]/g, '')} County bail bonds</a></li>`;
+        const neighbors = await buildNeighborLinksHtml(parent, dataApi);
+        const inner = neighbors ? neighbors.replace(/^<ul>/, '').replace(/<\/ul>$/, '') : '';
+        return `<ul>${own}${inner}</ul>`;
+    } catch (e) {
+        return '';
+    }
+}
+
+/**
+ * Add a custom CSS class (global.css can only target elements by custom
+ * class; #comp-... selectors are rewritten by Wix and match nothing).
+ * @param {any} node
+ * @param {string} className
+ */
+export function addCustomClass(node, className) {
+    if (!node || !node.customClassList || typeof node.customClassList.add !== 'function') return false;
+    try { node.customClassList.add(className); return true; } catch (e) { return false; }
+}
+
+/** setTimeout that never keeps a Node test process alive. */
+function later(fn, ms) {
+    const t = setTimeout(fn, ms);
+    if (t && typeof t.unref === 'function') t.unref();
+    return t;
+}
+
+/**
+ * Elements that page code fills are also connected to datasets in Studio:
+ * #countyAboutText to the router dataset (jailPage.localAngle) and
+ * #countyFaqRepeater to #dataset1 (county filter, empty on city/jail pages).
+ * The dataset pass can land after page code (seen in SSR and the browser) and
+ * replace what code wrote. Re-apply once the dataset is ready, after its
+ * binding pass, when the element scrolls into view, and on short timers.
+ * applyFn must be idempotent.
+ * @param {Function} $wFn
+ * @param {any} element
+ * @param {Function} applyFn
+ * @param {string[]} [datasetSelectors]
+ */
+export function reapplyAfterDatasetBinding($wFn, element, applyFn, datasetSelectors = ['#dynamicDataset', '#countyDataset']) {
+    for (let i = 0; i < datasetSelectors.length; i++) {
+        const dataset = safeSelect($wFn, datasetSelectors[i]);
+        if (!dataset || typeof dataset.onReady !== 'function') continue;
+        try {
+            dataset.onReady(() => {
+                applyFn();
+                later(applyFn, 0);
+                later(applyFn, 1500);
+                later(applyFn, 3000);
+            });
+        } catch (e) { /* dataset not on this canvas */ }
+    }
+    if (element && typeof element.onViewportEnter === 'function') {
+        try { element.onViewportEnter(() => applyFn()); } catch (e) { /* noop */ }
+    }
+    later(applyFn, 4000);
+    later(applyFn, 7000);
+}
+
+/**
  * Location answers heading and repeater, local links, neighbor links,
  * the How bail works button and the Call the jail button.
  * Every element is looked up safely; a missing id is a no-op.
@@ -817,6 +901,12 @@ export async function paintLocationSections($wFn = $w, dataApi = wixData, locApi
                 });
             }
             repeater.data = facts;
+            // #leeAnswersSection is collapsed on load and Hide at <=1000px in Studio;
+            // the class lets global.css clear the breakpoint Hide.
+            const qfSection = safeSelect($wFn, '#leeAnswersSection');
+            addCustomClass(qfSection, 'county-quickfacts-section');
+            expandNode(qfSection);
+            expandNode(repeater);
         } catch (e) {
             collapseNode(repeater);
             collapseNode(safeSelect($wFn, '#leeAnswersSection'));
@@ -826,20 +916,58 @@ export async function paintLocationSections($wFn = $w, dataApi = wixData, locApi
     const about = safeSelect($wFn, '#countyAboutText');
     const localLinks = buildLocalLinksHtml(targets.countySlug);
     if (about && localLinks) {
-        try { about.html = localLinks; expandNode(about); } catch (e) { /* noop */ }
+        // Keep the county's own CMS local copy (localAngle) above the city and jail links.
+        const own = item && typeof item.localAngle === 'string' ? item.localAngle : '';
+        const aboutHtml = (own || '') + localLinks;
+        // In the browser the html getter still reports our last write after the
+        // dataset binding has replaced the rendered text, so a compare-then-write
+        // never re-applies. Always write, alternating a trailing zero-width space
+        // so the write is never dropped as unchanged.
+        let flip = false;
+        const applyAbout = () => {
+            try {
+                flip = !flip;
+                about.html = flip ? aboutHtml : `${aboutHtml}\u200B`;
+                expandNode(about);
+            } catch (e) { /* noop */ }
+        };
+        applyAbout();
+        reapplyAfterDatasetBinding($wFn, about, applyAbout);
+    }
+    // #box35 (the write-up box) is set to Hide in Studio; the custom classes let
+    // global.css clear the breakpoint Hide and style the heading and links.
+    if (about) {
+        const box = safeSelect($wFn, '#box35');
+        addCustomClass(box, 'county-writeup-box');
+        addCustomClass(safeSelect($wFn, '#text61'), 'county-writeup-heading');
+        addCustomClass(about, 'county-writeup-text');
+        expandNode(box);
     }
 
     const linksText = safeSelect($wFn, '#countyLinksText');
     if (linksText) {
         let html = await buildNeighborLinksHtml(item, dataApi);
+        if (!html) html = await buildParentCountyNeighborLinksHtml(targets.countySlug, dataApi);
         const linksHeading = safeSelect($wFn, '#text71');
+        let directory = false;
         if (html) {
             if (linksHeading) { try { linksHeading.text = 'Nearby Florida counties'; } catch (e) { /* noop */ } }
         } else {
-            try { html = buildFloridaCountyDirectoryHtml(); } catch (e) { html = ''; }
+            try { html = buildFloridaCountyDirectoryHtml(); directory = !!html; } catch (e) { html = ''; }
+            if (directory && linksHeading) { try { linksHeading.text = 'Florida counties'; } catch (e) { /* noop */ } }
         }
         if (html) {
             try { linksText.html = html; expandNode(linksText); } catch (e) { /* noop */ }
+            // #box45 ("Nearby Florida counties", comp-mvsikr70) is set to Hide in
+            // Studio; the classes let global.css show it full width and style it
+            // like the write-up box.
+            const nearbyBox = safeSelect($wFn, '#box45');
+            addCustomClass(nearbyBox, 'county-nearby-box');
+            addCustomClass(linksHeading, 'county-writeup-heading');
+            addCustomClass(linksText, 'county-writeup-text');
+            addCustomClass(linksText, 'county-nearby-links');
+            if (directory) addCustomClass(linksText, 'county-nearby-directory');
+            expandNode(nearbyBox);
         }
     }
 
@@ -862,7 +990,33 @@ export async function paintLocationSections($wFn = $w, dataApi = wixData, locApi
     }
 }
 
+export const COUNTY_SMS_URL = 'sms:+12399550178';
+
+/**
+ * County hero "Text 239-955-0178" button.
+ * Studio element ID #smsBondsmanBtn (comp-mvl645vm). Wix's Studio link panel
+ * rejects sms: URLs and the Velo .link setter only documents http(s)/tel/mailto,
+ * so this binds exactly like masterPage.js does for #headerTextLink: an onClick
+ * handler that navigates to the sms: URL. Missing element is a no-op.
+ * @param {Function} $wFn
+ * @param {{to:Function}} locApi
+ * @returns {boolean} true when the button was found and bound
+ */
+export function bindCountySmsButton($wFn = $w, locApi = wixLocationFrontend) {
+    const btn = safeSelect($wFn, '#smsBondsmanBtn');
+    if (!btn) return false;
+    if (typeof btn.onClick !== 'function') return false;
+    try {
+        btn.onClick(() => {
+            try { locApi.to(COUNTY_SMS_URL); } catch (e) { /* noop */ }
+        });
+    } catch (e) { return false; }
+    return true;
+}
+
 $w.onReady(function () {
+    try { bindCountySmsButton($w, wixLocationFrontend); } catch (e) { /* noop */ }
+    try { applyAaButtonFill($w, AA_BUTTONS.countyItem); } catch (e) { /* noop */ }
     const faq = initCountyFaqSection($w, wixData, wixLocationFrontend, wixSeoFrontend);
     const hero = paintCountyHeroAndAbout();
     const local = paintLocationSections($w, wixData, wixLocationFrontend).catch((e) => {

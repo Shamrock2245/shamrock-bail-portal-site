@@ -30,6 +30,7 @@ const AUTH_REQUIRED_MESSAGE = 'Please use the personal link from your text messa
 let sessionData = null;
 let loadedEmail = '';
 let loadedBaseline = null;
+let saveInFlight = false; // one preference write at a time (no overlapping retries)
 
 const LOAD_ERROR_MESSAGE = "We couldn't load your preferences, please try again or call (239) 332-2245.";
 const CHANNEL_KEYS = ['smsOptIn', 'whatsappOptIn', 'telegramOptIn', 'emailOptIn', 'callOptIn'];
@@ -177,7 +178,7 @@ async function loadAndPushPreferences() {
 }
 
 // ── Save preferences received from the HTML embed ──────────────────────────────
-async function savePreferences(formData) {
+async function savePreferences(formData, requestId) {
     try {
         const result = await saveCommunicationPreferences(authPayload(onlyChangedFlags(formData)));
 
@@ -188,6 +189,7 @@ async function savePreferences(formData) {
             if (isAuthError(result)) showAuthRequired(message);
             postToEmbed({
                 type: 'saveError',
+                requestId,
                 message: message
             });
             return;
@@ -231,12 +233,14 @@ async function savePreferences(formData) {
 
         postToEmbed({
             type: 'saveSuccess',
+            requestId,
             data: successData
         });
     } catch (err) {
         console.error('[CommPrefs] savePreferences error:', err);
         postToEmbed({
             type: 'saveError',
+            requestId,
             message: 'Error saving preferences. Please try again.'
         });
     }
@@ -269,7 +273,22 @@ $w.onReady(async function () {
             if (msg.type === 'savePreferences' && msg.data) {
                 // All-channels-off is a valid withdrawal of consent.
                 // The backend authorizes, validates, awaits the GAS consent gate, then persists.
-                await savePreferences(msg.data);
+                // A timed-out save may still be writing: do not start a second
+                // write (duplicate inserts / out-of-order updates) until it ends.
+                if (saveInFlight) {
+                    postToEmbed({
+                        type: 'saveError',
+                        requestId: msg.requestId,
+                        message: 'Your previous save is still finishing. Please wait a moment and try again.'
+                    });
+                    return;
+                }
+                saveInFlight = true;
+                try {
+                    await savePreferences(msg.data, msg.requestId);
+                } finally {
+                    saveInFlight = false;
+                }
             }
         });
     } catch (e) {

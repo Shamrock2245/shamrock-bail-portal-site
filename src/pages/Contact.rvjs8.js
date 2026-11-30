@@ -16,6 +16,7 @@ import { buildPaperworkLaunchpadUrl } from 'public/portal-config';
 import wixSeo from 'wix-seo';
 import wixLocation from 'wix-location';
 import wixWindowFrontend from 'wix-window-frontend';
+import { applyAaButtonFill, AA_BUTTONS } from 'public/aaButtonFill';
 
 $w.onReady(async function () {
     // Studio has none of the form, button, or dropdown ids this file binds.
@@ -143,6 +144,15 @@ function updatePageSEO() {
                             "closes": "23:59"
                         }
                     }
+                ],
+                "sameAs": [
+                    "https://www.facebook.com/ShamrockBail",
+                    "https://www.instagram.com/shamrock_bail_bonds",
+                    "https://www.youtube.com/@ShamrockBailBonds_FL",
+                    "https://www.linkedin.com/company/shamrock-bail-bonds-llc",
+                    "https://t.me/Shamrock_Bail_Bonds",
+                    "https://www.tiktok.com/@shamrockbailbonds",
+                    "https://www.yelp.com/biz/shamrock-bail-bonds-fort-myers"
                 ]
             }
         },
@@ -592,3 +602,8 @@ function safeOnClick(id, handler) {
         }
     }
 })();
+
+// WCAG AA green button fills: global.css targets the custom class (Wix rewrites #comp- selectors).
+$w.onReady(function () {
+    try { applyAaButtonFill($w, AA_BUTTONS.contact); } catch (e) { /* noop */ }
+});
