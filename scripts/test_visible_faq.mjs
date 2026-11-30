@@ -54,6 +54,12 @@ assert.equal(howBail.includes('if (faqSchema) schemas.push(faqSchema)'), true, '
 assert.equal(contact.includes('if (faqsVisible) schemas.push(contactFaqSchema(CONTACT_FAQS))'), true);
 assert.equal(firstAppearance.includes('if (faqSchema) schemas.splice(1, 0, faqSchema)'), true);
 assert.equal(bailSchool.includes('if (faqSchema) schemas.splice(1, 0, faqSchema)'), true);
+assert.equal(
+    bailSchool.includes('Yes. The 120-Hour Course includes a Bail Mentor AI and State Exam Simulator pass. A standalone simulator pass is also available for $'),
+    true,
+    'simulator FAQ drops the free 1-year claim and keeps the standalone price'
+);
+assert.equal(bailSchool.includes('free 1-year Bail Mentor'), false);
 
 const items = visibleFaqItems([
     { question: 'Where is Shamrock Bail Bonds located?', answer: 'At <1528 Broadway>.' },

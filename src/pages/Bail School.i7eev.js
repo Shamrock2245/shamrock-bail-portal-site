@@ -131,7 +131,7 @@ const FAQ_DATA = [
     },
     {
         question: 'Is the State Exam Simulator included?',
-        answer: `Yes. The 120-Hour Course includes a free 1-year Bail Mentor AI and State Exam Simulator pass. A standalone simulator pass is also available for $${COURSES.simulator.price}.`
+        answer: `Yes. The 120-Hour Course includes a Bail Mentor AI and State Exam Simulator pass. A standalone simulator pass is also available for $${COURSES.simulator.price}.`
     },
     {
         question: 'How do I become a licensed bail bondsman in Florida?',
