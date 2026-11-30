@@ -60,14 +60,17 @@ assert.equal(
     'simulator FAQ drops the free 1-year claim and keeps the standalone price'
 );
 const simulatorAnswer = 'Yes. The 120-Hour Course includes a Bail Mentor AI and State Exam Simulator pass. A standalone simulator pass is also available for $49 if you only need exam practice and flashcards.';
+const courseDataAnswer = 'Yes. The 120-Hour Course includes a Bail Mentor AI and State Exam Simulator pass. A standalone simulator pass is also available for $49.';
 for (const rel of [
     'src/pages/Bail School.i7eev.js',
     'netlify-embeds/bail-school.html',
-    'src/custom-embeds/bail-school-embed.html'
+    'src/custom-embeds/bail-school-embed.html',
+    'src/backend/data/bailSchoolCourses.json'
 ]) {
     const text = read(rel);
     assert.equal(text.includes('free 1-year'), false, rel + ' still contains free 1-year');
 }
+assert.equal(read('src/backend/data/bailSchoolCourses.json').includes(courseDataAnswer), true);
 for (const rel of ['netlify-embeds/bail-school.html', 'src/custom-embeds/bail-school-embed.html']) {
     const text = read(rel);
     const json = text.match(/"name":"Is the State Exam Simulator included\?","acceptedAnswer":\{"@type":"Answer","text":"([^"]*)"\}/);
