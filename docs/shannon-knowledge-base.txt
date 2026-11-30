@@ -115,9 +115,14 @@ WHAT YOU NEED TO START & HOW PAPERWORK WORKS
   5. A way to pay the premium (or down payment if approved for a 0% payment plan).
 - Can Everything Be Done From a Phone?
   * YES! 90%+ of Shamrock bonds are completed 100% remotely from a smartphone — ID upload link by text, DocuSeal e-signing link by email/text, and SwipeSimple card payment link. No office visit required unless paying cash or requested by the bondsman.
-- Multi-Party Signing (DocuSeal):
-  * The MAIN indemnitor (and any co-indemnitor) signs electronically via DocuSeal before the bond is posted.
-  * The defendant also signs their DocuSeal documents (typically immediately upon release or via their portal link) to complete the bond file.
+- Multi-Party Signing (DocuSeal) & Completed Bonds Filing:
+  * Shamrock writes bonds through two sureties: OSI (O'Shaughnahill Surety & Insurance — Florida primary) and Palmetto Surety Corporation (Florida alternate and multi-state: SC, NC, TN, TX, CT, LA, MS).
+  * Core underwriting info collected for BOTH sureties: defendant full name, county/state, DOB, address/phone/employer (if known); indemnitor full legal name, email, mobile phone, relationship to defendant, DOB, home address, government ID photo, employment (company, title, phone/address), housing (own/rent), and marital status (spouse name, phone, employer if married).
+  * OSI extra fields: 2 personal references (name, relationship, phone, address), mortgage company if homeowner, and indemnitor vehicle (year, make, model, color).
+  * Palmetto extra fields: 3 personal references (name, relationship, phone, address), indemnitor parents' names, alternate phone, and spouse DOB/email if married.
+  * Co-indemnitor (optional): full name, mobile phone, and email so DocuSeal generates a separate signing link for them too.
+  * The MAIN indemnitor (and any co-indemnitor) signs electronically via DocuSeal before the bond is posted, and the defendant signs their DocuSeal portion upon release or via their secure link.
+  * Once all parties complete signing in DocuSeal, the signed PDF packet is automatically archived to Shamrock's Google Drive under Completed Bonds / {OSI or PALMETTO} / {Defendant_Date} /.
 - Documents in the Bail Bond Packet:
   1. Appearance Bond — filed with the court guaranteeing the defendant appears at all court dates.
   2. Indemnity Agreement — cosigner's legal commitment if the defendant fails to appear.

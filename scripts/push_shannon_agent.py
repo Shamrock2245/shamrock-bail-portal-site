@@ -825,27 +825,57 @@ def main() -> int:
 
     save_tool = _webhook_tool(
         "save_paperwork_answers",
-        "Save a section of bond paperwork answers during the call. Call after every section. Reuse case_reference from create_intake.",
+        "Save a section of OSI or Palmetto bond paperwork answers during the call. Call after every section. Reuse case_reference from create_intake.",
         {
             "case_reference": _prop("case_reference", "Intake reference from create_intake, e.g. SH-2395550100-SMITH"),
             "caller_role": _prop("caller_role", "Exactly one of: defendant, indemnitor, coindemnitor"),
             "caller_phone": _prop("caller_phone", "Digits from {{caller_phone}}, e.g. +12395550100"),
+            "surety_id": _prop("surety_id", "osi (FL default) or palmetto (Palmetto FL or SC/NC/TN/TX/CT/LA/MS)"),
+            "state": _prop("state", "Two-letter state code, e.g. FL, SC, NC, TN, TX, CT, LA, MS"),
             "defendant_name": _prop("defendant_name", "Defendant legal full name, e.g. Jane Ann Doe"),
-            "county": _prop("county", "Florida county name only, e.g. Lee"),
-            "section": _prop("section", "Section just collected, e.g. indemnitor_identity, marital_status, employer, references"),
-            "indemnitor_name": _prop("indemnitor_name", "Indemnitor legal name"),
+            "defendant_dob": _prop("defendant_dob", "Defendant date of birth if known"),
+            "defendant_phone": _prop("defendant_phone", "Defendant phone number if known"),
+            "defendant_email": _prop("defendant_email", "Defendant personal email if known (never a jail email)"),
+            "defendant_address": _prop("defendant_address", "Defendant street address if known"),
+            "defendant_employer": _prop("defendant_employer", "Defendant employer if known"),
+            "booking_number": _prop("booking_number", "Jail booking number if known"),
+            "bond_amount": _prop("bond_amount", "Total bond amount in dollars if known"),
+            "charges": _prop("charges", "Listed charges if known"),
+            "county": _prop("county", "County name only, e.g. Lee"),
+            "section": _prop("section", "Section just collected, e.g. indemnitor_identity, marital_status, employer, housing_vehicle, references, coindemnitor, defendant"),
+            "indemnitor_name": _prop("indemnitor_name", "Indemnitor legal name as on driver license"),
             "indemnitor_email": _prop("indemnitor_email", "Standard email, e.g. name@domain.com"),
             "indemnitor_phone": _prop("indemnitor_phone", "Digits only, e.g. 2395550100"),
+            "indemnitor_alternate_phone": _prop("indemnitor_alternate_phone", "Alternate/work phone for indemnitor (Palmetto)"),
+            "relationship": _prop("relationship", "Indemnitor relationship to defendant, e.g. Mother, Spouse, Sister"),
+            "indemnitor_dob": _prop("indemnitor_dob", "Indemnitor date of birth"),
+            "indemnitor_dl": _prop("indemnitor_dl", "Indemnitor driver license number"),
+            "indemnitor_address": _prop("indemnitor_address", "Indemnitor street address"),
+            "indemnitor_city": _prop("indemnitor_city", "Indemnitor city"),
+            "indemnitor_state": _prop("indemnitor_state", "Indemnitor 2-letter state"),
+            "indemnitor_zip": _prop("indemnitor_zip", "Indemnitor ZIP code"),
             "marital_status": _prop("marital_status", "Marital status: married, single, divorced, or widowed"),
             "spouse_name": _prop("spouse_name", "Spouse legal full name if married"),
             "spouse_phone": _prop("spouse_phone", "Spouse mobile phone number if married"),
+            "spouse_dob": _prop("spouse_dob", "Spouse date of birth if married (Palmetto)"),
+            "spouse_email": _prop("spouse_email", "Spouse email if married (Palmetto)"),
             "spouse_employer": _prop("spouse_employer", "Spouse employer or occupation if married"),
+            "spouse_employer_address": _prop("spouse_employer_address", "Spouse employer address if married (Palmetto)"),
             "home_ownership": _prop("home_ownership", "own, rent, or other"),
+            "indemnitor_mortgage_co": _prop("indemnitor_mortgage_co", "Mortgage company if homeowner (OSI)"),
+            "indemnitor_vehicle": _prop("indemnitor_vehicle", "Indemnitor vehicle year make model color, e.g. 2021 Honda Civic Blue (OSI)"),
+            "indemnitor_parents_names": _prop("indemnitor_parents_names", "Indemnitor parents' names (Palmetto)"),
             "employer_name": _prop("employer_name", "Indemnitor employer or company name"),
             "job_title": _prop("job_title", "Indemnitor occupation or job title"),
-            "reference_1": _prop("reference_1", "First personal reference: name, relationship, phone"),
-            "reference_2": _prop("reference_2", "Second personal reference: name, relationship, phone"),
-            "notes": _prop("notes", "Freeform extras. No SSN."),
+            "employer_phone": _prop("employer_phone", "Indemnitor work/employer phone"),
+            "employer_address": _prop("employer_address", "Indemnitor employer address"),
+            "reference_1": _prop("reference_1", "First personal reference: Name, Relationship, Phone, Address"),
+            "reference_2": _prop("reference_2", "Second personal reference: Name, Relationship, Phone, Address"),
+            "reference_3": _prop("reference_3", "Third personal reference (required for Palmetto): Name, Relationship, Phone, Address"),
+            "coindemnitor_name": _prop("coindemnitor_name", "Co-indemnitor full legal name if there is a co-signer"),
+            "coindemnitor_phone": _prop("coindemnitor_phone", "Co-indemnitor mobile phone if there is a co-signer"),
+            "coindemnitor_email": _prop("coindemnitor_email", "Co-indemnitor email if there is a co-signer"),
+            "notes": _prop("notes", "Freeform extras. No full SSN."),
         },
         ["caller_role"],
     )
@@ -880,17 +910,25 @@ def main() -> int:
     )
     email_tool = _webhook_tool(
         "email_paperwork_to_indemnitor",
-        "Email the MAIN indemnitor the DocuSeal signing link and SwipeSimple payment link. Use when indemnitor name, indemnitor email, and defendant name are known. Never email the person in jail.",
+        "Create the OSI or Palmetto DocuSeal packet (including indemnitor, optional co-indemnitor, and defendant signing links) and email + text the MAIN indemnitor the signing link and SwipeSimple payment link. Never email the person in jail.",
         {
             "case_reference": _prop("case_reference", "Intake reference from create_intake"),
             "caller_role": _prop("caller_role", "Exactly one of: defendant, indemnitor, coindemnitor"),
             "defendant_name": _prop("defendant_name", "Defendant legal full name"),
-            "county": _prop("county", "Florida county name only, e.g. Lee"),
+            "defendant_dob": _prop("defendant_dob", "Defendant date of birth if known"),
+            "defendant_phone": _prop("defendant_phone", "Defendant phone if known"),
+            "defendant_email": _prop("defendant_email", "Defendant personal email if known (never a jail email)"),
+            "booking_number": _prop("booking_number", "Jail booking number if known"),
+            "county": _prop("county", "County name only, e.g. Lee"),
+            "state": _prop("state", "Two-letter state code, e.g. FL, SC, NC, TN, TX, CT, LA, MS"),
             "indemnitor_name": _prop("indemnitor_name", "Person who will sign as the main cosigner"),
             "indemnitor_email": _prop("indemnitor_email", "Standard email, e.g. name@domain.com. Never a jail email."),
             "indemnitor_phone": _prop("indemnitor_phone", "Digits only, e.g. 2395550100"),
             "caller_phone": _prop("caller_phone", "Caller phone from {{caller_phone}}"),
-            "surety_id": _prop("surety_id", "osi or palmetto. Default osi."),
+            "coindemnitor_name": _prop("coindemnitor_name", "Optional co-indemnitor full name"),
+            "coindemnitor_phone": _prop("coindemnitor_phone", "Optional co-indemnitor mobile phone"),
+            "coindemnitor_email": _prop("coindemnitor_email", "Optional co-indemnitor email"),
+            "surety_id": _prop("surety_id", "osi (FL default) or palmetto (Palmetto FL or SC/NC/TN/TX/CT/LA/MS)"),
             "bond_amount": _prop("bond_amount", "Numeric dollars if known, e.g. 5000"),
             "charges": _prop("charges", "Charges if known"),
         },
@@ -1026,9 +1064,25 @@ def main() -> int:
                 },
             }
         })
-        print("Updated save_paperwork_answers tool with underwriting & spouse fields")
+        print("Updated save_paperwork_answers tool with full OSI & Palmetto underwriting fields")
     except Exception as exc:
         print("save_paperwork_answers tool patch skipped:", exc)
+
+    try:
+        _el_request("PATCH", f"/v1/convai/tools/{EMAIL_TOOL_ID}", {
+            "tool_config": {
+                **email_tool,
+                "name": "email_paperwork_to_indemnitor",
+                "description": email_tool["description"],
+                "api_schema": {
+                    **email_tool["api_schema"],
+                    "url": _tool_url("email_paperwork_to_indemnitor"),
+                },
+            }
+        })
+        print("Updated email_paperwork_to_indemnitor tool with OSI/Palmetto & co-indemnitor fields")
+    except Exception as exc:
+        print("email_paperwork_to_indemnitor tool patch skipped:", exc)
 
     account_tool_id = "tool_2901kjzg5v2wf4yte23246t61h7d"
     try:
