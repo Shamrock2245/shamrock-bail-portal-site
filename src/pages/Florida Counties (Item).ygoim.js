@@ -234,6 +234,9 @@ export async function queryCountyFaqs(countyItem, dataApi = wixData) {
 export function bindFaqRepeaterItem($item, itemData) {
     const questionText = String((itemData && itemData.title) || '').trim();
     const answerText = String((itemData && itemData.answer) || '').trim();
+    // A dataset row that is not an FAQ (no title and answer) must not blank the
+    // card. #dataset1 can fire onItemReady with whatever collection it filters.
+    if (!questionText || !answerText) return;
 
     // FAQ repeater children. #leeAnswerQuestion / #leeAnswerText are a different
     // block on the page, so #questionText / #answerText are not remapped to them.
@@ -526,6 +529,27 @@ export async function readCurrentFloridaCountyItem($wFn, dataApi = wixData, locA
 }
 
 /**
+ * Replace repeater rows. Clear first so Wix accepts the write.
+ * A second assignment of the same `_id`s is dropped after a dataset bind
+ * replaces the rendered items (the `.data` getter still reports the last
+ * code write). Emptying the repeater makes the next assignment a real change.
+ * @param {any} repeater
+ * @param {Array<object>} items
+ * @returns {boolean} true when a non-empty list was assigned
+ */
+export function refillRepeaterData(repeater, items) {
+    if (!repeater) return false;
+    const next = Array.isArray(items) ? items.map((row) => Object.assign({}, row)) : [];
+    try { repeater.data = []; } catch (e) { /* dataset may reject the clear */ }
+    try {
+        repeater.data = next;
+        return next.length > 0;
+    } catch (e) {
+        return false;
+    }
+}
+
+/**
  * Initialize the County FAQ section and JSON-LD structured data on ygoim.
  * Immediately clears Editor default repeater data and collapses until validated FAQs are ready.
  *
@@ -574,28 +598,30 @@ export async function initCountyFaqSection($wFn = $w, dataApi = wixData, locApi 
                         bindFaqRepeaterItem($item, itemData);
                     });
                 }
-                repeater.data = faqs;
-                rendered = true;
             } catch (e) { /* noop */ }
+            rendered = refillRepeaterData(repeater, faqs);
             if (rendered) {
                 expandNode(heading);
                 expandNode(repeater);
-                // #dataset1 (bound to this repeater, county filter) can finish after
-                // this and empty the repeater on city/jail pages; put the FAQs back.
+                // #dataset1 is connected to this repeater in Studio (county filter).
+                // Its bind lands before or after this write. On city and jail items
+                // the filter matches nothing, so the bind sets items to []. On Lee
+                // it sets a shorter list than this query. Whichever write finishes
+                // last is what visitors see, which is the empty Fort Myers / Cape
+                // Coral list and the intermittent partial lists. Clear, then put
+                // the FAQs back, including after the dataset's onReady.
                 reapplyAfterDatasetBinding($wFn, repeater, () => {
-                    try {
-                        repeater.data = faqs.map((f) => Object.assign({}, f));
-                        expandNode(heading);
-                        expandNode(repeater);
-                    } catch (e) { /* noop */ }
-                }, ['#dataset1']);
+                    if (!refillRepeaterData(repeater, faqs)) return;
+                    expandNode(heading);
+                    expandNode(repeater);
+                }, ['#dataset1', '#dynamicDataset', '#countyDataset'], [10000, 15000]);
             } else {
                 collapseNode(repeater);
                 collapseNode(heading);
             }
         }
 
-        // FAQPage must mirror what is visible: only emit it when the repeater actually rendered the FAQs.
+        // FAQPage mirrors the list just written. No items, or a failed write: omit it.
         await applyCountyPageStructuredData(countyItem, rendered ? faqs : [], seoApi);
         return rendered ? faqs : [];
     } catch (err) {
@@ -859,8 +885,9 @@ function later(fn, ms) {
  * @param {any} element
  * @param {Function} applyFn
  * @param {string[]} [datasetSelectors]
+ * @param {number[]} [extraDelays] extra reapply times in ms
  */
-export function reapplyAfterDatasetBinding($wFn, element, applyFn, datasetSelectors = ['#dynamicDataset', '#countyDataset']) {
+export function reapplyAfterDatasetBinding($wFn, element, applyFn, datasetSelectors = ['#dynamicDataset', '#countyDataset'], extraDelays = []) {
     for (let i = 0; i < datasetSelectors.length; i++) {
         const dataset = safeSelect($wFn, datasetSelectors[i]);
         if (!dataset || typeof dataset.onReady !== 'function') continue;
@@ -868,6 +895,7 @@ export function reapplyAfterDatasetBinding($wFn, element, applyFn, datasetSelect
             dataset.onReady(() => {
                 applyFn();
                 later(applyFn, 0);
+                later(applyFn, 800);
                 later(applyFn, 1500);
                 later(applyFn, 3000);
             });
@@ -876,8 +904,8 @@ export function reapplyAfterDatasetBinding($wFn, element, applyFn, datasetSelect
     if (element && typeof element.onViewportEnter === 'function') {
         try { element.onViewportEnter(() => applyFn()); } catch (e) { /* noop */ }
     }
-    later(applyFn, 4000);
-    later(applyFn, 7000);
+    const delays = [4000, 7000].concat(extraDelays);
+    for (let i = 0; i < delays.length; i++) later(applyFn, delays[i]);
 }
 
 /**

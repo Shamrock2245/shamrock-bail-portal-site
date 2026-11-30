@@ -72,7 +72,9 @@ const {
     isValidFaqRow,
     queryCountyFaqs,
     bindFaqRepeaterItem,
-    initCountyFaqSection
+    initCountyFaqSection,
+    refillRepeaterData,
+    buildCountyFaqPageSchema
 } = ygoimModule;
 
 assert.equal(typeof registeredOnReady, 'function', '$w.onReady must be registered by ygoim page');
@@ -350,4 +352,40 @@ function createMockPageEnv(countyItem) {
     assert.equal(env.repeater.collapsed, false);
 }
 
-console.log('T2 county FAQ repeater tests passed (miami-dade, hillsborough, 0-FAQ collapse, placeholder guard, no Text sweep)');
+// A dataset wipe must be reversible by clearing, then writing the FAQ rows again.
+{
+    const log = [];
+    const repeater = {
+        _data: [{ _id: 'dataset-empty' }],
+        get data() { return this._data; },
+        set data(items) {
+            log.push(Array.isArray(items) ? items.length : -1);
+            this._data = items;
+        }
+    };
+    const items = [
+        { _id: 'fm-1', title: 'Where is someone taken after an arrest in Fort Myers?', answer: 'Lee County Jail Downtown.' },
+        { _id: 'fm-2', title: 'Who makes arrests in Fort Myers?', answer: 'Fort Myers Police.' }
+    ];
+    repeater.data = [];
+    assert.equal(refillRepeaterData(repeater, items), true);
+    assert.deepEqual(log.slice(-2), [0, 2], 'refill clears the repeater before writing the FAQ rows');
+    assert.equal(repeater.data.length, 2);
+    assert.equal(repeater.data[0].title, items[0].title);
+    assert.equal(buildCountyFaqPageSchema([]), null, 'no FAQPage schema when nothing is visible');
+    assert.equal(buildCountyFaqPageSchema(items).mainEntity.length, 2);
+}
+
+{
+    const q = { id: 'faqQuestion', type: '$w.Text', text: 'Keep me' };
+    const a = { id: 'faqAnswer', type: '$w.Text', text: 'Keep answer' };
+    bindFaqRepeaterItem((sel) => {
+        if (sel === '#faqQuestion') return q;
+        if (sel === '#faqAnswer') return a;
+        return null;
+    }, { countyName: 'Lee' });
+    assert.equal(q.text, 'Keep me', 'a non-FAQ dataset row must not blank the question');
+    assert.equal(a.text, 'Keep answer');
+}
+
+console.log('T2 county FAQ repeater tests passed (miami-dade, hillsborough, 0-FAQ collapse, placeholder guard, no Text sweep, clear-before-refill)');
