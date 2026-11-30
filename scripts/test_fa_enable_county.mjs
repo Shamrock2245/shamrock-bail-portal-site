@@ -15,7 +15,8 @@ import {
     firstAppearanceSitemapEntries,
     validateFaCountyEntry,
     faMarkdownToHtml,
-    stripEditorNotes
+    stripEditorNotes,
+    isRealCalendarDate
 } from '../src/public/first-appearance-seo.js';
 import { runFaPage } from './fa_page_harness.mjs';
 
@@ -109,6 +110,17 @@ assert.equal(noDowntown.warnings.length, 1);
 assert.match(noDowntown.warnings[0].rule, /Downtown jail/);
 assert.equal(validateFaCountyEntry('polk', { ...LEE_ENTRY, body: 'Booked at the Core facility.' }).ok, true, 'Lee rule only applies to lee');
 assert.equal(validateFaCountyEntry('lee', { ...LEE_ENTRY, seoTitle: 'x'.repeat(61) }).ok, false, 'seoTitle max 60');
+for (const badDate of ['2026-99-99', '2026-02-31', '2026-02-29', '2026-04-31', 'soon']) {
+    assert.equal(isRealCalendarDate(badDate), false, badDate);
+    const v = validateFaCountyEntry('lee', { ...LEE_ENTRY, lastmod: badDate });
+    assert.equal(v.ok, false, `impossible lastmod refused: ${badDate}`);
+    assert.equal(
+        firstAppearanceSitemapEntries({ lee: { ...LEE_ENTRY, lastmod: badDate } }).some((e) => e.path.endsWith('/lee')),
+        false,
+        `impossible lastmod stays out of sitemap: ${badDate}`
+    );
+}
+assert.equal(validateFaCountyEntry('lee', { ...LEE_ENTRY, lastmod: '2024-02-29' }).ok, true, 'leap day is a real date');
 
 // ── converter ────────────────────────────────────────────────────────────────
 const html = faMarkdownToHtml(LEE_BODY, { pClass: 'font_8', hClass: 'font_2' });
@@ -184,6 +196,19 @@ const hub = await runFaPage(LEE_ON, ['first-appearance']);
 rows.push(['bare hub', hub]);
 assert.equal(hub.canonical, '(Studio panel default)', 'hub tags untouched');
 assert.equal(hub.robots, '(not set)');
+
+for (const extra of [
+    ['first-appearance', 'first-appearance'],
+    ['first-appearance', 'first-appearance-hub'],
+    ['first-appearance-extra'],
+    ['first-appearances']
+]) {
+    const repeated = await runFaPage(LEE_ON, extra);
+    rows.push([extra.join('/'), repeated]);
+    assert.equal(repeated.robots, 'noindex, follow', `${extra.join('/')} is not the hub`);
+    assert.equal(repeated.canonical, HUB, extra.join('/'));
+    assert.equal(repeated.contentHtml, '', extra.join('/'));
+}
 
 // ── sitemap ON vs OFF ────────────────────────────────────────────────────────
 const smOff = renderSitemapXml(buildSitemapEntries({ firstAppearance: firstAppearanceSitemapEntries({}) }));

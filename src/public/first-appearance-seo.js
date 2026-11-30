@@ -113,7 +113,7 @@ export function validateFaCountyEntry(slug, entry) {
     const errors = [];
     const warnings = [];
     const e = entry && typeof entry === 'object' ? entry : {};
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(e.lastmod || ''))) errors.push({ rule: 'lastmod must be YYYY-MM-DD', field: 'lastmod', match: String(e.lastmod || '') });
+    if (!isRealCalendarDate(e.lastmod)) errors.push({ rule: 'lastmod must be a real calendar date (YYYY-MM-DD)', field: 'lastmod', match: String(e.lastmod || '') });
     if (!String(e.body || '').trim()) errors.push({ rule: 'body is required', field: 'body', match: '' });
     if (e.seoTitle && String(e.seoTitle).length > 60) errors.push({ rule: 'seoTitle over 60 chars', field: 'seoTitle', match: String(e.seoTitle) });
     if (e.metaDescription && String(e.metaDescription).length > 160) errors.push({ rule: 'metaDescription over 160 chars', field: 'metaDescription', match: String(e.metaDescription) });
@@ -306,7 +306,54 @@ export function faHasOwnContent(slug, ownContent = FA_OWN_CONTENT_COUNTIES) {
 }
 
 /**
- * Classify the path segments after /first-appearance.
+ * True when value is a real YYYY-MM-DD calendar day.
+ * Shape alone is not enough: 2026-99-99 and 2026-02-31 match the pattern
+ * and must not enable a county or be written into a sitemap.
+ */
+export function isRealCalendarDate(value) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value == null ? '' : value).trim());
+    if (!m) return false;
+    const year = Number(m[1]);
+    const month = Number(m[2]);
+    const day = Number(m[3]);
+    if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+    const dt = new Date(Date.UTC(year, month - 1, day));
+    return dt.getUTCFullYear() === year
+        && dt.getUTCMonth() === month - 1
+        && dt.getUTCDate() === day;
+}
+
+/** Page slug that may lead a full Wix path. Compared as a whole segment. */
+const FA_PAGE_SLUGS = new Set(['first-appearance', 'first-appearance-hub']);
+
+/**
+ * Path segments from a Wix path array or a slash-joined string.
+ * Each piece is a whole segment. Nothing is matched by prefix or substring.
+ */
+export function faPathSegments(segments) {
+    const list = Array.isArray(segments) ? segments : [segments];
+    return list
+        .flatMap((s) => String(s == null ? '' : s).split('/'))
+        .map((s) => s.trim())
+        .filter((s) => s.length > 0);
+}
+
+/**
+ * Full Wix path (wixLocation.path on the static page): drop only the leading
+ * page slug. A later "first-appearance" or "first-appearance-hub" segment is
+ * an extra path, not the hub. Router request.path is already relative to the
+ * prefix and must not be passed through this.
+ */
+export function faSegmentsFromFullPath(segments) {
+    const segs = faPathSegments(segments);
+    if (segs.length && FA_PAGE_SLUGS.has(segs[0].toLowerCase())) return segs.slice(1);
+    return segs;
+}
+
+/**
+ * Classify path segments after the /first-appearance page slug.
+ * Pass router request.path as-is. Pass wixLocation.path through
+ * faSegmentsFromFullPath first so only the leading page slug is removed.
  *
  * Returns:
  *   kind:       'hub' | 'county' | 'unknown'
@@ -319,9 +366,7 @@ export function faHasOwnContent(slug, ownContent = FA_OWN_CONTENT_COUNTIES) {
  *               county (case, "-county", "palmbeach"); '' otherwise
  */
 export function resolveFirstAppearancePath(segments, ownContent = FA_OWN_CONTENT_COUNTIES) {
-    const segs = (Array.isArray(segments) ? segments : [segments])
-        .map((s) => String(s == null ? '' : s).trim())
-        .filter((s) => s && s !== 'first-appearance' && s !== 'first-appearance-hub');
+    const segs = faPathSegments(segments);
 
     const hubUrl = FA_SITE_URL + FA_HUB_PATH;
 
@@ -368,13 +413,17 @@ export function resolveFirstAppearancePath(segments, ownContent = FA_OWN_CONTENT
  * their own content. lastmod is a real content date, never "today".
  */
 export function firstAppearanceSitemapEntries(ownContent = FA_OWN_CONTENT_COUNTIES) {
-    const entries = [{ path: FA_HUB_PATH, lastmod: FA_HUB_LASTMOD, title: 'First Appearance Hearings in Florida' }];
+    const entries = [{
+        path: FA_HUB_PATH,
+        lastmod: isRealCalendarDate(FA_HUB_LASTMOD) ? String(FA_HUB_LASTMOD).trim() : '',
+        title: 'First Appearance Hearings in Florida'
+    }];
     FA_COUNTY_SLUGS.forEach((slug) => {
         const content = getFaCountyContent(slug, ownContent);
-        if (!content) return;
+        if (!content || !isRealCalendarDate(content.lastmod)) return;
         entries.push({
             path: `${FA_HUB_PATH}/${slug}`,
-            lastmod: content.lastmod,
+            lastmod: String(content.lastmod).trim(),
             title: `First Appearance Hearing in ${faCountyName(slug)} County, FL`
         });
     });

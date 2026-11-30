@@ -33,6 +33,7 @@ import wixLocation from 'wix-location';
 import { buildPaperworkLaunchpadUrl } from 'public/portal-config';
 import {
     resolveFirstAppearancePath,
+    faSegmentsFromFullPath,
     getFaCountyContent,
     faMarkdownToHtml,
     FA_MOBILE_HEADING_PX,
@@ -175,7 +176,10 @@ $w.onReady(function () {
  */
 function resolvePathRoute() {
     try {
-        return resolveFirstAppearancePath(wixLocation.path || []);
+        // wixLocation.path is the full path, including the page slug.
+        // Drop only that leading segment. Router request.path is relative
+        // and is classified in first-appearance-router.js without this step.
+        return resolveFirstAppearancePath(faSegmentsFromFullPath(wixLocation.path || []));
     } catch (_) {
         return resolveFirstAppearancePath([]);
     }
@@ -291,11 +295,9 @@ function resolveFocusSlug(route) {
 
     try {
         // Under custom router, path is usually ['polk'] for /first-appearance/polk
-        const path = wixLocation.path || [];
-        const segs = path
-            .map((s) => String(s || '').toLowerCase())
-            .filter((s) => s && s !== 'first-appearance' && s !== 'first-appearance-hub');
-        if (segs.length) {
+        const segs = faSegmentsFromFullPath(wixLocation.path || [])
+            .map((s) => s.toLowerCase());
+        if (segs.length === 1) {
             return segs[0].replace(/-county$/i, '');
         }
     } catch (_) { /* ignore */ }

@@ -18,8 +18,10 @@ import {
 import {
     FA_COUNTY_SLUGS,
     FA_OWN_CONTENT_COUNTIES,
+    faSegmentsFromFullPath,
     resolveFirstAppearancePath,
-    firstAppearanceSitemapEntries
+    firstAppearanceSitemapEntries,
+    isRealCalendarDate
 } from '../src/public/first-appearance-seo.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,10 +38,19 @@ const hub = resolveFirstAppearancePath([]);
 assert.equal(hub.kind, 'hub');
 assert.equal(hub.canonical, HUB);
 assert.equal(hub.inSitemap, true);
-assert.deepEqual(resolveFirstAppearancePath(['first-appearance']), hub, 'page-code path form');
+assert.deepEqual(
+    resolveFirstAppearancePath(faSegmentsFromFullPath(['first-appearance'])),
+    hub,
+    'page-code path form drops only the leading page slug'
+);
+assert.deepEqual(
+    resolveFirstAppearancePath(faSegmentsFromFullPath('first-appearance')),
+    hub,
+    'a slash-joined hub path is split into segments'
+);
 
 for (const slug of FA_COUNTY_SLUGS) {
-    const r = resolveFirstAppearancePath(['first-appearance', slug]);
+    const r = resolveFirstAppearancePath(faSegmentsFromFullPath(['first-appearance', slug]));
     assert.equal(r.kind, 'county', slug);
     assert.equal(r.slug, slug);
     assert.equal(r.canonical, HUB, `${slug} canonicals to hub until it has own content`);
@@ -64,6 +75,44 @@ for (const raw of [['nonexistent-county'], ['xyz'], ['lee', 'extra'], ['florida'
     assert.equal(r.canonical, HUB, raw.join('/'));
     assert.equal(r.inSitemap, false);
 }
+
+// Extra segments that only look like the page slug are not the hub.
+// Router request.path is already relative, so these are classified as given.
+const notHubs = [
+    ['first-appearance'],
+    ['first-appearance-hub'],
+    ['first-appearance', 'first-appearance'],
+    ['first-appearance', 'first-appearance-hub'],
+    ['first-appearance-extra'],
+    ['first-appearances'],
+    ['first-appearance-hub-page'],
+    ['not-first-appearance']
+];
+for (const raw of notHubs) {
+    const r = resolveFirstAppearancePath(raw);
+    assert.equal(r.kind, 'unknown', `router/relative ${raw.join('/')}`);
+    assert.equal(r.robots, 'noindex, follow', raw.join('/'));
+    assert.equal(r.inSitemap, false, raw.join('/'));
+}
+for (const raw of [
+    ['first-appearance', 'first-appearance'],
+    ['first-appearance', 'first-appearance-hub'],
+    'first-appearance/first-appearance',
+    'first-appearance/first-appearance-hub'
+]) {
+    const label = Array.isArray(raw) ? raw.join('/') : raw;
+    const r = resolveFirstAppearancePath(faSegmentsFromFullPath(raw));
+    assert.equal(r.kind, 'unknown', `full path ${label}`);
+    assert.equal(r.robots, 'noindex, follow', label);
+}
+// Similar-looking slugs are not a prefix of the page slug.
+assert.equal(resolveFirstAppearancePath(faSegmentsFromFullPath(['first-appearance-extra'])).kind, 'unknown');
+assert.equal(resolveFirstAppearancePath(faSegmentsFromFullPath(['first-appearances'])).kind, 'unknown');
+assert.equal(
+    resolveFirstAppearancePath(faSegmentsFromFullPath(['first-appearance', 'lee'])).slug,
+    'lee',
+    'county segment after the page slug stays a county'
+);
 
 // Router: unknown -> notFound(), variant -> 301, sitemap from shared list.
 const router = read('src/backend/first-appearance-router.js');
@@ -92,6 +141,14 @@ assert.equal(toLastmod(undefined), '');
 assert.equal(toLastmod('not a date'), '');
 assert.equal(toLastmod(new Date('2026-10-04T15:00:00Z')), '2026-10-04');
 assert.equal(toLastmod('2026-09-01'), '2026-09-01');
+assert.equal(toLastmod('2026-11-03T14:00:00Z'), '2026-11-03');
+for (const impossible of ['2026-99-99', '2026-02-31', '2026-02-29', '2026-04-31', '2026-00-10', '2026-13-01', '2023-02-29']) {
+    assert.equal(isRealCalendarDate(impossible), false, impossible);
+    assert.equal(toLastmod(impossible), '', `sitemap must omit impossible lastmod ${impossible}`);
+}
+assert.equal(isRealCalendarDate('2024-02-29'), true, 'leap day');
+assert.equal(toLastmod('2024-02-29'), '2024-02-29');
+assert.equal(toLastmod('2026-12-01'), '2026-12-01');
 assert.equal(toLoc('/'), SITEMAP_SITE_URL);
 assert.equal(toLoc('https://www.shamrockbailbonds.biz/'), SITEMAP_SITE_URL);
 
@@ -135,6 +192,23 @@ const ownEntries = buildSitemapEntries({
     ]
 });
 assert.ok(ownEntries.some((e) => e.loc === `${HUB}/lee` && e.lastmod === '2026-12-01'));
+
+const impossibleEntries = buildSitemapEntries({
+    countyPages: [{ slug: 'lee', updated: '2026-02-31' }],
+    firstAppearance: [
+        { path: '/first-appearance', lastmod: '2026-99-99' },
+        { path: '/first-appearance/lee', lastmod: '2026-04-31' }
+    ],
+    blogPosts: [{ path: '/single-post/bad-date', updated: '2026-02-29' }]
+});
+const impossibleXml = renderSitemapXml(impossibleEntries);
+for (const bad of ['2026-99-99', '2026-02-31', '2026-04-31', '2026-02-29']) {
+    assert.equal(impossibleEntries.some((e) => e.lastmod === bad), false, `${bad} not emitted`);
+    assert.equal(impossibleXml.includes(`<lastmod>${bad}</lastmod>`), false, `${bad} not in XML`);
+}
+assert.equal(impossibleEntries.find((e) => e.loc === HUB).lastmod, '');
+assert.equal(impossibleEntries.find((e) => e.loc === `${HUB}/lee`).lastmod, '');
+assert.match(impossibleXml, /<loc>https:\/\/www\.shamrockbailbonds\.biz\/first-appearance\/lee<\/loc>\n    <changefreq>/);
 
 if (process.env.SHOW_SITEMAP_PREVIEW) {
     console.log('--- sample /_functions/sitemap XML (CMS dates mocked) ---');

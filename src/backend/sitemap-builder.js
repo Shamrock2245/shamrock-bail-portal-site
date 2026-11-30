@@ -45,13 +45,38 @@ export const SITEMAP_STATIC_PAGES = Object.freeze([
     { url: '/terms-and-conditions', priority: '0.3', changefreq: 'yearly' }
 ]);
 
-/** YYYY-MM-DD from a Date, ISO string or epoch ms; '' when missing or invalid. */
+/**
+ * True when value is a real YYYY-MM-DD calendar day.
+ * Kept in step with isRealCalendarDate in public/first-appearance-seo.js.
+ * This module stays import-free so Node can load the sitemap builder directly.
+ */
+function isRealCalendarDate(value) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value == null ? '' : value).trim());
+    if (!m) return false;
+    const year = Number(m[1]);
+    const month = Number(m[2]);
+    const day = Number(m[3]);
+    if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+    const dt = new Date(Date.UTC(year, month - 1, day));
+    return dt.getUTCFullYear() === year
+        && dt.getUTCMonth() === month - 1
+        && dt.getUTCDate() === day;
+}
+
+/** YYYY-MM-DD from a Date, ISO string or epoch ms; '' when missing or not a real day. */
 export function toLastmod(value) {
     if (value === null || value === undefined || value === '') return '';
-    if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+    if (typeof value === 'string') {
+        const trimmed = value.trim();
+        if (isRealCalendarDate(trimmed)) return trimmed;
+        // Date-shaped but impossible (2026-02-31, 2026-99-99): do not emit it,
+        // and do not let Date roll it over to another day.
+        if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return '';
+    }
     const d = value instanceof Date ? value : new Date(value);
     if (isNaN(d.getTime())) return '';
-    return d.toISOString().slice(0, 10);
+    const ymd = d.toISOString().slice(0, 10);
+    return isRealCalendarDate(ymd) ? ymd : '';
 }
 
 /** Absolute URL; the homepage is always SITE_URL with no trailing slash. */

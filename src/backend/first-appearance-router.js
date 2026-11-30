@@ -32,7 +32,8 @@ import {
     FA_HUB_PATH as SHARED_HUB_PATH,
     faCountyName,
     resolveFirstAppearancePath,
-    firstAppearanceSitemapEntries
+    firstAppearanceSitemapEntries,
+    isRealCalendarDate
 } from 'public/first-appearance-seo';
 
 const HUB_PAGE = 'first-appearance';
@@ -52,6 +53,9 @@ export const FA_HUB_PATH = SHARED_HUB_PATH;
 
 export function first_appearance_Router(request) {
     try {
+        // request.path is relative to the router prefix. Do not drop a leading
+        // "first-appearance" segment here: that segment is an extra path
+        // (/first-appearance/first-appearance), not the hub.
         const segments = request.path || [];
         const route = resolveFirstAppearancePath(segments);
 
@@ -106,7 +110,10 @@ export function first_appearance_Router(request) {
 export function first_appearance_SiteMap() {
     return firstAppearanceSitemapEntries().map((e) => {
         const entry = { pageName: HUB_PAGE, url: e.path, title: e.title };
-        if (e.lastmod) entry.lastModified = new Date(`${e.lastmod}T00:00:00Z`);
+        if (isRealCalendarDate(e.lastmod)) {
+            const lastModified = new Date(`${e.lastmod}T00:00:00Z`);
+            if (!isNaN(lastModified.getTime())) entry.lastModified = lastModified;
+        }
         return entry;
     });
 }

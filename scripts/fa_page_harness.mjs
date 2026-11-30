@@ -29,6 +29,7 @@ function loadPage(ownContent) {
     writeFileSync(wrapper, `import * as real from ${JSON.stringify(seoModule)};
 const OWN = ${JSON.stringify(ownContent)};
 export const resolveFirstAppearancePath = (s) => real.resolveFirstAppearancePath(s, OWN);
+export const faSegmentsFromFullPath = real.faSegmentsFromFullPath;
 export const getFaCountyContent = (slug) => real.getFaCountyContent(slug, OWN);
 export const faMarkdownToHtml = real.faMarkdownToHtml;
 export const FA_MOBILE_HEADING_PX = real.FA_MOBILE_HEADING_PX;
