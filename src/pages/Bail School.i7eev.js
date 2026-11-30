@@ -35,6 +35,7 @@ import { submitBailSchoolInterest } from 'backend/bailSchoolInterest';
 import wixLocationFrontend from 'wix-location-frontend';
 import wixWindowFrontend from 'wix-window-frontend';
 import { applyAaButtonFill, AA_BUTTONS } from 'public/aaButtonFill';
+import { renderVisibleFaqs } from 'public/visibleFaq';
 
 // ─── EMBED CONFIG ─────────────────────────────────────────────────────────────
 // Bump EMBED_VERSION after every Netlify redeploy of bail-school.html
@@ -130,11 +131,11 @@ const FAQ_DATA = [
     },
     {
         question: 'Is the State Exam Simulator included?',
-        answer: `Yes. The 120-Hour Course includes a free 1-year Bail Mentor AI and State Exam Simulator pass. A standalone simulator pass is also available for $${COURSES.simulator.price}.`
+        answer: `Yes. The 120-Hour Course includes a Bail Mentor AI and State Exam Simulator pass. A standalone simulator pass is also available for $${COURSES.simulator.price}.`
     },
     {
         question: 'How do I become a licensed bail bondsman in Florida?',
-        answer: 'Florida licensing requires a 120-hour pre-licensing course, the DFS state exam, a surety appointment, and a supervised internship. Our 120-Hour Basic Certification Training is pending course approval. It covers the pre-licensing curriculum and exam prep.'
+        answer: 'Florida licensing starts with a 120-hour pre-licensing course and the Florida Department of Financial Services state exam. Florida dropped the old year-long internship requirement in 2023. Instead, a new agent must be appointed under an already established bail bond agency before they can serve as an agent-in-charge or managing agent at a single location. Our 120-Hour Basic Certification Training is pending course approval. It covers the pre-licensing curriculum and exam prep.'
     }
 ];
 
@@ -145,7 +146,13 @@ $w.onReady(function () {
 
     setupSeoMeta();
     setupEmbed();
-    injectSeoSchema();
+    const faqsVisible = renderVisibleFaqs($w, FAQ_DATA, {
+        textIds: ['#bsFaq'],
+        repeaterIds: ['#bsFaqRepeater'],
+        anchor: '1. Complete the 120-hour pre-licensing course approved by the Florida Department of Financial Services.',
+        heading: 'Questions'
+    });
+    injectSeoSchema(faqsVisible ? FAQ_DATA : []);
 
     console.log('✅ Bail School page ready');
 });
@@ -321,7 +328,7 @@ function postToEmbed(msg) {
 
 // ─── STRUCTURED DATA ─────────────────────────────────────────────────────────
 
-function injectSeoSchema() {
+function injectSeoSchema(visibleFaqs) {
     try {
         const org = {
             '@type': 'Organization',
@@ -335,10 +342,13 @@ function injectSeoSchema() {
             ]
         };
 
-        const faqSchema = {
+        const faqList = Array.isArray(visibleFaqs)
+            ? visibleFaqs.filter((item) => item && String(item.question || '').trim() && String(item.answer || '').trim())
+            : [];
+        const faqSchema = faqList.length ? {
             '@context': 'https://schema.org',
             '@type': 'FAQPage',
-            mainEntity: FAQ_DATA.map((item) => ({
+            mainEntity: faqList.map((item) => ({
                 '@type': 'Question',
                 name: item.question,
                 acceptedAnswer: {
@@ -346,7 +356,7 @@ function injectSeoSchema() {
                     text: item.answer
                 }
             }))
-        };
+        } : null;
 
         const course20hrSchema = {
             '@context': 'https://schema.org',
@@ -430,14 +440,15 @@ function injectSeoSchema() {
             ]
         };
 
-        wixSeo.setStructuredData([
+        const schemas = [
             eduOrgSchema,
-            faqSchema,
             course20hrSchema,
             course120hrSchema,
             simulatorSchema,
             breadcrumbSchema
-        ]);
+        ];
+        if (faqSchema) schemas.splice(1, 0, faqSchema);
+        wixSeo.setStructuredData(schemas);
         console.log('✅ Structured data injected (EduOrg, FAQ, Courses, Breadcrumb)');
     } catch (err) {
         console.error('❌ SEO schema injection error:', err);

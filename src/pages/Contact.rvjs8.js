@@ -17,6 +17,7 @@ import wixSeo from 'wix-seo';
 import wixLocation from 'wix-location';
 import wixWindowFrontend from 'wix-window-frontend';
 import { applyAaButtonFill, AA_BUTTONS } from 'public/aaButtonFill';
+import { renderVisibleFaqs } from 'public/visibleFaq';
 
 $w.onReady(async function () {
     // Studio has none of the form, button, or dropdown ids this file binds.
@@ -72,6 +73,36 @@ function fixPlaceholderHeadings() {
     });
 }
 
+const CONTACT_FAQS = [
+    {
+        question: 'Where is Shamrock Bail Bonds located?',
+        answer: "Shamrock Bail Bonds is at 1528 Broadway, Fort Myers, FL 33901, in downtown Fort Myers across from the Lee County Justice Center. We've been there since 2012. Office walk-in hours Mon–Fri 9–5 · Phones answered 24/7."
+    },
+    {
+        question: 'What is the easiest way to start the bail process?',
+        answer: 'If you have an ID, you can start online at paperwork.shamrockbailbonds.biz to scan your license and sign the paperwork electronically. Or call us 24/7 at (239) 332-2245, text (239) 955-0178, or call (727) 295-2245 for Spanish.'
+    },
+    {
+        question: 'Can I use Telegram to post bail?',
+        answer: 'Yes. Search @ShamrockBail_bot on Telegram for conversational intake, ID scan, quote calculator, and automated paperwork links.'
+    }
+];
+
+function contactFaqSchema(items) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: items.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.answer
+            }
+        }))
+    };
+}
+
 function updatePageSEO() {
     const pageTitle = "Contact Shamrock Bail Bonds | 24/7 Emergency Dispatch Fort Myers FL";
     const pageDesc = "Need bail bond help? Call or text Shamrock Bail Bonds 24/7 at (239) 332-2245, start paperwork online at paperwork.shamrockbailbonds.biz, or visit 1528 Broadway, Fort Myers, FL 33901.";
@@ -83,7 +114,13 @@ function updatePageSEO() {
 
     
 
-    wixSeo.setStructuredData([
+    const faqsVisible = renderVisibleFaqs($w, CONTACT_FAQS, {
+        textIds: ['#contactFaq'],
+        repeaterIds: ['#contactFaqRepeater'],
+        anchor: 'Shamrock Bail Bonds is licensed to serve all 67 Florida counties.',
+        heading: 'Questions'
+    });
+    const schemas = [
         {
             "@context": "https://schema.org",
             "@type": "ContactPage",
@@ -155,38 +192,10 @@ function updatePageSEO() {
                     "https://www.yelp.com/biz/shamrock-bail-bonds-fort-myers"
                 ]
             }
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Where is Shamrock Bail Bonds located?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Shamrock Bail Bonds is located at 1528 Broadway, Fort Myers, FL 33901 — directly across the street from the Lee County Justice Center and steps from the Ortiz Ave Core Facility. Office walk-in hours Mon–Fri 9–5 · Phones answered 24/7."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What is the easiest way to start the bail process?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "If you have an ID, you can start online at paperwork.shamrockbailbonds.biz to scan your license and sign paperwork electronically. For phone assistance, call Shannon or our live dispatchers 24/7 at (239) 332-2245."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can I use Telegram to post bail?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes. Search @ShamrockBail_bot on Telegram for conversational intake, ID scan, quote calculator, and automated paperwork links."
-                    }
-                }
-            ]
         }
-    ]);
+    ];
+    if (faqsVisible) schemas.push(contactFaqSchema(CONTACT_FAQS));
+    wixSeo.setStructuredData(schemas);
 }
 
 async function loadJails() {

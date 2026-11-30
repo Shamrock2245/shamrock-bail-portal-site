@@ -44,6 +44,7 @@ import {
     trackFirstAppearanceAction,
     trackFirstAppearancePageView
 } from 'backend/first-appearance-api';
+import { renderVisibleFaqs } from 'public/visibleFaq';
 
 // ─── CONSTANTS ────────────────────────────────────────────────────────────────
 
@@ -85,7 +86,7 @@ const FAQ_DATA = [
     {
         question: 'How long after arrest is the First Appearance held in Florida?',
         answer:
-            "Under Florida Rule of Criminal Procedure 3.130, a First Appearance hearing must be held within 24 hours of arrest. This timeline applies statewide — including Lee, Collier, Charlotte, and all 67 Florida counties. If the 24-hour window passes without a hearing, the defendant may be entitled to release."
+            'Under Florida Rule of Criminal Procedure 3.130, a person who is arrested and held in custody gets a First Appearance hearing within 24 hours of arrest. That applies in all 67 Florida counties. At the hearing a judge reviews the charges and sets or reviews the bond.'
     },
     {
         question: "Can I attend my loved one's First Appearance hearing?",
@@ -105,17 +106,12 @@ const FAQ_DATA = [
     {
         question: 'What if the judge sets a high bond amount at First Appearance?',
         answer:
-            'Call Shamrock Bail Bonds at (239) 332-2245 once the bond amount is set. We only require 10% of the bond amount to post bail. Our bondsmen are available 24/7 and can begin the paperwork process while you are still watching the First Appearance hearing.'
+            "Call Shamrock Bail Bonds at (239) 332-2245 once the bond amount is set. In Florida the premium is 10% of the bond amount, with a $100 minimum per charge, and we offer payment plans. Phones are answered 24/7, and we'll start the paperwork with you as soon as you're ready."
     },
     {
         question: 'What is the difference between First Appearance and Arraignment?',
         answer:
-            'First Appearance happens within 24 hours of arrest and focuses exclusively on bail — the defendant does not enter a plea. Arraignment is a separate, later hearing (typically within 21 days of arrest for misdemeanors, or at information filing for felonies) where the defendant formally responds to charges with a guilty, not guilty, or no contest plea.'
-    },
-    {
-        question: 'What if there is no probable cause at First Appearance?',
-        answer:
-            'If the judge finds no probable cause at First Appearance, the defendant must be released immediately under Florida law. The arrest report is reviewed to determine whether there is sufficient evidence that a crime was committed. If probable cause is not established within 33 days (for felonies) or 48 hours (for county court offenses), the charges may be dismissed.'
+            "First Appearance takes place within 24 hours of arrest and focuses on bond and release conditions. The defendant doesn't enter a plea. Arraignment is a separate, later hearing where the defendant formally answers the charges. The court or the defendant's attorney can confirm when it's scheduled."
     },
     {
         question: 'Can the bond amount be changed after First Appearance?',
@@ -130,7 +126,7 @@ const FAQ_DATA = [
     {
         question: 'When can Shamrock Bail Bonds post bail after First Appearance?',
         answer:
-            'Shamrock Bail Bonds can help with the bail process after the bond amount is set at First Appearance — even while the hearing is still in progress. Our office at 1528 Broadway, Fort Myers is steps from the Lee County Justice Center. We post the bond once the paperwork and payment are complete.'
+            'Once the judge sets the bond amount at First Appearance, Shamrock Bail Bonds can begin the paperwork with you. Our office is at 1528 Broadway in Fort Myers, across from the Lee County Justice Center. We post the bond once the paperwork and premium are complete, and the jail handles the release on its own timeline.'
     },
     {
         question: 'What happens if someone misses their First Appearance?',
@@ -140,7 +136,7 @@ const FAQ_DATA = [
     {
         question: 'Does Shamrock Bail Bonds handle all Florida counties?',
         answer:
-            "Yes. Shamrock Bail Bonds serves all 67 Florida counties. Our Fort Myers office specializes in Southwest Florida (Lee, Collier, Charlotte, Hendry, DeSoto, Sarasota, Manatee), but we process bonds statewide — including Orange, Hillsborough, Palm Beach, Broward, and Miami-Dade. A $100 transfer fee applies and may be waived at our discretion (counties outside Lee and Charlotte)."
+            'Yes. Shamrock Bail Bonds serves all 67 Florida counties and writes transfer bonds nationwide. Our Fort Myers office focuses on Southwest Florida (Lee, Collier, Charlotte, Hendry, DeSoto, Sarasota and Manatee), and we handle bonds statewide, including Orange, Hillsborough, Palm Beach, Broward and Miami-Dade. For counties outside Lee and Charlotte, a $100 transfer fee applies. It pays a licensed local agent in that county who posts the bond for us.'
     }
 ];
 
@@ -155,7 +151,13 @@ $w.onReady(function () {
     const route = resolvePathRoute();
     const focusSlug = route.kind === 'unknown' ? '' : resolveFocusSlug(route);
     const shownContent = renderCountyContent(route);
-    const seoWork = [setupSEO(focusSlug), applyCountyUrlSeo(route, shownContent)];
+    const faqsVisible = renderVisibleFaqs($w, FAQ_DATA, {
+        textIds: ['#faFaq'],
+        repeaterIds: ['#faFaqRepeater'],
+        anchor: 'A licensed agent posts the bond after that paperwork and payment are in place.',
+        heading: 'Questions'
+    });
+    const seoWork = [setupSEO(focusSlug, faqsVisible ? FAQ_DATA : []), applyCountyUrlSeo(route, shownContent)];
     injectCrawlableCopy(focusSlug);
     setupEmbed(focusSlug);
     sendCountyData(focusSlug);
@@ -617,7 +619,7 @@ function injectCrawlableCopy(focusSlug) {
 // Called from onReady; the returned promise is part of what onReady returns,
 // so SSR waits for it (rendering cycle 1).
 
-function setupSEO(focusSlug) {
+function setupSEO(focusSlug, visibleFaqs) {
     try {
         let title = PAGE_TITLE;
         let desc = PAGE_DESC;
@@ -638,14 +640,16 @@ function setupSEO(focusSlug) {
 
         
 
+        const schemas = [
+            buildBreadcrumbSchema(),
+            buildArticleSchema(),
+            buildBailBondServiceSchema(),
+            buildLocalBusinessSchema()
+        ];
+        const faqSchema = buildFaqSchema(visibleFaqs);
+        if (faqSchema) schemas.splice(1, 0, faqSchema);
         return wixSeo
-            .setStructuredData([
-                buildBreadcrumbSchema(),
-                buildFaqSchema(),
-                buildArticleSchema(),
-                buildBailBondServiceSchema(),
-                buildLocalBusinessSchema()
-            ])
+            .setStructuredData(schemas)
             .then(() => console.log('✅ SEO: Full structured data set (h4fpl hub)', focusSlug || ''))
             .catch((err) => console.error('❌ SEO setStructuredData error:', err));
     } catch (err) {
@@ -677,15 +681,15 @@ function buildBreadcrumbSchema() {
     };
 }
 
-function buildFaqSchema() {
+function buildFaqSchema(items) {
+    const list = Array.isArray(items)
+        ? items.filter((f) => f && String(f.question || '').trim() && String(f.answer || '').trim())
+        : [];
+    if (!list.length) return null;
     return {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        speakable: {
-            '@type': 'SpeakableSpecification',
-            cssSelector: ['.faq-question', '.faq-answer-inner', 'h1', 'h2', '.section-subtitle']
-        },
-        mainEntity: FAQ_DATA.map((f) => ({
+        mainEntity: list.map((f) => ({
             '@type': 'Question',
             name: f.question,
             acceptedAnswer: {

@@ -99,7 +99,8 @@ test('write-up re-apply always writes (alternating a trailing zero-width space)'
 });
 
 test('FAQ repeater data is re-applied after #dataset1', () => {
-    assert.match(src, /reapplyAfterDatasetBinding\(\$wFn, repeater, \(\) => \{[\s\S]*?repeater\.data = faqs\.map[\s\S]*?\}, \['#dataset1'\]\);/);
+    assert.match(src, /reapplyAfterDatasetBinding\(\$wFn, repeater, \(\) => \{[\s\S]*?refillRepeaterData\(repeater, faqs\)[\s\S]*?\}, \['#dataset1', '#dynamicDataset', '#countyDataset'\], \[10000, 15000\]\);/);
+    assert.match(src, /repeater\.data = \[\];[\s\S]*?repeater\.data = next;/);
     const timers = [];
     const reapply = loadReapply()((fn, ms) => { timers.push({ fn, ms }); return { unref() {} }; });
     const readyCbs = [];
