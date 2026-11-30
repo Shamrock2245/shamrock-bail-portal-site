@@ -679,3 +679,108 @@ a:hover {
     display: flex;
   }
 }
+/* ============================================
+   WHITE-ON-GREEN BUTTON FILLS (contrast sweep 2026-11-17, redone 2026-11-24)
+   Studio buttons filled #00A86B (3.08:1 with white 16px text) or #10B981
+   (2.54:1) fail WCAG AA 4.5:1. #007A51 is the fill the header/hero CTAs
+   already use (5.38:1 white), hover #006644 (8.0:1).
+   PR #121 targeted these by #comp-... id, but Wix rewrites #comp-... selectors
+   in global.css to #wixui-comp-..., which matches nothing. Page code now adds
+   custom classes (public/aaButtonFill.js) to exactly these buttons:
+     .btn-green-aa (Studio buttons: fill/hover vars)
+       Home #button2, Contact #button5 + #button4, How Bail Works #button1 +
+       #button4, Bail School #button1 + #button4, county item #startOnlineBtn
+     .btn-green-aa-solid (Stylable button that paints its own background)
+       Home #startBondButton
+   No other button (outlined, gold, white) changes.
+   ============================================ */
+.btn-green-aa {
+  --bg: 0, 122, 81 !important;
+  --bgh: 0, 102, 68 !important;
+}
+
+.btn-green-aa-solid {
+  background-color: #007A51 !important;
+}
+
+.btn-green-aa-solid:hover {
+  background-color: #006644 !important;
+}
+
+/* ============================================
+   COUNTY ITEM PAGE (Florida Counties (Item), ygoim): show the write-up and quick facts
+   #box35 (comp-mvsbu2xu) holds the county write-up (#countyAboutText) and the
+   city/jail link list. It is set to Hide in Studio at every breakpoint, and
+   #leeAnswersSection (comp-mvsfvdu9, quick facts) is set to Hide at <=1000px.
+   Velo .show()/.expand() can't override a Studio breakpoint Hide, so this
+   clears the layout display var; the boxes fall back to their own flex
+   display. Wix rewrites #comp-... selectors in global.css to #wixui-comp-...,
+   which matches nothing, so page code adds these custom classes with
+   customClassList (Wix's documented way to target an element from
+   global.css). Remove once both are unhidden in Studio. Checked live 2026-11-24.
+   ============================================ */
+.county-writeup-box,       /* #box35: county write-up + city links */
+.county-quickfacts-section { /* #leeAnswersSection: quick facts */
+  --l_display: initial !important;
+}
+
+/* Write-up heading (#text61, an h5) renders 16px on desktop, smaller than its
+   18px body and the 36px section headings beside it. Match the siblings. */
+.county-writeup-heading h5 {
+  font-size: clamp(24px, 2.5vw, 36px) !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+}
+
+/* City/jail links in the write-up: underlined, and at least ~40px tall on phones. */
+.county-writeup-text a {
+  text-decoration: underline;
+}
+.county-writeup-text li {
+  margin: 4px 0;
+}
+@media (max-width: 750px) {
+  /* block (not inline-block) so a wrapped link keeps its bullet on line one */
+  .county-writeup-text li a {
+    display: block;
+    padding: 8px 0;
+  }
+  /* in-sentence links (city -> county, jail -> county): bigger tap area, no reflow */
+  .county-writeup-text p a {
+    padding: 10px 0;
+  }
+}
+
+/* ============================================
+   COUNTY ITEM PAGE: "Nearby Florida counties" box (#box45, comp-mvsikr70)
+   Set to Hide in Studio at every breakpoint and sized 21.7% wide on desktop.
+   Page code adds .county-nearby-box once #countyLinksText has links, plus the
+   write-up heading/text classes on #text71 / #countyLinksText so it matches
+   the write-up box above. Full width like its siblings.
+   ============================================ */
+.county-nearby-box {
+  --l_display: initial !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  align-self: stretch !important;
+}
+
+.county-nearby-links p,
+.county-nearby-links li,
+.county-nearby-links a {
+  font-size: clamp(16px, 1.25vw, 18px) !important;
+  line-height: 1.6 !important;
+}
+
+/* Long fallback list (statewide directory): columns on wider screens */
+@media (min-width: 751px) {
+  .county-nearby-directory ul {
+    columns: 3;
+    column-gap: 32px;
+  }
+  .county-nearby-directory li {
+    break-inside: avoid;
+  }
+}
