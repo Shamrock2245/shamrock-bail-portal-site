@@ -8,7 +8,7 @@
 import cityLandings from 'backend/data/florida-city-landings.json';
 import localGeo from 'backend/data/florida-local-geo.json';
 import { PHONE_PRIMARY, ADDRESS, SITE_URL } from 'backend/seoConfig';
-import { formatCityHeroHeadline } from 'public/cityHeroHeadline';
+import { formatCityHeroHeadline, formatCitySeoTitle } from 'public/cityHeroHeadline';
 
 export function normalizeLandingSlug(raw) {
     return String(raw || '')
@@ -145,6 +145,7 @@ export function buildLandingCopy(landing, parent = {}) {
     const holdingAddr = landing.holdingAddress || jail;
     const office = ADDRESS.formatted;
     const isJail = landing.type === 'jail';
+    const secondCounty = landing.countyName2;
     const placeLabel = isJail ? name : `${name}, ${county} County`;
     const sitesSentence = buildJailSitesSentence(county, landing.jailSites);
 
@@ -158,7 +159,7 @@ export function buildLandingCopy(landing, parent = {}) {
     // Cities: "{City} Bail Bonds ({County} County)". Jails keep the release headline.
     const heroHeadline = isJail
         ? `${name} Bail Bonds — 24/7 Bail Help`
-        : formatCityHeroHeadline(name, county);
+        : formatCityHeroHeadline(name, county, secondCounty);
 
     const heroSub = isJail
         ? `Licensed Florida agents post bond at ${name}. Call ${phone} any time.`
@@ -226,7 +227,7 @@ export function buildLandingCopy(landing, parent = {}) {
         faqs,
         metaTitle: isJail
             ? `${name} Bail Bonds | 24/7 ${county} County | Shamrock`
-            : `${name} Bail Bonds | 24/7 ${county} County Jail | Shamrock`,
+            : formatCitySeoTitle(name, county, secondCounty),
         metaDescription: isJail
             ? `24/7 bail bonds at ${name}. ${county} County bonds, payment plans, licensed Florida agents. Call ${phone}.`
             : `24/7 ${name} bail bonds. We post at ${jail}. Payment plans. Licensed since 2012. Call ${phone}.`,

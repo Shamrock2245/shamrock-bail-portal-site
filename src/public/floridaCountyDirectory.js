@@ -143,13 +143,14 @@ export function appendHubCountyDirectory(currentHtml, directoryHtml) {
 
 /**
  * City and jail landing pages under /florida-bail-bonds/{slug}.
- * county is the parent county slug. Used for crawlable parent/child links.
+ * county is the parent county slug. county2 is optional, and only a city
+ * that sits in two counties sets it. Used for crawlable parent/child links.
  */
 export const FLORIDA_CITY_PAGES = [
     { slug: 'gainesville', name: "Gainesville", county: 'alachua', type: 'city' },
     { slug: 'fort-lauderdale', name: "Fort Lauderdale", county: 'broward', type: 'city' },
     { slug: 'charlotte-county-jail', name: "Charlotte County Jail", county: 'charlotte', type: 'jail' },
-    { slug: 'englewood', name: "Englewood", county: 'charlotte', type: 'city' },
+    { slug: 'englewood', name: "Englewood", county: 'charlotte', county2: 'sarasota', type: 'city' },
     { slug: 'port-charlotte', name: "Port Charlotte", county: 'charlotte', type: 'city' },
     { slug: 'punta-gorda', name: "Punta Gorda", county: 'charlotte', type: 'city' },
     { slug: 'collier-county-jail', name: "Collier County Jail", county: 'collier', type: 'jail' },
@@ -195,6 +196,10 @@ function cityLinkLabel(page) {
     return page.name + ' bail bonds';
 }
 
+function countyBailAnchor(slug, name) {
+    return '<a href="/florida-bail-bonds/' + slug + '">' + escapeHtml(name) + ' County bail bonds</a>';
+}
+
 function cityListHtml(pages) {
     return '<ul>' + pages.map(function (page) {
         return '<li><a href="/florida-bail-bonds/' + page.slug + '">' + escapeHtml(cityLinkLabel(page)) + '</a></li>';
@@ -204,7 +209,8 @@ function cityListHtml(pages) {
 /**
  * Local links for a county, city or jail page.
  * County page: its city and jail pages. City or jail page: a link back to the
- * parent county plus the other pages in that county. Unknown slug: ''.
+ * parent county plus the other pages in that county. A city with county2
+ * names both counties in that sentence. Unknown slug: ''.
  */
 export function buildLocalLinksHtml(slug) {
     const key = String(slug || '').trim().toLowerCase();
@@ -213,10 +219,15 @@ export function buildLocalLinksHtml(slug) {
     if (own) {
         const countyName = countyNameForSlug(own.county);
         if (!countyName) return '';
+        const secondSlug = String(own.county2 || '').trim().toLowerCase();
+        const secondName = secondSlug && secondSlug !== own.county ? countyNameForSlug(secondSlug) : '';
         const siblings = FLORIDA_CITY_PAGES.filter(function (page) {
             return page.county === own.county && page.slug !== own.slug;
         });
-        let html = '<p>' + escapeHtml(own.name) + ' is in ' + escapeHtml(countyName) + ' County. See <a href="/florida-bail-bonds/' + own.county + '">' + escapeHtml(countyName) + ' County bail bonds</a> for county-wide jail, court and bond information.</p>';
+        const intro = secondName
+            ? escapeHtml(own.name) + ' is split between ' + escapeHtml(countyName) + ' and ' + escapeHtml(secondName) + ' counties. See ' + countyBailAnchor(own.county, countyName) + ' or ' + countyBailAnchor(secondSlug, secondName)
+            : escapeHtml(own.name) + ' is in ' + escapeHtml(countyName) + ' County. See ' + countyBailAnchor(own.county, countyName);
+        let html = '<p>' + intro + ' for county-wide jail, court and bond information.</p>';
         if (siblings.length) {
             html += '<p>Other ' + escapeHtml(countyName) + ' County pages:</p>' + cityListHtml(siblings);
         }
