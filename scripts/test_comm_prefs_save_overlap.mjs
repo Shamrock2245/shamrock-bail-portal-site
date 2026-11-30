@@ -20,24 +20,61 @@ function makeHarness() {
     const make = (id) => {
         const listeners = {};
         const classes = new Set();
+        const children = [];
         const el = {
             id, value: 'x', checked: true, textContent: '', className: '', disabled: false,
+            dataset: {}, readOnly: false, hidden: false, children,
             classList: {
                 add: (c) => classes.add(c),
                 remove: (c) => classes.delete(c),
-                toggle: (c, on) => (on === undefined ? !classes.has(c) : on) ? classes.add(c) : classes.delete(c),
+                toggle: (c, on) => ((on === undefined ? !classes.has(c) : on) ? classes.add(c) : classes.delete(c)),
                 contains: (c) => classes.has(c)
             },
+            setAttribute: () => {},
+            getAttribute: () => null,
+            removeAttribute: () => {},
+            appendChild: (child) => { children.push(child); return child; },
+            remove: () => {},
             addEventListener: (t, fn) => { (listeners[t] ||= []).push(fn); },
             click: () => { if (!el.disabled) (listeners.click || []).forEach((fn) => fn()); },
             closest: () => el,
-            querySelector: () => el
+            querySelector: () => null,
+            querySelectorAll: () => []
         };
         return el;
     };
+    const cards = {};
+    const groups = {};
+    const buttons = [];
+    for (const ch of ['sms', 'whatsapp', 'telegram', 'email', 'call']) {
+        const info = make('info-' + ch);
+        const card = make('card-' + ch);
+        card.querySelector = (sel) => {
+            if (sel === '.info') return info;
+            const cls = sel.replace(/^\./, '');
+            return info.children.find((c) => c.className === cls) || null;
+        };
+        cards[ch] = card;
+        const yes = make('yes-' + ch);
+        const no = make('no-' + ch);
+        yes.dataset = { channel: ch, value: 'yes' };
+        no.dataset = { channel: ch, value: 'no' };
+        groups[ch] = make('choice-' + ch);
+        groups[ch].querySelectorAll = () => [yes, no];
+        buttons.push(yes, no);
+    }
     const document = {
+        referrer: '',
         getElementById: (id) => { if (!els.has(id)) els.set(id, make(id)); return els.get(id); },
-        querySelectorAll: () => []
+        createElement: () => make('created'),
+        querySelector: (sel) => {
+            let m = String(sel).match(/^\.consent-card\[data-channel="(\w+)"\]$/);
+            if (m) return cards[m[1]] || null;
+            m = String(sel).match(/^\.choice\[aria-labelledby="name-(\w+)"\]$/);
+            if (m) return groups[m[1]] || null;
+            return null;
+        },
+        querySelectorAll: (sel) => (sel === '.choice-btn' ? buttons : [])
     };
     // fake timers
     let now = 0; let nextId = 1; const timers = new Map();
@@ -49,17 +86,25 @@ function makeHarness() {
     };
     const sent = [];
     let onMessage;
+    const parent = { postMessage: (m) => sent.push(m) };
     const window = {
-        parent: { postMessage: (m) => sent.push(m) },
+        parent,
         addEventListener: (t, fn) => { if (t === 'message') onMessage = fn; }
     };
-    vm.runInNewContext(script, { document, window, setTimeout, clearTimeout });
+    const location = { ancestorOrigins: ['https://www.shamrockbailbonds.biz'] };
+    vm.runInNewContext(script, { document, window, location, URL, URLSearchParams, setTimeout, clearTimeout });
+    // The Yes/No embed only posts a save after the visitor picks a channel.
+    buttons.find((b) => b.dataset.channel === 'sms' && b.dataset.value === 'yes').click();
     const btn = document.getElementById('btnSave');
     return {
         btn, sent, advance,
         toast: document.getElementById('statusToast'),
         lastUpdated: document.getElementById('lastUpdated'),
-        reply: (msg) => onMessage({ data: msg })
+        reply: (msg) => onMessage({
+            source: parent,
+            origin: 'https://www.shamrockbailbonds.biz',
+            data: msg
+        })
     };
 }
 
@@ -156,9 +201,9 @@ function makeHarness() {
     assert.match(page, /finally \{\s+saveInFlight = false;/);
 }
 
-// Element IDs the page code and styles rely on stay put.
+// Element IDs the form relies on stay put. Channel controls are the Yes/No groups.
 for (const id of ['btnSave', 'statusToast', 'lastUpdated', 'firstName', 'lastName', 'phone', 'email', 'caseNumber',
-    'toggleSms', 'toggleWhatsapp', 'toggleTelegram', 'toggleEmail']) {
+    'choiceSms', 'choiceWhatsapp', 'choiceTelegram', 'choiceEmail', 'choiceCall']) {
     assert.ok(html.includes(`id="${id}"`), `embed keeps #${id}`);
 }
 
