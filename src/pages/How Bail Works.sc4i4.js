@@ -449,7 +449,7 @@ async function setupFAQ() {
         {
             _id: "2",
             title: "How much does a bail bond cost in Florida?",
-            answer: "A Florida bail bond costs 10% of the total bail amount, with a $100 minimum per charge. This premium is regulated by the Florida Department of Financial Services and is non-negotiable. For example, a $10,000 bail requires a $1,000 premium. A $100 transfer fee applies for counties outside Lee and Charlotte County."
+            answer: "A Florida bail bond costs 10% of the total bail amount, with a $100 minimum per charge. This premium is regulated by the Florida Department of Financial Services and is non-negotiable. For example, a $10,000 bail requires a $1,000 premium. For counties outside Lee and Charlotte, a $100 transfer fee applies. It pays a licensed local agent in that county who posts the bond for us."
         },
         {
             _id: "3",
@@ -567,13 +567,20 @@ async function setupFAQ() {
             if (!aOk) console.warn('[FAQ] answer element missing in repeater item');
         });
 
-        rep.data = data;
+        try {
+            rep.data = [];
+            rep.data = data;
+        } catch (e) {
+            console.error('[X] FAQ repeater data write failed', e);
+            return updatePageSEO([]);
+        }
         console.log('[OK] FAQ Repeater populated with', data.length, 'items id=', rep.id);
     } else {
         console.error('[X] FAQ repeater not found (tried #faqRepeater and $w("Repeater"))');
+        return updatePageSEO([]);
     }
 
-    // Trigger SEO Update with FAQ structured data
+    // FAQPage matches the repeater. No repeater: do not emit FAQ JSON-LD.
     return updatePageSEO(data);
 }
 
@@ -589,19 +596,24 @@ function updatePageSEO(faqItems) {
 
     
 
-    // 1. FAQ Schema (built from visible FAQ items)
-    const faqSchema = {
+    const visibleFaqs = (Array.isArray(faqItems) ? faqItems : []).filter((item) => {
+        const question = String((item && (item.title || item.question || item.q)) || '').trim();
+        const answer = String((item && (item.answer || item.a)) || '').trim();
+        return question && answer;
+    });
+    // FAQPage is emitted only for items written into the repeater.
+    const faqSchema = visibleFaqs.length ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": faqItems.map(item => ({
+        "mainEntity": visibleFaqs.map(item => ({
             "@type": "Question",
-            "name": item.title || item.question || item.q || "Question",
+            "name": item.title || item.question || item.q,
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": item.answer || item.a || "Answer"
+                "text": item.answer || item.a
             }
         }))
-    };
+    } : null;
 
     // 2. BreadcrumbList Schema
     const breadcrumbSchema = {
@@ -680,7 +692,8 @@ function updatePageSEO(faqItems) {
         ]
     };
 
-    const schemas = [localBusinessSchema, breadcrumbSchema, faqSchema];
+    const schemas = [localBusinessSchema, breadcrumbSchema];
+    if (faqSchema) schemas.push(faqSchema);
     try {
         const res = wixSeoFrontend.setStructuredData(schemas);
         if (res && typeof res.then === 'function') {

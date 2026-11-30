@@ -42,7 +42,9 @@ export const buildFirstAppearanceSeo = real.buildFirstAppearanceSeo;
         .replace("import { buildPaperworkLaunchpadUrl } from 'public/portal-config';", 'const buildPaperworkLaunchpadUrl = () => "";')
         .replace("from 'public/first-appearance-seo';", `from ${JSON.stringify(pathToFileURL(wrapper).href)};`)
         .replace(/import \{\s*getFirstAppearanceSchedules,\s*trackFirstAppearanceAction,\s*trackFirstAppearancePageView\s*\} from 'backend\/first-appearance-api';/,
-            'const { getFirstAppearanceSchedules, trackFirstAppearanceAction, trackFirstAppearancePageView } = globalThis.__fa.api;');
+            'const { getFirstAppearanceSchedules, trackFirstAppearanceAction, trackFirstAppearancePageView } = globalThis.__fa.api;')
+        .replace("import { renderVisibleFaqs } from 'public/visibleFaq';",
+            'const renderVisibleFaqs = () => false;');
     assert.equal(/^import .* from '(wix-|backend\/|public\/)/m.test(src), false, 'all Wix imports stubbed');
     const file = join(tmp, `page-${variant}.mjs`);
     writeFileSync(file, src);
