@@ -75,19 +75,38 @@ const el = {
     expanded: false,
     expand() { this.expanded = true; }
 };
-const $w = (sel) => {
-    if (sel === 'Text') return { id: 'comp-areas' };
-    if (sel === '#comp-areas') return el;
-    throw new Error('missing ' + sel);
-};
-assert.equal(renderVisibleFaqs($w, [
+const faqItems = [
     { question: 'Where is Shamrock Bail Bonds located?', answer: "We've been there since 2012." }
-], {
+];
+const faqOpts = {
     textIds: ['#contactFaq'],
     repeaterIds: ['#contactFaqRepeater'],
     anchor: 'Shamrock Bail Bonds is licensed to serve all 67 Florida counties.'
-}), true);
+};
+const other = {
+    id: 'comp-hours',
+    text: 'Office walk-in hours Mon–Fri 9–5 · Phones answered 24/7',
+    html: '<p class="font_8">Office walk-in hours Mon–Fri 9–5 · Phones answered 24/7</p>'
+};
+// $w('Text') is an array even for one match, and the array itself has no .id.
+const asArray = (sel) => {
+    if (sel === 'Text') return [other, el];
+    throw new Error('missing ' + sel);
+};
+assert.equal(renderVisibleFaqs(asArray, faqItems, faqOpts), true);
 assert.equal(el.expanded, true);
+assert.equal(el.html.includes("We've been there since 2012."), true);
+assert.equal(other.html.includes("We've been there since 2012."), false, 'only the anchor paragraph is extended');
+
+el.html = host;
+el.expanded = false;
+const byIdString = (sel) => {
+    if (sel === 'Text') return { id: 'comp-hours, comp-areas' };
+    if (sel === '#comp-areas') return el;
+    if (sel === '#comp-hours') return other;
+    throw new Error('missing ' + sel);
+};
+assert.equal(renderVisibleFaqs(byIdString, faqItems, faqOpts), true);
 assert.equal(el.html.includes("We've been there since 2012."), true);
 assert.equal(renderVisibleFaqs(() => { throw new Error('no elements'); }, items, { anchor: 'missing anchor' }), false);
 

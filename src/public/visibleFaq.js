@@ -65,13 +65,29 @@ export function appendFaqHtml(existingHtml, items, heading) {
     return html + block;
 }
 
-function textIds(scope) {
+/**
+ * $w('Text') is an array even when one Text matches, and that array has no
+ * .id. Walk the elements. A single element, or a comma-separated id string
+ * from an older multi-selector, is handled too.
+ */
+function textElements(scope) {
     const nodes = select(scope, 'Text');
     if (!nodes) return [];
-    return String(nodes.id || '')
-        .split(',')
-        .map((id) => id.trim())
-        .filter(Boolean);
+    if (typeof nodes.forEach === 'function' && typeof nodes.html !== 'string') {
+        const list = [];
+        nodes.forEach((el) => {
+            if (el) list.push(el);
+        });
+        return list;
+    }
+    if (typeof nodes.html === 'string' || typeof nodes.text === 'string') return [nodes];
+    const ids = String(nodes.id || '').split(',').map((id) => id.trim()).filter(Boolean);
+    const list = [];
+    for (let i = 0; i < ids.length; i++) {
+        const el = select(scope, '#' + ids[i].replace(/^#/, ''));
+        if (el) list.push(el);
+    }
+    return list;
 }
 
 function writeText(el, html) {
@@ -140,10 +156,9 @@ export function renderVisibleFaqs($wFn, items, options) {
 
     const anchor = String(opts.anchor || '');
     if (!anchor) return false;
-    const ids = textIds($wFn);
-    for (let i = 0; i < ids.length; i++) {
-        const el = select($wFn, '#' + ids[i].replace(/^#/, ''));
-        if (!el) continue;
+    const texts = textElements($wFn);
+    for (let i = 0; i < texts.length; i++) {
+        const el = texts[i];
         const text = typeof el.text === 'string' ? el.text : '';
         const html = typeof el.html === 'string' ? el.html : '';
         if (text.indexOf(anchor) === -1 && html.indexOf(anchor) === -1) continue;
