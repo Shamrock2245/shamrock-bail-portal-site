@@ -710,6 +710,13 @@ async function paintCountyHeroAndAbout() {
         const county = softenLeeCountyPage(data);
         generatedCounty = county;
         const content = county.content || {};
+        if (county.parent_county_name_2 && county.seo && county.seo.meta_title) {
+            try {
+                if (wixSeoFrontend && typeof wixSeoFrontend.setTitle === 'function') {
+                    await Promise.resolve(wixSeoFrontend.setTitle(county.seo.meta_title));
+                }
+            } catch (e) { /* editor title stays when the SEO API is missing */ }
+        }
         setText(HERO_TEXT_IDS, resolvePrimaryHeroH1(county));
         setText(HERO_SUB_IDS, applyLeeDowntownBooking(content.hero_subheadline, county));
         const aboutTitle = county.landing_type === 'city' || county.landing_type === 'jail'

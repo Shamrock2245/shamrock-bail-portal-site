@@ -219,6 +219,8 @@
       "name": "Englewood",
       "countySlug": "charlotte",
       "countyName": "Charlotte",
+      "countySlug2": "sarasota",
+      "countyName2": "Sarasota",
       "lat": 26.9620,
       "lng": -82.3526,
       "holdingName": "Charlotte County Jail",

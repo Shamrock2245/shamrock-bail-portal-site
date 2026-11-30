@@ -26,7 +26,7 @@ import {
     isSameFacility
 } from 'backend/local-landings';
 import { PHONE_PRIMARY } from 'backend/seoConfig';
-import { formatCityHeroHeadline } from 'public/cityHeroHeadline';
+import { formatCityHeroHeadline, choosePlaceMetaTitle } from 'public/cityHeroHeadline';
 import { sanitizeFastReleaseText } from 'public/sanitizeLandingCopy';
 import { applyIndexedCountyLocal } from 'backend/gsc-county-local';
 
@@ -192,6 +192,10 @@ function transformCountyData(county, landing = null, landingCms = null) {
   ).replace(/ County$/i, '').trim();
   const countyName = parentCountyName;
   const displayName = landing ? landing.name : parentCountyName;
+  const secondCountyName = String((landing && landing.countyName2) || '').replace(/\s+County$/i, '').trim();
+  const splitCountyName = secondCountyName && secondCountyName.toLowerCase() !== countyName.toLowerCase()
+    ? secondCountyName
+    : '';
   const isPlaceLanding = !!(landing && landing.type && landing.type !== 'county');
   const phone = county.primaryPhone || PHONE_PRIMARY.display;
   const phoneDisplay = formatPhoneForDisplay(phone);
@@ -293,6 +297,7 @@ function transformCountyData(county, landing = null, landingCms = null) {
     county_name: isPlaceLanding ? displayName : countyName,
     county_name_full: isPlaceLanding ? displayName : `${countyName} County`,
     parent_county_name: countyName,
+    ...(splitCountyName ? { parent_county_name_2: splitCountyName } : {}),
     county_slug: landing ? landing.slug : normalizeLandingSlug(county.countySlug || countyName),
     first_appearance: firstAppearance,
     county_seat: countySeat,
@@ -373,7 +378,7 @@ function transformCountyData(county, landing = null, landingCms = null) {
       // City H1 is the approved pattern. Jail and county headlines keep CMS copy
       // after "24/7 Fast Release" is rewritten to "24/7 Bail Help".
       hero_headline: sanitizeFastReleaseText(landing && landing.type === 'city'
-        ? (formatCityHeroHeadline(displayName, countyName) || (landingCopy && landingCopy.heroHeadline))
+        ? (formatCityHeroHeadline(displayName, countyName, splitCountyName) || (landingCopy && landingCopy.heroHeadline))
         : isPlaceLanding
           ? (cleanValue(cmsPlace.h1Headline) || (landingCopy && landingCopy.heroHeadline))
           : (county.h1Headline && /bail/i.test(county.h1Headline)
@@ -430,7 +435,7 @@ function transformCountyData(county, landing = null, landingCms = null) {
     // SEO — Enhanced with city-specific long-tails
     seo: {
       meta_title: sanitizeFastReleaseText(isPlaceLanding
-        ? (cleanValue(cmsPlace.seoTitle) || landingCopy.metaTitle)
+        ? choosePlaceMetaTitle(cleanValue(cmsPlace.seoTitle), landingCopy.metaTitle, splitCountyName)
         : (county.seoTitle && /\|/.test(county.seoTitle) && county.seoTitle.length <= 60
           ? county.seoTitle
           : defaultTitle)),
