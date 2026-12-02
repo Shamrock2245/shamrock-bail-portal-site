@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { appendFaqHtml, renderVisibleFaqs, visibleFaqItems } from '../src/public/visibleFaq.js';
+import { appendFaqHtml, buildDedicatedFaqHtml, renderVisibleFaqs, visibleFaqItems } from '../src/public/visibleFaq.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => readFileSync(join(root, rel), 'utf8');
@@ -134,6 +134,16 @@ assert.equal(renderVisibleFaqs(withDedicated, faqItems, faqOpts), true);
 assert.equal(dedicated.expanded, true);
 assert.equal(dedicated.html.includes("We've been there since 2012."), true);
 assert.equal(dedicated.html.includes('<h3'), true);
+const sized = buildDedicatedFaqHtml(faqItems, 'Questions');
+assert.equal(sized.includes('font-size:24px !important'), true, 'heading is 24px');
+assert.equal(sized.includes('font-size:18px !important'), true, 'question is 18px');
+assert.equal(sized.includes('font-size:16px !important'), true, 'answer is 16px');
+assert.equal(sized.includes('line-height:1.5 !important'), true);
+assert.equal(sized.includes('font-weight:700 !important'), true);
+assert.equal(sized.includes('color:inherit !important'), true);
+assert.equal(dedicated.html.includes('font-size:16px !important'), true);
+assert.equal(dedicated.html.includes('font-size:18px !important'), true);
+assert.equal(dedicated.html.includes('font-size:24px !important'), true);
 assert.equal(anchorHost.html, host);
 assert.equal(renderVisibleFaqs(() => { throw new Error('no elements'); }, items, { anchor: 'missing anchor' }), false);
 

@@ -6,6 +6,12 @@ Format: **[Date] — [Version] — [Category] — [Change]**
 
 ---
 
+### 2026-12-02 — v2.8.40 — Dedicated FAQ text stays readable on mobile
+
+**Wix Velo (`src/public/visibleFaq.js`):**
+- The empty Studio Text elements scale their type with the viewport and `!important`, so Contact questions and answers rendered at about 5.57px, and First Appearance and Bail School answers at about 4.875px. The generated HTML now sets the heading to 24px, questions to 18px bold, and answers to 16px, with line-height 1.5. Color is inherited. The sizes are the same on desktop and mobile.
+- Test: `scripts/test_visible_faq.mjs`.
+
 ### 2026-12-02 — v2.8.39 — Contact, First Appearance, and Bail School FAQs use a dedicated text element
 
 **Wix Velo (`src/public/visibleFaq.js`, `src/pages/Contact.rvjs8.js`, `src/pages/First Appearance.eo050.js`, `src/pages/Bail School.i7eev.js`):**
