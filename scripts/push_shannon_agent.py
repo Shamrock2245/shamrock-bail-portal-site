@@ -100,6 +100,9 @@ SEND_DIRECTIONS_TOOL_ID = "tool_3401kjw9ma8peapv05h210c1vp1v"
 CALC_PREMIUM_TOOL_ID = "tool_5901kjtmxsfge3ksgvfsmhqzkv7t"
 OFFICE_VISIT_TOOL_ID = "tool_4901kjzd9re2ery9tmkwjqhy8jn9"
 LEADS_INMATE_STATUS_URL = "https://leads.shamrockbailbonds.biz/api/paperwork/shannon/inmate-status"
+LEADS_REQUEST_ID_URL = "https://leads.shamrockbailbonds.biz/api/paperwork/shannon/request-id-photo"
+LEADS_ID_STATUS_URL = "https://leads.shamrockbailbonds.biz/api/paperwork/shannon/id-status"
+CHECK_ID_TOOL_ID = "tool_3901m107v7bhedq9tt3cc21fc8p4"
 DESK_E164 = "+12399550301"
 NAP_E164 = "+12393322245"
 OFFICE_E164 = NAP_E164
@@ -1034,22 +1037,57 @@ def main() -> int:
         tool_ids = [tid for tid in tool_ids if tid not in drop_ids]
         print(f"Dropped investigator/duplicate tools: {before - len(tool_ids)}")
 
-    req_id_tool_id = "tool_0701m0zcarw2fvsr1gekvsr43djy"
+    req_id_tool_id = ID_TOOL_ID
+    tool_secret = (os.environ.get("ELEVENLABS_TOOL_SECRET") or "").strip()
+    direct_id_headers = None
+    if tool_secret:
+        try:
+            sid = _ensure_el_secret("ELEVENLABS_TOOL_SECRET", tool_secret)
+            direct_id_headers = {
+                "X-API-Key": {"secret_id": sid},
+                "Content-Type": "application/json",
+            }
+        except Exception as exc:
+            print("Direct ID secret lookup skipped:", exc)
+
     try:
+        req_url = LEADS_REQUEST_ID_URL if direct_id_headers else _tool_url("request_id_photo")
         _el_request("PATCH", f"/v1/convai/tools/{req_id_tool_id}", {
             "tool_config": {
                 **id_tool,
                 "name": "request_id_photo",
                 "description": id_tool["description"],
+                "response_timeout_secs": 15,
                 "api_schema": {
                     **id_tool["api_schema"],
-                    "url": _tool_url("request_id_photo"),
+                    "url": req_url,
+                    "request_headers": direct_id_headers or {},
                 },
             }
         })
-        print("Updated request_id_photo tool with phone parameter handling")
+        print(f"Updated request_id_photo ({req_id_tool_id}) -> {req_url}")
     except Exception as exc:
         print("request_id_photo tool patch skipped:", exc)
+
+    check_id_tool_id = existing_names.get(CHECK_ID_TOOL_NAME) or CHECK_ID_TOOL_ID
+    try:
+        chk_url = LEADS_ID_STATUS_URL if direct_id_headers else _tool_url(CHECK_ID_TOOL_NAME)
+        _el_request("PATCH", f"/v1/convai/tools/{check_id_tool_id}", {
+            "tool_config": {
+                **check_id_tool,
+                "name": CHECK_ID_TOOL_NAME,
+                "description": check_id_tool["description"],
+                "response_timeout_secs": 15,
+                "api_schema": {
+                    **check_id_tool["api_schema"],
+                    "url": chk_url,
+                    "request_headers": direct_id_headers or {},
+                },
+            }
+        })
+        print(f"Updated {CHECK_ID_TOOL_NAME} ({check_id_tool_id}) -> {chk_url}")
+    except Exception as exc:
+        print("check_id_upload tool patch skipped:", exc)
 
     save_tool_id = "tool_7001m0xjhw8efbp82qcm2a12mbvh"
     try:
