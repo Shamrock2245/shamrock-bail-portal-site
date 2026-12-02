@@ -116,7 +116,9 @@
     "category": "County Spotlight",
     "hero_image": "sarasota-county-jail-bail-bonds.jpg",
     "draft_id": "2cfeb07e-adcf-4201-add2-ccdcdade9d6d",
-    "status": "DRAFT_SCHEDULED"
+    "status": "PUBLISHED_LIVE",
+    "post_id": "2cfeb07e-adcf-4201-add2-ccdcdade9d6d",
+    "published_at": "2026-12-02T11:42:51.885239+00:00"
   },
   {
     "number": 12,
