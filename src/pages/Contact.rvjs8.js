@@ -117,7 +117,6 @@ function updatePageSEO() {
     const faqsVisible = renderVisibleFaqs($w, CONTACT_FAQS, {
         textIds: ['#contactFaq'],
         repeaterIds: ['#contactFaqRepeater'],
-        anchor: 'Shamrock Bail Bonds is licensed to serve all 67 Florida counties.',
         heading: 'Questions'
     });
     const schemas = [

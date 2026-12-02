@@ -106,7 +106,7 @@ const FAQ_DATA = [
     {
         question: 'What if the judge sets a high bond amount at First Appearance?',
         answer:
-            "Call Shamrock Bail Bonds at (239) 332-2245 once the bond amount is set. In Florida the premium is 10% of the bond amount, with a $100 minimum per charge, and we offer payment plans. Phones are answered 24/7, and we'll start the paperwork with you as soon as you're ready."
+            "Call Shamrock Bail Bonds at (239) 332-2245 once the bond amount is set. In Florida the premium is 10% of the bond amount or $100 per charge, whichever is higher, and we offer payment plans. Phones are answered 24/7, and we'll start the paperwork with you as soon as you're ready."
     },
     {
         question: 'What is the difference between First Appearance and Arraignment?',
@@ -154,7 +154,6 @@ $w.onReady(function () {
     const faqsVisible = renderVisibleFaqs($w, FAQ_DATA, {
         textIds: ['#faFaq'],
         repeaterIds: ['#faFaqRepeater'],
-        anchor: 'A licensed agent posts the bond after that paperwork and payment are in place.',
         heading: 'Questions'
     });
     const seoWork = [setupSEO(focusSlug, faqsVisible ? FAQ_DATA : []), applyCountyUrlSeo(route, shownContent)];

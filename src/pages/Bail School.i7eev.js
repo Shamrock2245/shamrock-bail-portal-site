@@ -149,7 +149,6 @@ $w.onReady(function () {
     const faqsVisible = renderVisibleFaqs($w, FAQ_DATA, {
         textIds: ['#bsFaq'],
         repeaterIds: ['#bsFaqRepeater'],
-        anchor: '1. Complete the 120-hour pre-licensing course approved by the Florida Department of Financial Services.',
         heading: 'Questions'
     });
     injectSeoSchema(faqsVisible ? FAQ_DATA : []);

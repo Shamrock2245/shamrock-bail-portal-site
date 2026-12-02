@@ -21,7 +21,7 @@ const approved = [
     "Shamrock Bail Bonds is at 1528 Broadway, Fort Myers, FL 33901, in downtown Fort Myers across from the Lee County Justice Center. We've been there since 2012. Office walk-in hours Mon–Fri 9–5 · Phones answered 24/7.",
     'If you have an ID, you can start online at paperwork.shamrockbailbonds.biz to scan your license and sign the paperwork electronically. Or call us 24/7 at (239) 332-2245, text (239) 955-0178, or call (727) 295-2245 for Spanish.',
     'Under Florida Rule of Criminal Procedure 3.130, a person who is arrested and held in custody gets a First Appearance hearing within 24 hours of arrest. That applies in all 67 Florida counties. At the hearing a judge reviews the charges and sets or reviews the bond.',
-    "Call Shamrock Bail Bonds at (239) 332-2245 once the bond amount is set. In Florida the premium is 10% of the bond amount, with a $100 minimum per charge, and we offer payment plans. Phones are answered 24/7, and we'll start the paperwork with you as soon as you're ready.",
+    "Call Shamrock Bail Bonds at (239) 332-2245 once the bond amount is set. In Florida the premium is 10% of the bond amount or $100 per charge, whichever is higher, and we offer payment plans. Phones are answered 24/7, and we'll start the paperwork with you as soon as you're ready.",
     "First Appearance takes place within 24 hours of arrest and focuses on bond and release conditions. The defendant doesn't enter a plea. Arraignment is a separate, later hearing where the defendant formally answers the charges. The court or the defendant's attorney can confirm when it's scheduled.",
     'Once the judge sets the bond amount at First Appearance, Shamrock Bail Bonds can begin the paperwork with you. Our office is at 1528 Broadway in Fort Myers, across from the Lee County Justice Center. We post the bond once the paperwork and premium are complete, and the jail handles the release on its own timeline.',
     'Yes. Shamrock Bail Bonds serves all 67 Florida counties and writes transfer bonds nationwide. Our Fort Myers office focuses on Southwest Florida (Lee, Collier, Charlotte, Hendry, DeSoto, Sarasota and Manatee), and we handle bonds statewide, including Orange, Hillsborough, Palm Beach, Broward and Miami-Dade. For counties outside Lee and Charlotte, a $100 transfer fee applies. It pays a licensed local agent in that county who posts the bond for us.',
@@ -93,9 +93,9 @@ assert.equal(once.includes('Where is Shamrock Bail Bonds located?'), true);
 assert.equal(once.includes('At &lt;1528 Broadway&gt;.'), true);
 assert.equal(once.includes('<script'), false);
 
-const el = {
+const anchorHost = {
     id: 'comp-areas',
-    text: 'Shamrock Bail Bonds is licensed to serve all 67 Florida counties. No matter where the arrest occurred, we can help.',
+    text: 'Shamrock Bail Bonds is licensed to serve all 67 Florida counties.',
     html: host,
     expanded: false,
     expand() { this.expanded = true; }
@@ -108,31 +108,46 @@ const faqOpts = {
     repeaterIds: ['#contactFaqRepeater'],
     anchor: 'Shamrock Bail Bonds is licensed to serve all 67 Florida counties.'
 };
-const other = {
-    id: 'comp-hours',
-    text: 'Office walk-in hours Mon–Fri 9–5 · Phones answered 24/7',
-    html: '<p class="font_8">Office walk-in hours Mon–Fri 9–5 · Phones answered 24/7</p>'
-};
-// $w('Text') is an array even for one match, and the array itself has no .id.
-const asArray = (sel) => {
-    if (sel === 'Text') return [other, el];
+// A type-selector list that contains the old anchor must not be treated as the FAQ host.
+const wordingOnly = (sel) => {
+    if (sel === 'Text') return [anchorHost];
+    if (sel === '#contactFaq' || sel === '#contactFaqRepeater') throw new Error('missing ' + sel);
     throw new Error('missing ' + sel);
 };
-assert.equal(renderVisibleFaqs(asArray, faqItems, faqOpts), true);
-assert.equal(el.expanded, true);
-assert.equal(el.html.includes("We've been there since 2012."), true);
-assert.equal(other.html.includes("We've been there since 2012."), false, 'only the anchor paragraph is extended');
+assert.equal(renderVisibleFaqs(wordingOnly, faqItems, faqOpts), false);
+assert.equal(anchorHost.html, host, 'wording match must not rewrite an existing paragraph');
+assert.equal(anchorHost.expanded, false);
 
-el.html = host;
-el.expanded = false;
-const byIdString = (sel) => {
-    if (sel === 'Text') return { id: 'comp-hours, comp-areas' };
-    if (sel === '#comp-areas') return el;
-    if (sel === '#comp-hours') return other;
+const dedicated = {
+    id: 'contactFaq',
+    html: '',
+    text: '',
+    expanded: false,
+    expand() { this.expanded = true; }
+};
+const withDedicated = (sel) => {
+    if (sel === '#contactFaq') return dedicated;
+    if (sel === 'Text') return [anchorHost];
     throw new Error('missing ' + sel);
 };
-assert.equal(renderVisibleFaqs(byIdString, faqItems, faqOpts), true);
-assert.equal(el.html.includes("We've been there since 2012."), true);
+assert.equal(renderVisibleFaqs(withDedicated, faqItems, faqOpts), true);
+assert.equal(dedicated.expanded, true);
+assert.equal(dedicated.html.includes("We've been there since 2012."), true);
+assert.equal(dedicated.html.includes('<h3'), true);
+assert.equal(anchorHost.html, host);
 assert.equal(renderVisibleFaqs(() => { throw new Error('no elements'); }, items, { anchor: 'missing anchor' }), false);
+
+for (const src of [contact, firstAppearance, bailSchool]) {
+    assert.equal(src.includes('anchor:'), false, 'page must not pass a wording anchor');
+}
+assert.equal(
+    firstAppearance.includes('10% of the bond amount or $100 per charge, whichever is higher'),
+    true
+);
+for (const phrase of ['no probable cause', 'released immediately', '33 days', '48 hours', 'challenge detention', '15%']) {
+    assert.equal(contact.includes(phrase), false, 'Contact holds ' + phrase);
+    assert.equal(firstAppearance.includes(phrase), false, 'First Appearance holds ' + phrase);
+    assert.equal(bailSchool.includes(phrase), false, 'Bail School holds ' + phrase);
+}
 
 console.log('visible FAQ copy and render checks passed');

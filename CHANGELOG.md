@@ -6,6 +6,14 @@ Format: **[Date] — [Version] — [Category] — [Change]**
 
 ---
 
+### 2026-12-02 — v2.8.39 — Contact, First Appearance, and Bail School FAQs use a dedicated text element
+
+**Wix Velo (`src/public/visibleFaq.js`, `src/pages/Contact.rvjs8.js`, `src/pages/First Appearance.eo050.js`, `src/pages/Bail School.i7eev.js`):**
+- The live Studio pages did not expose the paragraph wording the anchor scan looked for, so no FAQ items rendered and no FAQPage JSON-LD was emitted. The scan is gone.
+- Each page fills one dedicated Text element by id: Contact `#contactFaq`, First Appearance `#faFaq`, Bail School `#bsFaq`. A missing id is a no-op and does not emit FAQPage. The element has to be added in Studio before the answers show.
+- First Appearance premium wording in the high-bond answer is “10% of the bond amount or $100 per charge, whichever is higher.” The probable-cause answer stays out.
+- Test: `scripts/test_visible_faq.mjs` (runs in `npm test` / PR CI).
+
 ### 2026-11-23 — v2.8.19 — Branch consolidation, repo cleanup, and documentation refresh
 
 **Branch Consolidation (merged to `main`):**
