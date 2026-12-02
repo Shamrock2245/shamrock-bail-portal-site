@@ -1,8 +1,9 @@
 /**
- * Render a visible FAQ block into an existing Wix element.
- * Velo cannot create elements. A dedicated text or repeater is used when the
- * editor has added one. Otherwise the block is appended to the rich text that
- * already contains `anchor`, so the answers show on the page that is live today.
+ * Render a visible FAQ block into a dedicated Wix element.
+ * Velo cannot create elements. The page fills #contactFaq, #faFaq, or #bsFaq
+ * (Text) when that id is on the canvas, and returns false when it is not.
+ * A wording search is not used: the live Studio pages do not expose the
+ * paragraph text the old anchor scan looked for.
  * Returns true only when the questions and answers were written.
  */
 
@@ -65,29 +66,35 @@ export function appendFaqHtml(existingHtml, items, heading) {
     return html + block;
 }
 
+function expand(el) {
+    try { if (typeof el.expand === 'function') el.expand(); } catch (e) { /* noop */ }
+    try { if (typeof el.show === 'function') el.show(); } catch (e) { /* noop */ }
+}
+
 /**
- * $w('Text') is an array even when one Text matches, and that array has no
- * .id. Walk the elements. A single element, or a comma-separated id string
- * from an older multi-selector, is handled too.
+ * FAQ HTML for a dedicated text element. Does not keep the host's old copy.
+ * @param {Array<{question: string, answer: string}>} items
+ * @param {string} [heading]
  */
-function textElements(scope) {
-    const nodes = select(scope, 'Text');
-    if (!nodes) return [];
-    if (typeof nodes.forEach === 'function' && typeof nodes.html !== 'string') {
-        const list = [];
-        nodes.forEach((el) => {
-            if (el) list.push(el);
-        });
-        return list;
+export function buildDedicatedFaqHtml(items, heading) {
+    const faqs = visibleFaqItems(items);
+    if (!faqs.length) return '';
+    const title = String(heading || 'Questions').trim();
+    let block = '<h2 class="font_2 wixui-rich-text__text">' + escapeHtml(title) + '</h2>';
+    for (let i = 0; i < faqs.length; i++) {
+        block += '<h3 class="font_2 wixui-rich-text__text">' + escapeHtml(faqs[i].question) + '</h3>';
+        block += '<p class="font_8 wixui-rich-text__text">' + escapeHtml(faqs[i].answer) + '</p>';
     }
-    if (typeof nodes.html === 'string' || typeof nodes.text === 'string') return [nodes];
-    const ids = String(nodes.id || '').split(',').map((id) => id.trim()).filter(Boolean);
-    const list = [];
-    for (let i = 0; i < ids.length; i++) {
-        const el = select(scope, '#' + ids[i].replace(/^#/, ''));
-        if (el) list.push(el);
+    return block;
+}
+
+function plainFaq(faqs, heading) {
+    const title = String(heading || 'Questions').trim();
+    const lines = [title, ''];
+    for (let i = 0; i < faqs.length; i++) {
+        lines.push(faqs[i].question, faqs[i].answer, '');
     }
-    return list;
+    return lines.join('\n');
 }
 
 function writeText(el, html) {
@@ -129,10 +136,32 @@ function fillRepeater(repeater, items) {
     }
 }
 
+function writeDedicated(el, faqs, heading) {
+    const marker = faqs[0].question;
+    if (typeof el.html === 'string') {
+        if (el.html.indexOf(marker) !== -1) {
+            expand(el);
+            return true;
+        }
+        return writeText(el, buildDedicatedFaqHtml(faqs, heading));
+    }
+    if (typeof el.text === 'string') {
+        try {
+            if (el.text.indexOf(marker) === -1) el.text = plainFaq(faqs, heading);
+            expand(el);
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+    return false;
+}
+
 /**
+ * Fill a dedicated Text or Repeater by id. Options.anchor is ignored.
  * @param {Function} $wFn
  * @param {Array<{question: string, answer: string}>} items
- * @param {{ textIds?: string[], repeaterIds?: string[], anchor?: string, heading?: string }} options
+ * @param {{ textIds?: string[], repeaterIds?: string[], heading?: string }} options
  * @returns {boolean}
  */
 export function renderVisibleFaqs($wFn, items, options) {
@@ -140,31 +169,16 @@ export function renderVisibleFaqs($wFn, items, options) {
     const opts = options || {};
     if (!faqs.length || typeof $wFn !== 'function') return false;
 
+    const dedicated = opts.textIds || [];
+    for (let i = 0; i < dedicated.length; i++) {
+        const el = select($wFn, dedicated[i]);
+        if (el && writeDedicated(el, faqs, opts.heading)) return true;
+    }
+
     const repeaters = opts.repeaterIds || [];
     for (let i = 0; i < repeaters.length; i++) {
         const repeater = select($wFn, repeaters[i]);
         if (repeater && fillRepeater(repeater, faqs)) return true;
-    }
-
-    const dedicated = opts.textIds || [];
-    for (let i = 0; i < dedicated.length; i++) {
-        const el = select($wFn, dedicated[i]);
-        if (!el || typeof el.html !== 'string') continue;
-        const next = appendFaqHtml(el.html, faqs, opts.heading);
-        if (writeText(el, next)) return true;
-    }
-
-    const anchor = String(opts.anchor || '');
-    if (!anchor) return false;
-    const texts = textElements($wFn);
-    for (let i = 0; i < texts.length; i++) {
-        const el = texts[i];
-        const text = typeof el.text === 'string' ? el.text : '';
-        const html = typeof el.html === 'string' ? el.html : '';
-        if (text.indexOf(anchor) === -1 && html.indexOf(anchor) === -1) continue;
-        if (typeof el.html !== 'string') continue;
-        const next = appendFaqHtml(html || ('<p>' + escapeHtml(text) + '</p>'), faqs, opts.heading);
-        if (writeText(el, next)) return true;
     }
     return false;
 }
