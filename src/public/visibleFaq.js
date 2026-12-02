@@ -71,6 +71,13 @@ function expand(el) {
     try { if (typeof el.show === 'function') el.show(); } catch (e) { /* noop */ }
 }
 
+// Studio sizes an empty Text with a viewport scale and !important, which made
+// these FAQs about 5px on a phone. Fixed px with !important opts out of that
+// scale. Color stays inherited so dark and light sections both stay readable.
+const FAQ_H2_STYLE = 'font-size:24px !important;line-height:1.5 !important;font-weight:700 !important;color:inherit !important;margin:0 0 12px !important;';
+const FAQ_H3_STYLE = 'font-size:18px !important;line-height:1.5 !important;font-weight:700 !important;color:inherit !important;margin:16px 0 6px !important;';
+const FAQ_P_STYLE = 'font-size:16px !important;line-height:1.5 !important;font-weight:400 !important;color:inherit !important;margin:0 0 16px !important;';
+
 /**
  * FAQ HTML for a dedicated text element. Does not keep the host's old copy.
  * @param {Array<{question: string, answer: string}>} items
@@ -80,10 +87,10 @@ export function buildDedicatedFaqHtml(items, heading) {
     const faqs = visibleFaqItems(items);
     if (!faqs.length) return '';
     const title = String(heading || 'Questions').trim();
-    let block = '<h2 class="font_2 wixui-rich-text__text">' + escapeHtml(title) + '</h2>';
+    let block = '<h2 class="wixui-rich-text__text" style="' + FAQ_H2_STYLE + '">' + escapeHtml(title) + '</h2>';
     for (let i = 0; i < faqs.length; i++) {
-        block += '<h3 class="font_2 wixui-rich-text__text">' + escapeHtml(faqs[i].question) + '</h3>';
-        block += '<p class="font_8 wixui-rich-text__text">' + escapeHtml(faqs[i].answer) + '</p>';
+        block += '<h3 class="wixui-rich-text__text" style="' + FAQ_H3_STYLE + '">' + escapeHtml(faqs[i].question) + '</h3>';
+        block += '<p class="wixui-rich-text__text" style="' + FAQ_P_STYLE + '">' + escapeHtml(faqs[i].answer) + '</p>';
     }
     return block;
 }
@@ -139,7 +146,8 @@ function fillRepeater(repeater, items) {
 function writeDedicated(el, faqs, heading) {
     const marker = faqs[0].question;
     if (typeof el.html === 'string') {
-        if (el.html.indexOf(marker) !== -1) {
+        const sized = el.html.indexOf('font-size:16px !important') !== -1 && el.html.indexOf(marker) !== -1;
+        if (sized) {
             expand(el);
             return true;
         }
