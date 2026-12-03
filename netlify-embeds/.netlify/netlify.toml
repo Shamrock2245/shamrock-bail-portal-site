@@ -59,3 +59,39 @@ X-Robots-Tag = "noindex, nofollow"
 Cache-Control = "no-store"
 Referrer-Policy = "no-referrer"
 X-Content-Type-Options = "nosniff"
+
+[[headers]]
+for = "/portal-login.html"
+
+[headers.values]
+X-Robots-Tag = "noindex, nofollow"
+Cache-Control = "no-store"
+Referrer-Policy = "no-referrer"
+X-Content-Type-Options = "nosniff"
+
+[[headers]]
+for = "/portal-login"
+
+[headers.values]
+X-Robots-Tag = "noindex, nofollow"
+Cache-Control = "no-store"
+Referrer-Policy = "no-referrer"
+X-Content-Type-Options = "nosniff"
+
+[[headers]]
+for = "/communication-preferences.html"
+
+[headers.values]
+X-Robots-Tag = "noindex, nofollow"
+Cache-Control = "no-store"
+Referrer-Policy = "no-referrer"
+X-Content-Type-Options = "nosniff"
+
+[[headers]]
+for = "/communication-preferences"
+
+[headers.values]
+X-Robots-Tag = "noindex, nofollow"
+Cache-Control = "no-store"
+Referrer-Policy = "no-referrer"
+X-Content-Type-Options = "nosniff"

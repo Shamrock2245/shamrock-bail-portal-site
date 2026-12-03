@@ -153,3 +153,9 @@ jobs:
 
       - name: Communication Preferences saves don't overlap
         run: node scripts/test_comm_prefs_save_overlap.mjs
+
+      - name: Netlify embeds parity and security headers
+        run: node scripts/test_netlify_embeds_parity.mjs
+
+      - name: GAS health version matches .gas-config.json
+        run: node scripts/test_gas_version_sync.mjs

@@ -1,0 +1,61 @@
+name: Deploy Netlify Embeds
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'netlify-embeds/**'
+      - 'src/custom-embeds/*-embed.html'
+      - '.github/workflows/deploy-netlify-embeds.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-netlify-embeds
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Verify and deploy shamrock-embeds
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify embed parity and security headers
+        run: node scripts/test_netlify_embeds_parity.mjs
+
+      - name: Deploy netlify-embeds to production
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: '95e4b170-db9b-4fc3-acaa-0be4d6c95a76'
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ]; then
+            echo "::warning::NETLIFY_AUTH_TOKEN secret is not configured; skipping automated Netlify deploy."
+            {
+              echo "### Netlify Embeds Deploy Skipped"
+              echo ""
+              echo "Parity and header checks passed, but \`NETLIFY_AUTH_TOKEN\` is not set in repository Actions secrets."
+              echo "Add \`NETLIFY_AUTH_TOKEN\` to enable automatic production deploys to \`shamrock-embeds.netlify.app\` on pushes to \`main\`."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          npx --yes netlify-cli@24 deploy --prod \
+            --dir netlify-embeds \
+            --site "$NETLIFY_SITE_ID" \
+            --message "GitHub Actions deploy (${GITHUB_SHA:0:8})"
+
+          for path in /portal-login.html /communication-preferences.html; do
+            headers="$(curl -fsSI "https://shamrock-embeds.netlify.app${path}")"
+            printf '%s\n' "$headers" | grep -qi '^x-robots-tag:.*noindex'
+            echo "Verified 200 + noindex on ${path}"
+          done

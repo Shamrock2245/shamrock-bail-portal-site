@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: '22'
 
-      - name: GET home, bond-start, portal, and contact
+      - name: GET critical site pages, embeds, sitemap, and GAS health
         id: uptime
         run: node scripts/ci/check-live-site.mjs
 

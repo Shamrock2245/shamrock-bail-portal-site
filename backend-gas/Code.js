@@ -34,6 +34,8 @@ var ComplianceControls = this.ComplianceControls;
 
 // Global config cache (hydrated by CONFIG.js getConfig())
 let _CONFIG_CACHE = null;
+// Single source of truth for ?action=health version reporting (synced with .gas-config.json)
+var GAS_DEPLOY_VERSION = 'V517';
 // ============================================================================
 // WEB APP HANDLERS
 // ============================================================================
@@ -1827,7 +1829,7 @@ function handleAction(data) {
 
   // 4. UTILS
   if (action === 'getNextReceiptNumber') return getNextReceiptNumber();
-  if (action === 'health') return { success: true, version: 'V470', timestamp: new Date().toISOString() };
+  if (action === 'health') return { success: true, version: GAS_DEPLOY_VERSION, timestamp: new Date().toISOString() };
 
 
   // --- CLERICAL OPERATIONS ---
@@ -2435,7 +2437,7 @@ function handleGetAction(e) {
     }, callback);
   }
   if (action === 'health' || action === 'healthCheck') {
-    return createResponse({ success: true, version: 'V470', timestamp: new Date().toISOString() }, callback);
+    return createResponse({ success: true, version: GAS_DEPLOY_VERSION, timestamp: new Date().toISOString() }, callback);
   }
 
   if (typeof requireGasApiKey_ !== 'function' || !requireGasApiKey_(e.parameter.apiKey || data.apiKey)) {
