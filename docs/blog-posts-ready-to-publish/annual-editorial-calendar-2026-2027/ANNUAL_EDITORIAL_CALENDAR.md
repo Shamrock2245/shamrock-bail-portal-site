@@ -17,7 +17,7 @@
 | 010 | 2026-11-27 | Black Friday & Holiday Arrests in Florida: Ho | Bail Bonds | 🟢 LIVE | `a4daf376-ec1a-4d9b-b448-ee9dff4523a1` | ExteriorofShamrockBailBo |
 | 011 | 2026-12-01 | Bail Bonds in Lake County: Complete 2026 Jail | County Spotlight | 🟢 LIVE | `2cfeb07e-adcf-4201-add2-ccdcdade9d6d` | sarasota-county-jail-bai |
 | 012 | 2026-12-04 | Bail Bonds in Sumter County: Complete 2026 Ja | County Spotlight | 🟢 LIVE | `accd1615-e392-4e70-b60e-3105db166216` | charlotte-county-courtho |
-| 013 | 2026-12-06 | Bail Bonds in Flagler County: Complete 2026 J | County Spotlight | 📅 SCHEDULED | `5f20cfda-c1fd-4a0f-824f-007b69c86cf2` | sarasota-county-jail-bai |
+| 013 | 2026-12-06 | Bail Bonds in Flagler County: Complete 2026 J | County Spotlight | 🟢 LIVE | `5f20cfda-c1fd-4a0f-824f-007b69c86cf2` | sarasota-county-jail-bai |
 | 014 | 2026-12-08 | Bail Bonds in Putnam County: Complete 2026 Ja | County Spotlight | 📅 SCHEDULED | `a0a77013-9d3f-46b8-9b99-eb9bb0089e47` | charlotte-county-courtho |
 | 015 | 2026-12-11 | Bail Bonds in Clay County: Complete 2026 Jail | County Spotlight | 📅 SCHEDULED | `d4e7b4fe-cb17-440d-927d-af3660da08d5` | sarasota-county-jail-bai |
 | 016 | 2026-12-13 | Bail Bonds in Nassau County: Complete 2026 Ja | County Spotlight | 📅 SCHEDULED | `0fdf91ac-c8d1-46a2-8de2-bbb6cccd861f` | charlotte-county-courtho |
@@ -136,5 +136,5 @@
 | 129 | 2027-10-01 | Florida Jail Commissary and Phone Account Set | Bail Bond Tips | 📅 SCHEDULED | `5ad40e16-4f8c-4356-bfa4-20e4f9456cbe` | family-bail-bond-support |
 | 130 | 2027-10-03 | The Full 2027 Florida Bail Bonds Statute Dire | Florida Legal Updates | 📅 SCHEDULED | `e6182f38-0e0a-48a0-b19e-e39ebe519f15` | florida-bail-bond-laws-g |
 
-**Progress**: 12/130 Published Live · 118 Scheduled Drafts Remaining
-*Last updated: 2026-12-04 21:26:35 UTC*
+**Progress**: 13/130 Published Live · 117 Scheduled Drafts Remaining
+*Last updated: 2026-12-06 21:11:18 UTC*
