@@ -12,6 +12,16 @@
 import wixData from 'wix-data';
 import { currentMember } from 'wix-members-backend';
 
+function pickEventAttr(properties, key, maxLen = 128) {
+  const src = (properties && properties.attribution && typeof properties.attribution === 'object')
+    ? Object.assign({}, properties.attribution, properties)
+    : (properties || {});
+  const val = src[key];
+  if (val === null || val === undefined || typeof val === 'object') return null;
+  const clean = String(val).replace(/[\u0000-\u001f\u007f]/g, '').trim();
+  return clean ? clean.slice(0, maxLen) : null;
+}
+
 /**
  * Track user event
  * @param {string} eventType - Event type
@@ -46,6 +56,14 @@ export async function trackEvent(eventType, properties = {}) {
       page: properties.page || null,
       device: properties.device || 'Unknown',
       userAgent: properties.userAgent || null,
+      utm_source: pickEventAttr(properties, 'utm_source'),
+      utm_medium: pickEventAttr(properties, 'utm_medium'),
+      utm_campaign: pickEventAttr(properties, 'utm_campaign'),
+      utm_content: pickEventAttr(properties, 'utm_content'),
+      utm_term: pickEventAttr(properties, 'utm_term'),
+      gclid: pickEventAttr(properties, 'gclid'),
+      landing_path: pickEventAttr(properties, 'landing_path', 200),
+      referrer_host: pickEventAttr(properties, 'referrer_host'),
       properties: JSON.stringify(properties)
     };
 

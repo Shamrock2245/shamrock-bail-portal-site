@@ -16,6 +16,8 @@ import { buildPaperworkLaunchpadUrl } from 'public/portal-config';
 import wixSeo from 'wix-seo';
 import wixLocation from 'wix-location';
 import wixWindowFrontend from 'wix-window-frontend';
+import { session } from 'wix-storage';
+import { readStoredAttribution } from 'public/attribution';
 import { applyAaButtonFill, AA_BUTTONS } from 'public/aaButtonFill';
 import { renderVisibleFaqs } from 'public/visibleFaq';
 
@@ -40,11 +42,11 @@ function setupActionPaths() {
 
     // 2. Start Paperwork Online (Self-Service Path)
     safeOnClick('#btnStartPaperwork', () => {
-        wixLocation.to(buildPaperworkLaunchpadUrl({ source: 'wix-contact' }));
+        wixLocation.to(buildPaperworkLaunchpadUrl({ source: 'wix-contact', attribution: readStoredAttribution(session) }));
     });
 
     safeOnClick('#btnGetSomeoneOut', () => {
-        wixLocation.to(buildPaperworkLaunchpadUrl({ source: 'wix-contact' }));
+        wixLocation.to(buildPaperworkLaunchpadUrl({ source: 'wix-contact', attribution: readStoredAttribution(session) }));
     });
 
     // 3. Telegram Bot & Shannon Voice AI Alternate Channels
@@ -230,7 +232,8 @@ async function handleSubmit() {
         charges: safeGetValue('#inputCharges'),
         source: safeGetValue('#dropdownSource') || 'Website Contact',
         notes: safeGetValue('#inputNotes'),
-        consent: safeGetChecked('#checkboxConsent')
+        consent: safeGetChecked('#checkboxConsent'),
+        attribution: readStoredAttribution(session)
     };
 
     if (!formData.name || !formData.phone || !formData.defendantName) {
@@ -562,7 +565,8 @@ function safeOnClick(id, handler) {
                     jail: jail,
                     notes: message,
                     source: 'wix-studio-contact-page',
-                    consent: true
+                    consent: true,
+                    attribution: readStoredAttribution(session)
                 });
                 if (result && result.success) {
                     call(successBox, 'expand');
@@ -598,12 +602,13 @@ function safeOnClick(id, handler) {
     function trackEvent(action, label) {
         try {
             if (wixWindowFrontend.trackEvent) {
-                wixWindowFrontend.trackEvent('CustomEvent', {
+                const payload = Object.assign({}, readStoredAttribution(session), {
                     event: 'contact_page_action',
                     eventCategory: 'Lead Dispatch',
                     eventAction: action,
                     eventLabel: label
                 });
+                wixWindowFrontend.trackEvent('CustomEvent', payload);
             }
         } catch (e) {
             console.warn('Analytics suppressed:', e.message);

@@ -6,6 +6,8 @@ import { COLLECTIONS } from 'public/collectionIds';
 import { buildPaperworkLaunchpadUrl } from 'public/portal-config';
 import wixLocationFrontend from 'wix-location-frontend';
 import wixWindowFrontend from 'wix-window-frontend';
+import { session } from 'wix-storage';
+import { readStoredAttribution } from 'public/attribution';
 import { applyAaButtonFill, AA_BUTTONS } from 'public/aaButtonFill';
 
 function pick(id) {
@@ -872,12 +874,13 @@ function demoteHeadingIfH1(el, id) {
     function trackEvent(action, label) {
         try {
             if (wixWindowFrontend.trackEvent) {
-                wixWindowFrontend.trackEvent('CustomEvent', {
+                const payload = Object.assign({}, readStoredAttribution(session), {
                     event: 'how_bail_works_interaction',
                     eventCategory: 'User Engagement',
                     eventAction: action,
                     eventLabel: label
                 });
+                wixWindowFrontend.trackEvent('CustomEvent', payload);
             }
         } catch (e) {
             console.warn('Analytics suppressed:', e.message);

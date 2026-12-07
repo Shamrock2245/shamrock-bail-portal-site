@@ -22,10 +22,12 @@
  */
 
 import wixLocation from 'wix-location';
+import { session } from 'wix-storage';
 import { callGasAction } from 'backend/gasIntegration';
 import { validateSigningSession, requestFreshSigningLink } from 'backend/signing-session-service';
 import { buildPaperworkLaunchpadUrl, calculateBondFee } from 'public/portal-config';
 import { signingHandoffDecision } from 'public/signing-handoff';
+import { readStoredAttribution } from 'public/attribution';
 
 /**
  * Render Human Paperwork Preview into Wix Studio UI Containers
@@ -190,7 +192,8 @@ function setupSigningLaunchpadAction($w, canonicalCase, activeRole) {
                     caseId: canonicalCase.caseId,
                     role: activeRole,
                     phone: decision.phone || casePhone,
-                    source: 'wix-paperwork-preview'
+                    source: 'wix-paperwork-preview',
+                    attribution: readStoredAttribution(session)
                 }));
                 return;
             }

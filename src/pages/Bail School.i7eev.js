@@ -34,6 +34,8 @@ import wixSeo from 'wix-seo';
 import { submitBailSchoolInterest } from 'backend/bailSchoolInterest';
 import wixLocationFrontend from 'wix-location-frontend';
 import wixWindowFrontend from 'wix-window-frontend';
+import { session } from 'wix-storage';
+import { readStoredAttribution, trackGa4CustomEvent } from 'public/attribution';
 import { applyAaButtonFill, AA_BUTTONS } from 'public/aaButtonFill';
 import { renderVisibleFaqs } from 'public/visibleFaq';
 
@@ -287,15 +289,18 @@ async function handleEmailSubscription(email, name) {
     console.log('📧 Bail School interest:', cleaned);
 
     try {
+        const attr = readStoredAttribution(session);
         const result = await submitBailSchoolInterest({
             email: cleaned,
             name: name || '',
-            source: 'Bail School page embed'
+            source: 'Bail School page embed',
+            attribution: attr
         });
         const payload = result || {};
         const ok = payload.success === true || payload.ok === true;
 
         if (ok) {
+            trackGa4CustomEvent(wixWindowFrontend, 'bail_school_interest_submitted', { source: 'bail-school-embed' }, session);
             postToEmbed({ type: 'SUBSCRIBE_SUCCESS', email: cleaned });
             console.log('✅ Interest saved');
         } else {
@@ -575,12 +580,13 @@ const _BAIL_SCHOOL_DEBUG = { COURSES, COURSE_PRICES, EMBED_URL, FAQ_DATA };
     function trackEvent(action, label) {
         try {
             if (wixWindowFrontend.trackEvent) {
-                wixWindowFrontend.trackEvent('CustomEvent', {
+                const payload = Object.assign({}, readStoredAttribution(session), {
                     event: 'bail_school_interaction',
                     eventCategory: 'User Engagement',
                     eventAction: action,
                     eventLabel: label
                 });
+                wixWindowFrontend.trackEvent('CustomEvent', payload);
             }
         } catch (e) {
             console.warn('Analytics suppressed:', e.message);

@@ -2,7 +2,8 @@
 import wixLocation from 'wix-location';
 import wixWindow from 'wix-window';
 import wixData from 'wix-data';
-import { local } from 'wix-storage';
+import { local, session } from 'wix-storage';
+import { trackGa4CustomEvent } from 'public/attribution';
 
 // Coordinates for major Florida counties (Lat, Lng)
 const COUNTY_COORDINATES = {
@@ -101,14 +102,10 @@ function findNearestJail() {
 
             console.log(`Nearest county: ${nearest.slug} (${nearest.distance.toFixed(2)} km)`);
 
-            // Track success
-            try {
-                wixWindow.trackEvent('Find_My_Jail_Success', {
-                    lat: userLat,
-                    lng: userLng,
-                    routedTo: nearest.slug
-                });
-            } catch (e) { /* ignore tracking error */ }
+            // Track success (never emit raw GPS coordinates to analytics)
+            trackGa4CustomEvent(wixWindow, 'find_my_jail_routed', {
+                county: nearest.slug
+            }, session);
 
             // Route to county page
             wixLocation.to(`/florida-bail-bonds/${nearest.slug}`);
@@ -119,10 +116,10 @@ function findNearestJail() {
         .catch((error) => {
             console.error("Geolocation failed:", error);
 
-            // Track failure
-            try {
-                wixWindow.trackEvent('Find_My_Jail_Error', { error: error.message || error });
-            } catch (e) { /* ignore tracking error */ }
+            // Track fallback
+            trackGa4CustomEvent(wixWindow, 'find_my_jail_fallback', {
+                reason: (error && error.message) || 'unavailable'
+            }, session);
 
             // Fallback to default county (Lee)
             wixLocation.to(`/florida-bail-bonds/${DEFAULT_COUNTY}`);

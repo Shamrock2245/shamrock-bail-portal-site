@@ -50,11 +50,45 @@ function withTimeout(promise, ms) {
     ]);
 }
 
+const ATTRIBUTION_ALLOWLIST = [
+    'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+    'gclid', 'fbclid', 'msclkid', 'wbraid', 'gbraid',
+    'referrer_host', 'landing_path', 'landing_county', 'county_hint', 'page'
+];
+const TOP_LEVEL_UTM_KEYS = [
+    'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+    'gclid', 'fbclid', 'msclkid', 'county_hint', 'page'
+];
+
+export function sanitizeAttribution(raw) {
+    if (!raw || typeof raw !== 'object') return {};
+    const src = raw.current && typeof raw.current === 'object' ? raw.current : raw;
+    const out = {};
+    for (let i = 0; i < ATTRIBUTION_ALLOWLIST.length; i++) {
+        const key = ATTRIBUTION_ALLOWLIST[i];
+        const val = key === 'landing_path'
+            ? (src.landing_path !== undefined ? src.landing_path : src.landing_page)
+            : src[key];
+        if (val === null || val === undefined || typeof val === 'object') continue;
+        const cleaned = String(val).replace(/[\u0000-\u001f\u007f]/g, '').trim();
+        if (!cleaned) continue;
+        if (/[^\s@]+@[^\s@]+\.[^\s@]+/.test(cleaned)) continue;
+        if (/\b\d{3}-\d{2}-\d{4}\b/.test(cleaned)) continue;
+        if (/^\+?[\d\s().-]{10,}$/.test(cleaned)) {
+            const digits = cleaned.replace(/\D/g, '');
+            if (digits.length >= 10 && digits.length <= 15) continue;
+        }
+        const maxLen = (key === 'landing_path' || key === 'page') ? 200 : 128;
+        out[key] = cleaned.slice(0, maxLen);
+    }
+    return out;
+}
+
 /**
  * Submit a website wizard application to the CRM.
  * @param {object} payload   wizard collectData() output (nested defendant / indemnitor)
  * @param {string} formType  'defendant' | 'indemnitor'
- * @param {object} [meta]    { clientNonce, pageUrl }
+ * @param {object} [meta]    { clientNonce, pageUrl, attribution }
  * @returns {Promise<{success: boolean, intakeId?: string, duplicate?: boolean, paymentLink?: string, error?: string}>}
  */
 export async function submitWizardToLeads(payload, formType, meta) {
@@ -73,6 +107,7 @@ export async function submitWizardToLeads(payload, formType, meta) {
         return { success: false, error: 'Online applications are temporarily unavailable. Please call (239) 332-2245.' };
     }
 
+    const attr = sanitizeAttribution(meta && meta.attribution);
     const body = {
         formType: role,
         role: role,
@@ -81,6 +116,13 @@ export async function submitWizardToLeads(payload, formType, meta) {
         pageUrl: String((meta && meta.pageUrl) || '').slice(0, 300),
         payload: stripUploads(payload)
     };
+    if (Object.keys(attr).length > 0) {
+        body.attribution = attr;
+        for (let i = 0; i < TOP_LEVEL_UTM_KEYS.length; i++) {
+            const k = TOP_LEVEL_UTM_KEYS[i];
+            if (attr[k] && !body[k]) body[k] = attr[k];
+        }
+    }
     const json = JSON.stringify(body);
     if (json.length > MAX_PAYLOAD_CHARS) {
         return { success: false, error: 'Application is too large. Please call (239) 332-2245.' };

@@ -26,9 +26,21 @@ globalThis.$w = Object.assign(
 
 registerHooks({
     resolve(specifier, context, nextResolve) {
-        if (specifier === 'wix-data' || specifier === 'wix-location-frontend' || specifier === 'wix-seo-frontend') {
+        if (specifier === 'wix-data' || specifier === 'wix-location-frontend' || specifier === 'wix-seo-frontend' || specifier === 'wix-window-frontend') {
             return {
                 url: `data:text/javascript,export default {};`,
+                shortCircuit: true
+            };
+        }
+        if (specifier === 'wix-storage') {
+            return {
+                url: 'data:text/javascript,export const session = { getItem(){}, setItem(){} }; export const local = { getItem(){}, setItem(){} };',
+                shortCircuit: true
+            };
+        }
+        if (specifier === 'public/attribution') {
+            return {
+                url: 'data:text/javascript,export function trackGa4CustomEvent(){return false;} export function readStoredAttribution(){return {};}',
                 shortCircuit: true
             };
         }

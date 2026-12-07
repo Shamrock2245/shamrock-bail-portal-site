@@ -6,9 +6,11 @@
  */
 import wixWindow from 'wix-window';
 import wixLocation from 'wix-location';
+import { session as wixSession } from 'wix-storage';
 import { validateSigningSession } from 'backend/signing-session-service';
 import { sendSigningLinkViaSms } from 'backend/signing-methods';
 import { SUPER_CRM_URL, buildPaperworkLaunchpadUrl } from 'public/portal-config';
+import { readStoredAttribution } from 'public/attribution';
 
 const ISSUE_IN_CRM = 'Issue the DocuSeal packet in Super CRM first. Wix only opens a staff-issued signing session.';
 
@@ -29,14 +31,15 @@ async function resolveIssuedSession(data) {
     });
 }
 
-function openIssuedLaunchpad(data, session) {
+function openIssuedLaunchpad(data, sessionInfo) {
     // SigningLightbox was removed. Open the staff-issued DocuSeal session in the paperwork app.
     wixLocation.to(buildPaperworkLaunchpadUrl({
-        signUrl: session.signingUrl,
+        signUrl: sessionInfo.signingUrl,
         caseId: caseKey(data),
-        phone: session.phone || data.indemnitorPhone || data.phone || '',
+        phone: sessionInfo.phone || data.indemnitorPhone || data.phone || '',
         role: 'indemnitor',
-        source: 'wix-defendant-details'
+        source: 'wix-defendant-details',
+        attribution: readStoredAttribution(wixSession)
     }));
 }
 

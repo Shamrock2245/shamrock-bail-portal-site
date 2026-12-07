@@ -157,5 +157,8 @@ jobs:
       - name: Netlify embeds parity and security headers
         run: node scripts/test_netlify_embeds_parity.mjs
 
+      - name: Attribution pipeline, GA4 normalization, and PII guards
+        run: node scripts/test_attribution_pipeline.mjs
+
       - name: GAS health version matches .gas-config.json
         run: node scripts/test_gas_version_sync.mjs

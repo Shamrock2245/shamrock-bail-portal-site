@@ -5,8 +5,9 @@
 
 import wixWindow from 'wix-window';
 import wixLocation from 'wix-location';
-import { local } from 'wix-storage';
+import { local, session } from 'wix-storage';
 import { buildPaperworkLaunchpadUrl, COLLATERAL_DOCUMENT_TYPE } from 'public/portal-config';
+import { readStoredAttribution } from 'public/attribution';
 
 export class LightboxController {
     static _$w = null;
@@ -54,7 +55,8 @@ export class LightboxController {
                 caseId: context.caseId,
                 st: context.st || context.sessionToken,
                 documentType: context.documentType || COLLATERAL_DOCUMENT_TYPE,
-                source: context.source || 'wix-lightbox-controller'
+                source: context.source || 'wix-lightbox-controller',
+                attribution: readStoredAttribution(session)
             }));
             return Promise.resolve(null);
         }
@@ -64,7 +66,8 @@ export class LightboxController {
                 caseId: context.caseId || context.packetId,
                 st: context.st || context.sessionToken,
                 signUrl: context.signUrl,
-                source: context.source || 'wix-lightbox-controller'
+                source: context.source || 'wix-lightbox-controller',
+                attribution: readStoredAttribution(session)
             }));
             return Promise.resolve(null);
         }

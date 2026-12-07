@@ -637,38 +637,142 @@ function checkAuthStatus() {
 // ---------------------------------------------------------------------------
 
 /**
- * initAnalytics — fires a page_view event with UTM attribution data.
+ * initAnalytics — captures first/last-touch UTM + click-ID attribution into
+ * session storage (`shamrock_attribution_v1`) and fires `page_view`.
  *
- * wixWindow.trackEvent() feeds into any analytics provider connected
- * in the Wix Marketing Integrations dashboard (GA4, Meta Pixel, etc.).
- * UTM params are parsed from the live URL so attribution is never lost
- * on a hard reload or referral click.
+ * Inline implementation (no public/* imports allowed in masterPage.js AMD scope).
  */
+const ATTR_STORAGE_KEY = 'shamrock_attribution_v1';
+const ATTR_QUERY_KEYS = [
+    'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+    'gclid', 'fbclid', 'msclkid', 'wbraid', 'gbraid'
+];
+const ATTR_SHARE_KEYS = [
+    'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+    'landing_county', 'referrer_host'
+];
+
+function cleanAttrVal(val, maxLen) {
+    if (val === null || val === undefined || typeof val === 'object') return '';
+    const cleaned = String(val).replace(/[\u0000-\u001f\u007f]/g, '').trim();
+    if (!cleaned) return '';
+    if (/[^\s@]+@[^\s@]+\.[^\s@]+/.test(cleaned)) return '';
+    if (/\b\d{3}-\d{2}-\d{4}\b/.test(cleaned)) return '';
+    if (/^\+?[\d\s().-]{10,}$/.test(cleaned)) {
+        const digits = cleaned.replace(/\D/g, '');
+        if (digits.length >= 10 && digits.length <= 15) return '';
+    }
+    return cleaned.slice(0, maxLen || 128);
+}
+
+function getExternalReferrerHost(rawRef) {
+    if (!rawRef || typeof rawRef !== 'string') return '';
+    try {
+        const host = String(new URL(rawRef.trim()).hostname || '').toLowerCase().replace(/^www\./, '');
+        if (!host || host === 'shamrockbailbonds.biz' || host.endsWith('.shamrockbailbonds.biz')) {
+            return '';
+        }
+        return host.slice(0, 128);
+    } catch (e) {
+        return '';
+    }
+}
+
+function countyFromPath(pathStr) {
+    const clean = String(pathStr || '/').toLowerCase().split('?')[0].split('#')[0];
+    const m = clean.match(/^\/(?:florida-bail-bonds|bail-bonds\/[a-z0-9-]+|county)\/([a-z0-9-]+)(?:\/|$)/);
+    return m && m[1] ? m[1].slice(0, 64) : '';
+}
+
+function readSessionAttribution() {
+    try {
+        const raw = session.getItem(ATTR_STORAGE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+                return parsed.current || parsed.last_touch || parsed.first_touch || parsed;
+            }
+        }
+    } catch (e) { /* non-fatal */ }
+    return {};
+}
+
 function initAnalytics() {
     try {
-        const url = wixLocation.url || '';
-        const path = wixLocation.path ? '/' + wixLocation.path.join('/') : '/';
+        const rawPath = wixLocation.path && wixLocation.path.length
+            ? '/' + wixLocation.path.join('/')
+            : '/';
+        const path = rawPath.split('?')[0].split('#')[0].slice(0, 200) || '/';
         const query = wixLocation.query || {};
+        const incoming = {};
 
-        // Build attribution payload from UTM params when present
-        const analyticsPayload = {
-            page: path,
-            referrer: (typeof document !== 'undefined' && document.referrer) || '',
-        };
-
-        if (query.utm_source)   analyticsPayload.utm_source   = query.utm_source;
-        if (query.utm_medium)   analyticsPayload.utm_medium   = query.utm_medium;
-        if (query.utm_campaign) analyticsPayload.utm_campaign = query.utm_campaign;
-        if (query.utm_term)     analyticsPayload.utm_term     = query.utm_term;
-        if (query.utm_content)  analyticsPayload.utm_content  = query.utm_content;
-
-        // Persist UTM source to session so subsequent pages can read it
-        if (query.utm_source) {
-            try { session.setItem('utm_source', query.utm_source); } catch (e) { /* non-fatal */ }
+        for (let i = 0; i < ATTR_QUERY_KEYS.length; i++) {
+            const k = ATTR_QUERY_KEYS[i];
+            const v = cleanAttrVal(query[k], 128);
+            if (v) incoming[k] = v;
         }
+        const refHost = getExternalReferrerHost((typeof document !== 'undefined' && document.referrer) || '');
+        if (refHost) incoming.referrer_host = refHost;
+        incoming.landing_path = path;
+        const county = countyFromPath(path);
+        if (county) incoming.landing_county = county;
+
+        let prev = {};
+        try {
+            const existingRaw = session.getItem(ATTR_STORAGE_KEY);
+            if (existingRaw) prev = JSON.parse(existingRaw) || {};
+        } catch (e) { prev = {}; }
+
+        const nowIso = new Date().toISOString();
+        const prevFirst = prev.first_touch && typeof prev.first_touch === 'object' ? prev.first_touch : null;
+        const firstTouch = prevFirst && Object.keys(prevFirst).length > 0
+            ? prevFirst
+            : Object.assign({}, incoming, { captured_at: nowIso });
+
+        let hasNewCampaign = false;
+        for (let i = 0; i < ATTR_QUERY_KEYS.length; i++) {
+            if (incoming[ATTR_QUERY_KEYS[i]]) {
+                hasNewCampaign = true;
+                break;
+            }
+        }
+        const prevLast = prev.last_touch && typeof prev.last_touch === 'object' ? prev.last_touch : null;
+        const lastTouch = hasNewCampaign
+            ? Object.assign({}, incoming, { captured_at: nowIso })
+            : (prevLast && Object.keys(prevLast).length > 0 ? prevLast : Object.assign({}, firstTouch));
+
+        const current = Object.assign({}, firstTouch);
+        for (let i = 0; i < ATTR_QUERY_KEYS.length; i++) {
+            const k = ATTR_QUERY_KEYS[i];
+            if (lastTouch[k]) current[k] = lastTouch[k];
+        }
+        if (!current.landing_path && lastTouch.landing_path) current.landing_path = lastTouch.landing_path;
+        if (!current.landing_county && lastTouch.landing_county) current.landing_county = lastTouch.landing_county;
+        if (!current.referrer_host && lastTouch.referrer_host) current.referrer_host = lastTouch.referrer_host;
+
+        try {
+            session.setItem(ATTR_STORAGE_KEY, JSON.stringify({
+                first_touch: firstTouch,
+                last_touch: lastTouch,
+                current: current
+            }));
+            if (current.utm_source) {
+                session.setItem('utm_source', current.utm_source);
+            }
+        } catch (e) { /* non-fatal */ }
+
+        const analyticsPayload = { page: path };
+        if (county) analyticsPayload.county = county;
+        for (let i = 0; i < ATTR_QUERY_KEYS.length; i++) {
+            const k = ATTR_QUERY_KEYS[i];
+            if (current[k]) analyticsPayload[k] = current[k];
+        }
+        if (current.referrer_host) analyticsPayload.referrer_host = current.referrer_host;
+        if (current.landing_path) analyticsPayload.landing_path = current.landing_path;
+        if (current.landing_county) analyticsPayload.landing_county = current.landing_county;
 
         trackEvent('page_view', analyticsPayload);
-        console.log('[Analytics] page_view tracked →', path, query.utm_source ? '(utm: ' + query.utm_source + ')' : '');
+        console.log('[Analytics] page_view tracked →', path, current.utm_source ? '(utm: ' + current.utm_source + ')' : '');
     } catch (e) {
         // Never let analytics failures surface to the user
     }
@@ -720,7 +824,12 @@ function initGeolocation() {
 
 function trackEvent(eventName, eventData) {
     try {
-        const payload = eventData || {};
+        const payload = Object.assign({}, eventData || {});
+        const stored = readSessionAttribution();
+        for (let i = 0; i < ATTR_SHARE_KEYS.length; i++) {
+            const k = ATTR_SHARE_KEYS[i];
+            if (!payload[k] && stored[k]) payload[k] = stored[k];
+        }
         payload.event = eventName;
         wixWindow.trackEvent('CustomEvent', payload);
     } catch (e) {
@@ -915,37 +1024,26 @@ function fillEmptyImageAlts() {
         on('#footerTextLink', 'onClick', () => trackContactEvent('sms_click', 'footer'));
     }
 
-    /** Page-view + UTM capture. Wix Marketing Integrations still own the GA4 tag. */
-    function initAnalytics() {
-        try {
-            const query = wixLocationFrontend.query || {};
-            if (wixWindowFrontend.trackEvent) {
-                wixWindowFrontend.trackEvent('CustomEvent', {
-                    event: 'page_view',
-                    eventCategory: 'Site',
-                    eventAction: 'page_view',
-                    eventLabel: wixLocationFrontend.url || '/',
-                    utmSource: query.utm_source || '',
-                    utmMedium: query.utm_medium || '',
-                    utmCampaign: query.utm_campaign || '',
-                    utmTerm: query.utm_term || '',
-                    utmContent: query.utm_content || ''
-                });
-            }
-        } catch (err) {
-            console.warn('Analytics init suppressed:', err.message);
-        }
-    }
-
     function trackContactEvent(action, location) {
         try {
             if (wixWindowFrontend.trackEvent) {
-                wixWindowFrontend.trackEvent('CustomEvent', {
+                const payload = {
                     event: 'contact_click',
                     eventCategory: 'Lead Dispatch',
                     eventAction: action,
                     eventLabel: location
-                });
+                };
+                try {
+                    const raw = session.getItem('shamrock_attribution_v1');
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        const cur = (parsed && (parsed.current || parsed)) || {};
+                        ['utm_source', 'utm_medium', 'utm_campaign', 'landing_county'].forEach((k) => {
+                            if (cur[k] && !payload[k]) payload[k] = cur[k];
+                        });
+                    }
+                } catch (e) { /* non-fatal */ }
+                wixWindowFrontend.trackEvent('CustomEvent', payload);
             }
         } catch (err) {
             console.warn('Analytics tracking suppressed:', err.message);

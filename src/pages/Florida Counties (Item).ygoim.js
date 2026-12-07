@@ -16,11 +16,14 @@
 import wixData from 'wix-data';
 import wixLocationFrontend from 'wix-location-frontend';
 import wixSeoFrontend from 'wix-seo-frontend';
+import wixWindowFrontend from 'wix-window-frontend';
+import { session } from 'wix-storage';
 import { generateCountyPage } from 'backend/county-generator';
 import { resolvePrimaryHeroH1 } from 'public/cityHeroHeadline';
 import { buildFloridaCountyDirectoryHtml, buildLocalLinksHtml, FLORIDA_CITY_PAGES } from 'public/floridaCountyDirectory';
 import { applyAaButtonFill, AA_BUTTONS } from 'public/aaButtonFill';
 import { applyLeeDowntownBooking, softenLeeCountyPage } from 'public/sanitizeLandingCopy';
+import { trackGa4CustomEvent } from 'public/attribution';
 
 // Hero and about candidates from the classic county template. Studio Layers
 // does not have these ids. Each lookup is guarded, so a missing element is a no-op.
@@ -1018,6 +1021,13 @@ export async function paintLocationSections($wFn = $w, dataApi = wixData, locApi
             if (href) {
                 callJail.link = href;
                 callJail.target = '_self';
+                if (typeof callJail.onClick === 'function') {
+                    callJail.onClick(() => {
+                        trackGa4CustomEvent(wixWindowFrontend, 'jail_facility_call_clicked', {
+                            county: targets.countySlug || ''
+                        }, session);
+                    });
+                }
             } else {
                 collapseNode(callJail);
             }
@@ -1052,6 +1062,12 @@ export function bindCountySmsButton($wFn = $w, locApi = wixLocationFrontend) {
 $w.onReady(function () {
     try { bindCountySmsButton($w, wixLocationFrontend); } catch (e) { /* noop */ }
     try { applyAaButtonFill($w, AA_BUTTONS.countyItem); } catch (e) { /* noop */ }
+    try {
+        const slug = String((wixLocationFrontend && wixLocationFrontend.path && wixLocationFrontend.path[wixLocationFrontend.path.length - 1]) || '').toLowerCase();
+        if (slug) {
+            trackGa4CustomEvent(wixWindowFrontend, 'county_page_viewed', { county: slug }, session);
+        }
+    } catch (e) { /* noop */ }
     const faq = initCountyFaqSection($w, wixData, wixLocationFrontend, wixSeoFrontend);
     const hero = paintCountyHeroAndAbout();
     const local = paintLocationSections($w, wixData, wixLocationFrontend).catch((e) => {

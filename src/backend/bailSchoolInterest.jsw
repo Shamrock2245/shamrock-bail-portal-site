@@ -18,6 +18,7 @@ export async function submitBailSchoolInterest(input) {
     let email = '';
     let name = '';
     let source = 'Bail School page';
+    let attribution = null;
 
     if (typeof input === 'string') {
         email = input;
@@ -25,6 +26,9 @@ export async function submitBailSchoolInterest(input) {
         email = input.email || input.Email || '';
         name = input.name || input.Name || '';
         source = input.source || source;
+        if (input.attribution && typeof input.attribution === 'object') {
+            attribution = input.attribution;
+        }
     }
 
     const normalized = String(email || '').trim().toLowerCase();
@@ -59,6 +63,15 @@ export async function submitBailSchoolInterest(input) {
                 ? contactResult
                 : (contactResult && (contactResult.contactId || contactResult._id)) || null;
 
+        const attrFields = {};
+        if (attribution) {
+            ['utm_source', 'utm_medium', 'utm_campaign', 'landing_county'].forEach((k) => {
+                if (typeof attribution[k] === 'string' && attribution[k].trim()) {
+                    attrFields[k] = attribution[k].replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 128);
+                }
+            });
+        }
+
         try {
             await wixData.insert('BailSchoolSignups', {
                 title: normalized,
@@ -66,7 +79,8 @@ export async function submitBailSchoolInterest(input) {
                 name: cleanName || null,
                 contactId: contactId,
                 signupDate: new Date(),
-                source: source
+                source: source,
+                ...attrFields
             });
         } catch (dbError) {
             // Contact already created — collection may be missing or schema-mismatched.
@@ -78,7 +92,8 @@ export async function submitBailSchoolInterest(input) {
                 email: normalized,
                 contactId,
                 page: source,
-                name: cleanName || undefined
+                name: cleanName || undefined,
+                ...attrFields
             });
         } catch (trackErr) {
             console.warn('bail_school_signup trackEvent failed:', trackErr);

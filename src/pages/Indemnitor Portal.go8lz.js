@@ -22,6 +22,9 @@
  */
 
 import wixLocation from 'wix-location';
+import wixWindow from 'wix-window';
+import { session } from 'wix-storage';
+import { readStoredAttribution, trackGa4CustomEvent } from 'public/attribution';
 import { validateCustomSession, getIndemnitorDetails, invalidateSession } from 'backend/portal-auth';
 import { LightboxController } from 'public/lightbox-controller';
 import { getMemberDocuments } from 'backend/documentUpload';
@@ -307,7 +310,8 @@ async function inviteCosigner(msg) {
             caseId: caseId,
             role: 'coindemnitor',
             mode: 'add-cosigner',
-            source: 'wix-indemnitor'
+            source: 'wix-indemnitor',
+            attribution: readStoredAttribution(session)
         }));
         inviteBusy = false;
         return;
@@ -498,14 +502,19 @@ const ACTIONS = {
             caseId: indemnitorData?.caseNumber,
             role: 'indemnitor',
             documentType: COLLATERAL_DOCUMENT_TYPE,
-            source: 'wix-indemnitor'
+            source: 'wix-indemnitor',
+            attribution: readStoredAttribution(session)
         }));
     },
     'add-cosigner': (msg) => {
         inviteCosigner(msg);
     },
     'start-new-bond': () => {
-        wixLocation.to(buildPaperworkLaunchpadUrl({ role: 'indemnitor', source: 'wix-indemnitor' }));
+        wixLocation.to(buildPaperworkLaunchpadUrl({
+            role: 'indemnitor',
+            source: 'wix-indemnitor',
+            attribution: readStoredAttribution(session)
+        }));
     },
     'call': () => wixLocation.to(OFFICE_TEL),
     'text': () => wixLocation.to(OFFICE_SMS),
@@ -655,9 +664,11 @@ function setupWizardBridge(elementId, messageType, formType, getPayload) {
         try {
             const result = await submitWizardToLeads(getPayload(msg), formType, {
                 clientNonce: msg.clientNonce || '',
-                pageUrl: (typeof wixLocation !== 'undefined' && wixLocation.url) || ''
+                pageUrl: (typeof wixLocation !== 'undefined' && wixLocation.url) || '',
+                attribution: readStoredAttribution(session)
             });
             if (result && result.success === true) {
+                trackGa4CustomEvent(wixWindow, 'wizard_application_submitted', { role: formType }, session);
                 ack = { type: 'shamrock-submit-ack', ok: true, intakeId: result.intakeId || '', paymentLink: result.paymentLink || '' };
             } else {
                 ack.error = (result && result.error) || 'Submission was not accepted';

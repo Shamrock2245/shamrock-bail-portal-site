@@ -88,6 +88,12 @@ registerHooks({
                 shortCircuit: true
             };
         }
+        if (specifier === 'public/attribution') {
+            return {
+                url: 'data:text/javascript,export function trackGa4CustomEvent(){return false;} export function readStoredAttribution(){return {};}',
+                shortCircuit: true
+            };
+        }
         if (
             specifier === 'wix-data' ||
             specifier === 'wix-location' ||

@@ -14,6 +14,8 @@ import { logCall } from 'backend/call-tracking';
 import { autoDetectLocation } from 'public/geolocation-client';
 import wixLocation from 'wix-location';
 import wixWindow from 'wix-window';
+import { session } from 'wix-storage';
+import { trackGa4CustomEvent } from 'public/attribution';
 
 // EMERGENCY FALLBACKS: Hardcoded site-wide defaults if backend fails
 const EMERGENCY_PRIMARY_DISPLAY = '(239) 332-2245';
@@ -329,16 +331,17 @@ function generateSessionId() {
  */
 export async function trackPhoneImpression(phoneNumber, county, source) {
   try {
-    wixWindow.trackEvent('PhoneImpression', {
-      phoneNumber,
-      county,
+    const pagePath = wixLocation && Array.isArray(wixLocation.path)
+      ? '/' + wixLocation.path.join('/')
+      : '/';
+    trackGa4CustomEvent(wixWindow, 'phone_impression', {
+      county: county || '',
       source: source || 'unknown',
-      page: wixLocation.url,
-      timestamp: new Date().toISOString()
-    });
+      page: pagePath
+    }, session);
 
     // Also log to console for debugging
-    console.log('Phone impression tracked:', { phoneNumber, county });
+    console.log('Phone impression tracked:', { county, source: source || 'unknown' });
 
   } catch (error) {
     console.error('Error tracking phone impression:', error);

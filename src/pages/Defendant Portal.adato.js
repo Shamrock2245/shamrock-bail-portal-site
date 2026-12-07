@@ -24,6 +24,9 @@
  */
 
 import wixLocation from 'wix-location';
+import wixWindow from 'wix-window';
+import { session } from 'wix-storage';
+import { readStoredAttribution, trackGa4CustomEvent } from 'public/attribution';
 import { validateCustomSession, getDefendantDetails, invalidateSession } from 'backend/portal-auth';
 import { LightboxController } from 'public/lightbox-controller';
 import { getMemberDocuments } from 'backend/documentUpload';
@@ -291,7 +294,7 @@ const ACTIONS = {
     'view-documents': () => showDocuments(),
     'add-bond': () => {
         const caseId = defendantData?.caseNumber || '';
-        wixLocation.to(buildPaperworkLaunchpadUrl({ caseId, role: 'defendant', source: 'wix-defendant', mode: 'additional-bond' }));
+        wixLocation.to(buildPaperworkLaunchpadUrl({ caseId, role: 'defendant', source: 'wix-defendant', mode: 'additional-bond', attribution: readStoredAttribution(session) }));
     },
     'call': () => wixLocation.to(OFFICE_TEL),
     'text': () => wixLocation.to(OFFICE_SMS),
@@ -467,9 +470,11 @@ function setupWizardBridge(elementId, messageType, formType, getPayload) {
         try {
             const result = await submitWizardToLeads(getPayload(msg), formType, {
                 clientNonce: msg.clientNonce || '',
-                pageUrl: (typeof wixLocation !== 'undefined' && wixLocation.url) || ''
+                pageUrl: (typeof wixLocation !== 'undefined' && wixLocation.url) || '',
+                attribution: readStoredAttribution(session)
             });
             if (result && result.success === true) {
+                trackGa4CustomEvent(wixWindow, 'wizard_application_submitted', { role: formType }, session);
                 ack = { type: 'shamrock-submit-ack', ok: true, intakeId: result.intakeId || '', paymentLink: result.paymentLink || '' };
             } else {
                 ack.error = (result && result.error) || 'Submission was not accepted';

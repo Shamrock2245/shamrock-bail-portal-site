@@ -17,6 +17,8 @@
 
 import wixWindow from 'wix-window';
 import wixLocation from 'wix-location';
+import { session } from 'wix-storage';
+import { trackGa4CustomEvent } from 'public/attribution';
 
 // Phone number
 const PHONE_NUMBER = '239-332-2245';
@@ -149,20 +151,19 @@ function setTrustBadges() {
  * Track lightbox view
  */
 function trackLightboxView() {
-    wixWindow.trackEvent('Emergency_CTA_View', {
-        page: wixLocation.path.join('/'),
-        timestamp: new Date().toISOString()
-    });
+    const path = wixLocation && Array.isArray(wixLocation.path)
+        ? '/' + wixLocation.path.join('/')
+        : '/';
+    trackGa4CustomEvent(wixWindow, 'emergency_cta_view', {
+        page: path
+    }, session);
 }
 
 /**
  * Track custom events
  */
 function trackEvent(eventName, eventData = {}) {
-    wixWindow.trackEvent(eventName, {
-        ...eventData,
-        timestamp: new Date().toISOString()
-    });
+    trackGa4CustomEvent(wixWindow, eventName, eventData, session);
 }
 
 export { populateCountyDropdown };

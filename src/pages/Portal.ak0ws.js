@@ -20,7 +20,8 @@
 
 import wixLocation from 'wix-location';
 import wixWindow from 'wix-window';
-import { local } from 'wix-storage';
+import { local, session } from 'wix-storage';
+import { readStoredAttribution, trackGa4CustomEvent } from 'public/attribution';
 import {
     sendMagicLinkSimplified,
     onMagicLinkLoginV2,
@@ -356,11 +357,19 @@ function setupRoleSelectionCards(countyParam) {
                     paintSignInRole(role);
                     if (!launchPaperwork) return;
                     const token = getSessionToken() || '';
+                    const cleanCounty = String(countyParam || '').replace(/^&?county=/i, '');
+                    const attr = readStoredAttribution(session);
+                    trackGa4CustomEvent(wixWindow, 'paperwork_launchpad_clicked', {
+                        role,
+                        county: cleanCounty,
+                        source: 'wix-portal-landing'
+                    }, session);
                     const dest = buildPaperworkLaunchpadUrl({
                         role,
                         st: token,
-                        county: String(countyParam || '').replace(/^&?county=/i, ''),
-                        source: 'wix-portal-landing'
+                        county: cleanCounty,
+                        source: 'wix-portal-landing',
+                        attribution: attr
                     });
                     console.log(`🎯 Role selected [${role}] -> Navigating to ${dest}`);
                     wixLocation.to(dest);
@@ -438,7 +447,8 @@ function revealRolePicker(sessionToken, countyParam) {
                 role: 'indemnitor',
                 st: sessionToken,
                 county: String(countyParam || '').replace(/^&?county=/i, ''),
-                source: 'wix-portal-landing'
+                source: 'wix-portal-landing',
+                attribution: readStoredAttribution(session)
             }));
         }
     } catch (e) {
@@ -446,7 +456,8 @@ function revealRolePicker(sessionToken, countyParam) {
             role: 'indemnitor',
             st: sessionToken,
             county: String(countyParam || '').replace(/^&?county=/i, ''),
-            source: 'wix-portal-landing'
+            source: 'wix-portal-landing',
+            attribution: readStoredAttribution(session)
         }));
     }
 }

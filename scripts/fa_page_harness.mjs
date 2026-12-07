@@ -40,6 +40,8 @@ export const buildFirstAppearanceSeo = real.buildFirstAppearanceSeo;
         .replace("import wixWindow from 'wix-window';", 'const wixWindow = globalThis.__fa.wixWindow;')
         .replace("import wixLocation from 'wix-location';", 'const wixLocation = globalThis.__fa.wixLocation;')
         .replace("import { buildPaperworkLaunchpadUrl } from 'public/portal-config';", 'const buildPaperworkLaunchpadUrl = () => "";')
+        .replace("import { session } from 'wix-storage';", 'const session = { getItem() { return null; }, setItem() {} };')
+        .replace("import { readStoredAttribution } from 'public/attribution';", 'const readStoredAttribution = () => ({});')
         .replace("from 'public/first-appearance-seo';", `from ${JSON.stringify(pathToFileURL(wrapper).href)};`)
         .replace(/import \{\s*getFirstAppearanceSchedules,\s*trackFirstAppearanceAction,\s*trackFirstAppearancePageView\s*\} from 'backend\/first-appearance-api';/,
             'const { getFirstAppearanceSchedules, trackFirstAppearanceAction, trackFirstAppearancePageView } = globalThis.__fa.api;')

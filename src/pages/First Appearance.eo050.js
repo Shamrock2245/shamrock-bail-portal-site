@@ -30,6 +30,8 @@
 import wixSeo from 'wix-seo';
 import wixWindow from 'wix-window';
 import wixLocation from 'wix-location';
+import { session } from 'wix-storage';
+import { readStoredAttribution } from 'public/attribution';
 import { buildPaperworkLaunchpadUrl } from 'public/portal-config';
 import {
     resolveFirstAppearancePath,
@@ -525,17 +527,20 @@ async function handleCtaClick(msg) {
     console.log(`📞 CTA Click: ${actionType}`, msg.county || '');
 
     try {
+        const attr = readStoredAttribution(session);
         await trackFirstAppearanceAction(actionType, {
             county: msg.county || null,
             buttonId: msg.buttonId || null,
-            device: wixWindow.formFactor || 'Unknown'
+            device: wixWindow.formFactor || 'Unknown',
+            attribution: attr
         });
 
         // Educational CTA Hook: "Scan your ID and we’ll fill the forms."
         if (msg.action === 'online' || msg.action === 'paperwork' || msg.action === 'start') {
             wixLocation.to(buildPaperworkLaunchpadUrl({
                 county: msg.county || '',
-                source: 'wix-first-appearance'
+                source: 'wix-first-appearance',
+                attribution: attr
             }));
         } else if (msg.action === 'phone') {
             wixLocation.to('tel:+12393322245');

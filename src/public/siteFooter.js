@@ -15,6 +15,8 @@
 import wixWindow from 'wix-window';
 import wixLocation from 'wix-location';
 import wixData from 'wix-data';
+import { session } from 'wix-storage';
+import { trackGa4CustomEvent } from 'public/attribution';
 
 // Contact information
 const CONTACT = {
@@ -309,7 +311,7 @@ function isValidEmail(email) {
  */
 function trackEvent(eventName, eventData = {}) {
     try {
-        wixWindow.trackEvent(eventName, eventData);
+        trackGa4CustomEvent(wixWindow, eventName, eventData, session);
     } catch (e) {
         console.log('Event tracking failed:', eventName);
     }

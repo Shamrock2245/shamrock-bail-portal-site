@@ -96,6 +96,24 @@ export function handoffQueryMode(mode, role) {
     return value;
 }
 
+const LAUNCHPAD_ATTR_KEYS = [
+    'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+    'gclid', 'fbclid', 'msclkid', 'landing_page', 'landing_county'
+];
+
+function cleanLaunchpadAttrVal(val, maxLen = 128) {
+    if (val === null || val === undefined || typeof val === 'object') return '';
+    const cleaned = String(val).replace(/[\u0000-\u001f\u007f]/g, '').trim();
+    if (!cleaned) return '';
+    if (/[^\s@]+@[^\s@]+\.[^\s@]+/.test(cleaned)) return '';
+    if (/\b\d{3}-\d{2}-\d{4}\b/.test(cleaned)) return '';
+    if (/^\+?[\d\s().-]{10,}$/.test(cleaned)) {
+        const digits = cleaned.replace(/\D/g, '');
+        if (digits.length >= 10 && digits.length <= 15) return '';
+    }
+    return cleaned.slice(0, maxLen);
+}
+
 export function buildPaperworkLaunchpadUrl(opts) {
     const o = opts || {};
     const params = new URLSearchParams();
@@ -127,6 +145,20 @@ export function buildPaperworkLaunchpadUrl(opts) {
     if (o.kiosk) params.set('kiosk', '1');
     if (phone) params.set('phone', String(phone).replace(/\D/g, ''));
     if (link && !ht) params.set('link', String(link));
+
+    // Forward sanitized, non-PII attribution on non-handoff launches.
+    if (!ht && o.attribution && typeof o.attribution === 'object') {
+        const src = (o.attribution.current && typeof o.attribution.current === 'object')
+            ? o.attribution.current
+            : o.attribution;
+        for (let i = 0; i < LAUNCHPAD_ATTR_KEYS.length; i++) {
+            const k = LAUNCHPAD_ATTR_KEYS[i];
+            if (params.has(k)) continue;
+            const rawVal = k === 'landing_page' ? (src.landing_page || src.landing_path) : src[k];
+            const clean = cleanLaunchpadAttrVal(rawVal, 128);
+            if (clean) params.set(k, clean);
+        }
+    }
 
     const base = String(PAPERWORK_APP_URL).replace(/\/?$/, '/');
     const q = params.toString();

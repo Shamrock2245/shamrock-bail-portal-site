@@ -699,9 +699,25 @@ function handleTelegramHubMessage(event) {
 // Analytics
 // ---------------------------------------------------------------------------
 
+function readHomeAttribution() {
+    try {
+        const raw = session.getItem('shamrock_attribution_v1');
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        const cur = (parsed && (parsed.current || parsed.last_touch || parsed.first_touch || parsed)) || {};
+        const out = {};
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'landing_county', 'referrer_host'].forEach((k) => {
+            if (typeof cur[k] === 'string' && cur[k]) out[k] = cur[k];
+        });
+        return out;
+    } catch (e) {
+        return {};
+    }
+}
+
 function trackEvent(eventName, eventData) {
     try {
-        const payload = eventData || {};
+        const payload = Object.assign({}, readHomeAttribution(), eventData || {});
         payload.event = eventName;
         wixWindow.trackEvent('CustomEvent', payload);
     } catch (e) { /* fail silently */ }
@@ -922,12 +938,13 @@ function trackEvent(eventName, eventData) {
     function trackEvent(action, label) {
         try {
             if (wixWindowFrontend.trackEvent) {
-                wixWindowFrontend.trackEvent('CustomEvent', {
+                const payload = Object.assign({}, readHomeAttribution(), {
                     event: 'home_interaction',
                     eventCategory: 'User Engagement',
                     eventAction: action,
                     eventLabel: label
                 });
+                wixWindowFrontend.trackEvent('CustomEvent', payload);
             }
         } catch (e) {
             console.warn('Analytics suppressed:', e.message);

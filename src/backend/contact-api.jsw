@@ -15,6 +15,25 @@ import wixData from 'wix-data';
  * @param {Object} formData
  * @returns {Promise<{success: boolean, error?: string}>}
  */
+const CONTACT_ATTR_KEYS = [
+    'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+    'gclid', 'fbclid', 'msclkid', 'referrer_host', 'landing_path', 'landing_county'
+];
+
+function sanitizeContactAttribution(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const out = {};
+    for (let i = 0; i < CONTACT_ATTR_KEYS.length; i++) {
+        const k = CONTACT_ATTR_KEYS[i];
+        const v = raw[k];
+        if (v === null || v === undefined || typeof v === 'object') continue;
+        const clean = String(v).replace(/[\u0000-\u001f\u007f]/g, '').trim();
+        if (!clean || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(clean) || /\b\d{3}-\d{2}-\d{4}\b/.test(clean)) continue;
+        out[k] = clean.slice(0, k === 'landing_path' ? 200 : 128);
+    }
+    return Object.keys(out).length > 0 ? out : null;
+}
+
 export async function submitContactForm(formData) {
     try {
         const {
@@ -29,7 +48,8 @@ export async function submitContactForm(formData) {
             charges,
             source,
             notes,
-            consent
+            consent,
+            attribution
         } = formData;
 
         // 1. Basic Validation
@@ -47,6 +67,8 @@ export async function submitContactForm(formData) {
             };
         }
 
+        const cleanAttr = sanitizeContactAttribution(attribution);
+
         // 2. Prepare Notification Payload
         const notificationData = {
             name,
@@ -62,6 +84,13 @@ export async function submitContactForm(formData) {
             notes: notes || '',
             submittedAt: new Date().toLocaleString()
         };
+        if (cleanAttr) {
+            notificationData.attribution = cleanAttr;
+            if (cleanAttr.utm_source) notificationData.utm_source = cleanAttr.utm_source;
+            if (cleanAttr.utm_medium) notificationData.utm_medium = cleanAttr.utm_medium;
+            if (cleanAttr.utm_campaign) notificationData.utm_campaign = cleanAttr.utm_campaign;
+            if (cleanAttr.landing_county) notificationData.landing_county = cleanAttr.landing_county;
+        }
 
         // 3. Save to Queue (New Feature)
         try {
