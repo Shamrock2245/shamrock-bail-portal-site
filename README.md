@@ -2,8 +2,8 @@
 
 > **"The Uber of Bail Bonds" — Simple. Secure. Everywhere.**  
 > **HQ / NAP:** 1528 Broadway, Fort Myers, FL 33901 · (239) 332-2245 · admin@shamrockbailbonds.biz  
-> **Live Site:** [shamrockbailbonds.biz](https://www.shamrockbailbonds.biz) (Wix Studio live; `uiVersion` 673)  
-> **Authoritative Runtime Truth:** [`STATUS.md`](./STATUS.md) · [`docs/CURRENT_PAPERWORK_ARCHITECTURE.md`](./docs/CURRENT_PAPERWORK_ARCHITECTURE.md)
+> **Live Site:** [shamrockbailbonds.biz](https://www.shamrockbailbonds.biz) (Wix Studio live; `uiVersion` 705)  
+> **Authoritative Runtime Truth:** [`STATUS.md`](./STATUS.md) · [`docs/CURRENT_PAPERWORK_ARCHITECTURE.md`](./docs/CURRENT_PAPERWORK_ARCHITECTURE.md) · [`docs/ANALYTICS_TRACKING_PLAN.md`](./docs/ANALYTICS_TRACKING_PLAN.md)
 
 ---
 
@@ -38,21 +38,20 @@ sequenceDiagram
     participant SuperCRM as Super CRM / GAS (Brain)
     participant DocuSeal as DocuSeal (Signing)
 
-    Client->>Wix: 1. Login via Magic Link / Phone OTP
+    Client->>Wix: 1. Login via Magic Link / Phone OTP or Role Picker (/portal-landing)
     Wix->>Wix: 2. Pick Role (Defendant / Indemnitor / Co-Indemnitor)
-    Wix->>Netlify: 3. Open Secure Launchpad (SigningLightbox)
-    Client->>Netlify: 4. Scan ID with camera
+    Wix->>Netlify: 3. Launch Secure Paperwork App (paperwork.shamrockbailbonds.biz)
+    Client->>Netlify: 4. Scan ID with camera (after PIN or signed ht handoff)
     Netlify->>Netlify: 5. Cloud Vision OCR extracts Name, DOB, DL#, Address
-    Netlify->>Wix: 6. Hydrate role-correct fields (Cosigner ID never overwrites defendant)
-    Wix->>Client: 7. Auto-populate known case facts (from booking match / staff)
-    Client->>Wix: 8. Fill missing delta fields only (employment, references)
-    Wix->>SuperCRM: 9. Save independent deferred intake record
+    Netlify->>SuperCRM: 6. Hydrate role-correct fields (Cosigner ID never overwrites defendant)
+    SuperCRM->>Client: 7. Save deferred intake / present case facts
+    Client->>SuperCRM: 8. Fill missing delta fields only (employment, references)
     Note over SuperCRM: Staff reconciles case, verifies surety & POA, and issues DocuSeal packet
-    SuperCRM->>DocuSeal: 10. Generate staff-approved submission
-    DocuSeal->>Client: 11. 1-tap plain-language signing on mobile/tablet
+    SuperCRM->>DocuSeal: 9. Generate staff-approved submission
+    DocuSeal->>Client: 10. 1-tap plain-language signing on mobile/tablet
 ```
 
-- **Canonical Person+Case Schema:** Defined in [`src/public/canonical-paperwork-mapper.js`](src/public/canonical-paperwork-mapper.js). Abstracts surety carrier formats (OSI, Accredited, Bankers, etc.) so UI never binds to one company's PDF layout.
+- **Canonical Person+Case Schema:** Defined in [`src/public/canonical-paperwork-mapper.js`](src/public/canonical-paperwork-mapper.js). Abstracts active surety carrier formats (**OSI** and **Palmetto** only) so UI never binds to one company's PDF layout.
 - **Role-Scoped Hydration:** ID scanning populates only the selected role’s field group. Cosigner scans cannot overwrite defendant records.
 
 ---
@@ -75,7 +74,7 @@ and Lobby Tablet are retired in favour of the CRM
 | **Ops Dashboard & Scheduler** | Operations Hub | `shamrock-node-red` (21 tabs, 64 crons, 836 nodes) |
 | **Mobile Paperwork Launchpad** | Mini-Apps & OCR | `shamrock-telegram-app` (Netlify PWA, Cloud Vision API) |
 | **Voice AI Agent** | 24/7 Phone Intake | Shannon (ElevenLabs Conversational AI + Netlify Edge) |
-| **Bail School LMS** | Education Platform | `shamrock-bail-school` ($199 20hr / $649 120hr / $49 simulator) |
+| **Bail School LMS** | Education Platform | `shamrock-bail-school` (Next.js LMS; public Wix `/bail-school` shows "Pending course approval") |
 
 ---
 
@@ -99,8 +98,8 @@ and Lobby Tablet are retired in favour of the CRM
 
 The following core modules and Wix CMS collections remain the foundation of the platform:
 - **Collections:** `Cases`, `Defendants`, `Indemnitors`, `PortalUsers`, `PortalSessions`, `Magiclinks`, `PendingDocuments`, `SigningSessions`.
-- **Backend Services:** `portal-auth.jsw`, `gasIntegration.jsw`, `first-appearance-api.jsw`, `county-generator.jsw`, `multi-state-router.js`.
-- **Lightboxes & Wizards:** `IdUploadLightbox`, `SigningLightbox`, `DefendantDetails`, `defendant-wizard`, `indemnitor-wizard`.
+- **Backend Services:** `portal-auth.jsw`, `portal-handoff.jsw`, `leadsIntake.jsw`, `gasIntegration.jsw`, `first-appearance-api.jsw`, `county-generator.jsw`, `multi-state-router.js`.
+- **Launchpad & Attribution:** `src/public/portal-config.js` (`buildPaperworkLaunchpadUrl` / `launchPaperworkWithHandoff`), `src/public/attribution.js`, and `https://paperwork.shamrockbailbonds.biz/` (`shamrock-leads` `pin_portal.py`). (`IdUploadLightbox`, `SigningLightbox`, and `ConsentLightbox` are retired.)
 
 ---
 
