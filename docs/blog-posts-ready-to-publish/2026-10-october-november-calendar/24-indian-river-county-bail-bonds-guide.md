@@ -60,7 +60,7 @@ The detention facility processes the discharge paperwork, verifies warrants, ret
 
 Defendants charged with offenses that do not have a preset bond on the 19th Judicial Circuit uniform bond schedule—such as domestic violence, felony violations of probation, or first-degree felonies—must appear before a judicial magistrate at a **First Appearance hearing**. 
 
-- Under Florida Rule of Criminal Procedure 3.131, this hearing must occur within **24 hours of arrest**.
+- Under Florida Rule of Criminal Procedure 3.130, this hearing must occur within **24 hours of arrest**.
 - The judge evaluates community ties, flight risk, and financial resources before setting a monetary bond amount.
 - As soon as the judge enters the bond order, Shamrock Bail Bonds posts the paperwork to prevent transfer to general housing.
 
@@ -69,7 +69,7 @@ Defendants charged with offenses that do not have a preset bond on the 19th Judi
 ## Frequently Asked Questions (FAQ)
 
 ### How much does a bail bond cost in Indian River County, FL?
-By Florida law (F.S. § 648.44), the fee is exactly 10% of the total bond amount, with a $100 minimum per charge. There are no additional processing fees, taxes, or broker charges.
+By Florida law (F.S. § 648.44), the fee is 10% of the bond amount or $100 per charge, whichever is higher. There are no additional processing fees, taxes, or broker charges.
 
 ### Can I bail someone out of Indian River County jail if I live in another city or state?
 Yes. Shamrock's digital workflow allows family members anywhere in the United States to complete verification, execute electronic signatures, and handle payment via smartphone.

@@ -13,6 +13,7 @@ Format: **[Date] — [Version] — [Category] — [Change]**
 - The premium section said "Flat statutory minimum of $100 per charge" and "Exactly 10%". It now says "10% of the bond amount or $100 per charge, whichever is higher." The facility-guide "Statutory Costs" line uses the same wording. The 15% federal/immigration line is untouched and stays held for legal review.
 - The jail row put Shamrock's (239) 332-2245 under "24/7 Dispatch" with no jail address. The Primary Phone column is gone from the facility table until each jail's phone and address are verified from its sheriff's site.
 - Scope: this changes the repo copies only. The scheduled Wix drafts were created from the old template and still have to be updated in Wix before their publish dates.
+- Follow-up (same PR): `scripts/blog/generate_october_november_calendar.py` and its ready-to-publish markdown now cite Rule 3.130 for the first appearance and use the premium wording in the "Statutory Fee" line, so regenerating the October/November guides cannot bring the old text back. `publish_due_posts.py` publishes existing Wix draft ids only and never rewrites post bodies, so it needed no change; its calendar-header "Compliance" line (3.131) is not post content and was left alone.
 
 ### 2026-12-02 — v2.8.40 — Dedicated FAQ text stays readable on mobile
 
