@@ -1,12 +1,12 @@
 ---
 name: PDF Template Manager
-description: Standardized mapping of JSON fields to PDF coordinates for SignNow.
+description: Historical reference for retired SignNow field tags (use docuseal_paperwork_manager and canonical-paperwork-mapper.js for active OSI/Palmetto packets).
 version: 1.0.0
 ---
 
 # Skill: PDF Template Manager
 
-> **Notice (2026-08-21):** SignNow direct PDF generation is retired. All active signing packets use DocuSeal issued in Super CRM (`shamrock-leads`). The canonical field mappings for surety templates (OSI, Accredited, Bankers) are managed in `src/public/canonical-paperwork-mapper.js`. This document preserves legacy tag references for historical audit.
+> **Notice (2026-08-21, updated 2026-12-07):** **SignNow is retired.** All active signing packets use **DocuSeal** issued strictly by staff inside Super CRM (`shamrock-leads`). Canonical field mappings for active surety templates (**OSI** and **Palmetto** only; Accredited/Bankers inactive) are managed in `src/public/canonical-paperwork-mapper.js`. This document preserves legacy tag references for historical audit only.
 
 Use this skill to understand the historical mapping between `IntakeQueue` data and Legal PDF Templates.
 
