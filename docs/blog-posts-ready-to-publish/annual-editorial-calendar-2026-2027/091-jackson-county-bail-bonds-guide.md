@@ -2,7 +2,7 @@
 
 ## Executive Summary: How Bail Bonds Work in Jackson County, Florida
 
-If your loved one has been booked into the **Jackson County Correctional Facility**, the family has to navigate the booking and bond intake procedures of Florida's **14th Judicial Circuit**. Under Florida law, defendants are entitled to a bond determination either through a standardized local bail schedule or at a mandatory First Appearance hearing within 24 hours of arrest (Fla. R. Crim. P. 3.131).
+If your loved one has been booked into the **Jackson County Correctional Facility**, the family has to navigate the booking and bond intake procedures of Florida's **14th Judicial Circuit**. Under Florida law, defendants are entitled to a bond determination either through a standardized local bail schedule or at a mandatory First Appearance hearing within 24 hours of arrest (Fla. R. Crim. P. 3.130).
 
 **Shamrock Bail Bonds** provides 24/7 licensed bail bond underwriting across Jackson County, including Marianna. With our smartphone digital intake system, family members and indemnitors can complete paperwork and secure jail release without driving to an office.
 
@@ -10,9 +10,9 @@ If your loved one has been booked into the **Jackson County Correctional Facilit
 
 ## 1. Key Detention Facility in Jackson County
 
-| Facility Name | Primary Location | Primary Phone | Operational Status |
-|---|---|---|---|
-| **Jackson County Correctional Facility** | Serving Marianna, FL | 24/7 Dispatch: (239) 332-2245 | Open 24/7 / 365 Days |
+| Facility Name | Primary Location | Operational Status |
+|---|---|---|
+| **Jackson County Correctional Facility** | Serving Marianna, FL | Open 24/7 / 365 Days |
 
 ---
 
@@ -20,8 +20,7 @@ If your loved one has been booked into the **Jackson County Correctional Facilit
 
 In Jackson County and across Florida, bail bond premiums are strictly regulated by the Florida Department of Financial Services (FLDFS). Bail bond agencies cannot discount or mark up these statutory rates:
 
-*   **Bonds up to $1,000:** Flat statutory minimum of **$100 per charge**.
-*   **Bonds over $1,000:** Exactly **10% of the total bond amount**.
+*   **State bonds:** 10% of the bond amount or $100 per charge, whichever is higher.
 *   **Federal or Immigration Bonds:** 15% statutory premium.
 
 ---

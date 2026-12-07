@@ -304,7 +304,7 @@ def build_article_markdown(item: dict, pub_date: date) -> dict:
 
         body = f"""## Executive Summary: How Bail Bonds Work in {c_name}, Florida
 
-If your loved one has been booked into the **{fac}**, the family has to navigate the booking and bond intake procedures of Florida's **{circ}**. Under Florida law, defendants are entitled to a bond determination either through a standardized local bail schedule or at a mandatory First Appearance hearing within 24 hours of arrest (Fla. R. Crim. P. 3.131).
+If your loved one has been booked into the **{fac}**, the family has to navigate the booking and bond intake procedures of Florida's **{circ}**. Under Florida law, defendants are entitled to a bond determination either through a standardized local bail schedule or at a mandatory First Appearance hearing within 24 hours of arrest (Fla. R. Crim. P. 3.130).
 
 **Shamrock Bail Bonds** provides 24/7 licensed bail bond underwriting across {c_name}, including {city}. With our smartphone digital intake system, family members and indemnitors can complete paperwork and secure jail release without driving to an office.
 
@@ -312,9 +312,9 @@ If your loved one has been booked into the **{fac}**, the family has to navigate
 
 ## 1. Key Detention Facility in {c_name}
 
-| Facility Name | Primary Location | Primary Phone | Operational Status |
-|---|---|---|---|
-| **{fac}** | Serving {city}, FL | 24/7 Dispatch: (239) 332-2245 | Open 24/7 / 365 Days |
+| Facility Name | Primary Location | Operational Status |
+|---|---|---|
+| **{fac}** | Serving {city}, FL | Open 24/7 / 365 Days |
 
 ---
 
@@ -322,8 +322,7 @@ If your loved one has been booked into the **{fac}**, the family has to navigate
 
 In {c_name} and across Florida, bail bond premiums are strictly regulated by the Florida Department of Financial Services (FLDFS). Bail bond agencies cannot discount or mark up these statutory rates:
 
-*   **Bonds up to $1,000:** Flat statutory minimum of **$100 per charge**.
-*   **Bonds over $1,000:** Exactly **10% of the total bond amount**.
+*   **State bonds:** 10% of the bond amount or $100 per charge, whichever is higher.
 *   **Federal or Immigration Bonds:** 15% statutory premium.
 
 ---
@@ -391,7 +390,7 @@ Navigating an arrest at **{fac}** in **{city}, Florida ({county})** is stressful
 
 ## 3. Statutory Costs (F.S. § 648.33)
 
-Florida law sets bail premiums at exactly **10%** of the bond (or $100 minimum per charge). No hidden fees or inflated rates.
+Florida law sets the bail premium at 10% of the bond amount or $100 per charge, whichever is higher. No hidden fees or inflated rates.
 
 ---
 > [!NOTE]

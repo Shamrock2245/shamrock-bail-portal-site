@@ -424,13 +424,13 @@ COUNTIES = [
 LEGAL_TOPICS = [
     {
         "slug_file": "26-florida-first-appearance-hearing-rule-3131-guide.md",
-        "title": "Florida First Appearance Hearings (Rule 3.131): What Happens in 24 Hours",
+        "title": "Florida First Appearance Hearings (Rule 3.130): What Happens in 24 Hours",
         "category": "Florida Legal Updates",
         "image_key": "gavel",
         "alt": "Florida judge gavel and First Appearance hearing courtroom docket",
-        "seo_title": "Florida First Appearance Hearings | Rule 3.131 Guide",
+        "seo_title": "Florida First Appearance Hearings | Rule 3.130 Guide",
         "meta_desc": "What happens at a Florida First Appearance hearing within 24 hours of arrest? Learn bond setting, pretrial conditions, and how bond is set.",
-        "summary": "Under Florida Rule of Criminal Procedure 3.131, every arrested individual must be brought before a judicial officer within 24 hours of arrest for a First Appearance hearing. This critical proceeding determines probable cause, establishes bail amounts, and imposes pretrial release conditions.",
+        "summary": "Under Florida Rule of Criminal Procedure 3.130, every arrested individual must be brought before a judicial officer within 24 hours of arrest for a First Appearance hearing. This critical proceeding determines probable cause, establishes bail amounts, and imposes pretrial release conditions.",
         "core_points": [
             ("The 24-Hour Statutory Window", "If an arrestee is not brought before a magistrate within 24 hours, defense counsel or a licensed bondsman can immediately challenge unlawful detention. Florida courts strictly enforce this constitutional liberty safeguard."),
             ("Three Judicial Determinations", "The judge makes three determinations: (1) whether probable cause supports the arrest, (2) whether the defendant qualifies for pretrial release or monetary bail, and (3) appointment of counsel if indigent."),
@@ -600,7 +600,7 @@ The detention facility processes the discharge paperwork, verifies warrants, ret
 
 Defendants charged with offenses that do not have a preset bond on the {circuit} uniform bond schedule—such as domestic violence, felony violations of probation, or first-degree felonies—must appear before a judicial magistrate at a **First Appearance hearing**. 
 
-- Under Florida Rule of Criminal Procedure 3.131, this hearing must occur within **24 hours of arrest**.
+- Under Florida Rule of Criminal Procedure 3.130, this hearing must occur within **24 hours of arrest**.
 - The judge evaluates community ties, flight risk, and financial resources before setting a monetary bond amount.
 - As soon as the judge enters the bond order, Shamrock Bail Bonds posts the paperwork to prevent transfer to general housing.
 
@@ -609,7 +609,7 @@ Defendants charged with offenses that do not have a preset bond on the {circuit}
 ## Frequently Asked Questions (FAQ)
 
 ### How much does a bail bond cost in {county}, FL?
-By Florida law (F.S. § 648.44), the fee is exactly 10% of the total bond amount, with a $100 minimum per charge. There are no additional processing fees, taxes, or broker charges.
+By Florida law (F.S. § 648.44), the fee is 10% of the bond amount or $100 per charge, whichever is higher. There are no additional processing fees, taxes, or broker charges.
 
 ### Can I bail someone out of {county} jail if I live in another city or state?
 Yes. Shamrock's digital workflow allows family members anywhere in the United States to complete verification, execute electronic signatures, and handle payment via smartphone.

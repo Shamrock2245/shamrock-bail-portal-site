@@ -1,4 +1,4 @@
-# Florida First Appearance Hearings (Rule 3.131): What Happens in 24 Hours
+# Florida First Appearance Hearings (Rule 3.130): What Happens in 24 Hours
 
 **Published:** November 01, 2026 | **Editorial Board:** Shamrock Legal Intelligence | **Regulatory Review:** Licensed Florida Bail Specialist (F.S. Ch. 648 & 903)
 
@@ -6,7 +6,7 @@
 
 ## Executive Summary & Key Takeaways
 
-Under Florida Rule of Criminal Procedure 3.131, every arrested individual must be brought before a judicial officer within 24 hours of arrest for a First Appearance hearing. This critical proceeding determines probable cause, establishes bail amounts, and imposes pretrial release conditions.
+Under Florida Rule of Criminal Procedure 3.130, every arrested individual must be brought before a judicial officer within 24 hours of arrest for a First Appearance hearing. This critical proceeding determines probable cause, establishes bail amounts, and imposes pretrial release conditions.
 
 - **Governing Law**: Florida Statutes Chapters 903 & 648, Florida Rules of Criminal Procedure.
 - **Immediate Rights**: The constitutional guarantee against excessive bail and unreasonable detention.
