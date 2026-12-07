@@ -1301,6 +1301,37 @@
         if (programs) programs.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
+    (function () {
+      var n = 0;
+      function sc(v) {
+        return String(v || 'Client error')
+          .replace(/https?:\/\/[^\s]+/g, function (u) { return u.split('?')[0].split('#')[0]; })
+          .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[EMAIL]')
+          .replace(/\b\d{3}-\d{2}-\d{4}\b/g, '[SSN]')
+          .replace(/\b\d{10,15}\b/g, '[PHONE]')
+          .trim().slice(0, 220);
+      }
+      function send(type, msg, src, line, col) {
+        try {
+          if (n >= 5) return;
+          n += 1;
+          var body = JSON.stringify({
+            surface: 'embed_bail_school',
+            error_type: type,
+            message: sc(msg),
+            source_file: sc(src || ''),
+            lineno: Number(line) || 0,
+            colno: Number(col) || 0,
+            path: (window.location && window.location.pathname) || '/'
+          });
+          var url = 'https://leads.shamrockbailbonds.biz/api/portal/client-error';
+          if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return;
+          fetch(url, { method: 'POST', mode: 'cors', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: body, keepalive: true }).catch(function () {});
+        } catch (e) {}
+      }
+      window.addEventListener('error', function (ev) { send('onerror', ev && ev.message, ev && ev.filename, ev && ev.lineno, ev && ev.colno); });
+      window.addEventListener('unhandledrejection', function (ev) { var r = ev && ev.reason; send('unhandledrejection', (r && r.message) || r); });
+    })();
   </script>
 
 </body>
