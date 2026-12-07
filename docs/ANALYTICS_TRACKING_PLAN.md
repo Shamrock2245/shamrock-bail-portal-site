@@ -75,12 +75,17 @@ All custom events are emitted through `wixWindow.trackEvent('CustomEvent', paylo
 
 ---
 
-## 4. Required One-Time Wix Dashboard Activation Step
+## 4. Connected Wix Marketing Integrations & GA4 Setup (Verified Live)
 
-Live HTML on `www.shamrockbailbonds.biz` currently loads Microsoft Clarity, **not** Google Analytics (`G-…`) or Google Tag Manager (`GTM-…`). Because Wix injects Google Analytics at the platform edge outside git:
+Verified via Wix Marketing Tags API (`GET https://www.wixapis.com/marketing/v1/tags`) on `shamrockbailbonds.biz` (Wix Thunderbolt injects Marketing Integrations dynamically at client runtime rather than in raw SSR HTML):
 
-1. Open **Wix Dashboard** → **Marketing & SEO** → **Marketing Integrations**.
-2. Click **Google Analytics** → **Connect**.
-3. Paste your GA4 Measurement ID (`G-XXXXXXXXXX`) and save.
-4. In **GA4 Admin → Custom definitions**, optionally register custom event-scoped dimensions for `landing_county`, `utm_campaign`, `utm_source`, `eventAction`, and `role`, and mark `wizard_application_submitted`, `paperwork_launchpad_clicked`, `emergency_call_clicked`, and `contact_page_action` as **Key events** (conversions).
-5. Verify in **GA4 → Realtime / DebugView** by loading `https://www.shamrockbailbonds.biz/florida-bail-bonds/lee?utm_source=test&utm_medium=qa&utm_campaign=verify`.
+| Provider | Tag ID | Domain | Status |
+| --- | --- | --- | --- |
+| **Google Analytics 4 (GA4)** | `G-2GR9NGRNRF` | `shamrockbailbonds.biz` | ✅ Enabled (`ipAnonymization: false`) |
+| **Google Tag Manager (GTM)** | `GTM-M5HK4JZ` | `shamrockbailbonds.biz` | ✅ Enabled |
+| **Meta / Facebook Pixel** | `878001080070717` | `shamrockbailbonds.biz` | ✅ Enabled |
+
+### Verification & Governance Checklist
+1. **Avoid duplicate GA4 pageview counting:** Confirm inside GTM container `GTM-M5HK4JZ` that no second Google Tag / GA4 configuration tag fires `G-2GR9NGRNRF` on Page View while native Wix GA4 is enabled.
+2. **Custom Dimensions & Key Events (`G-2GR9NGRNRF`):** In **GA4 Admin → Data display → Custom definitions**, register event-scoped custom dimensions for `landing_county`, `utm_campaign`, `utm_source`, `eventAction`, and `role`, and mark `wizard_application_submitted`, `paperwork_launchpad_clicked`, `emergency_call_clicked`, and `contact_page_action` as **Key events** (conversions).
+3. **Realtime / DebugView Smoke Test:** Open `https://www.shamrockbailbonds.biz/florida-bail-bonds/lee?utm_source=test&utm_medium=qa&utm_campaign=verify` and verify `page_view` and `county_page_viewed` appear in GA4 Realtime with `utm_source=test` and `landing_county=lee`.

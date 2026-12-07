@@ -1,15 +1,19 @@
 # 🤖 AI Agent Handbook
 
-> **Last Updated:** 2026-08-21  
-> **Status:** 🟢 9 Digital Employees Operational  
+> **Last Updated:** 2026-12-07  
+> **Status:** 🟢 9 Digital Employees Operational · Wix Studio `uiVersion` 705 · GAS `@517` (`V517`)  
 > **Doctrine:** The website is the clipboard. The backend is the brain.
 
-### Ecosystem non-negotiables — GAS Web App URL, DocuSeal Boundary & Wix Secrets
+### Ecosystem non-negotiables — GAS Web App URL, DocuSeal Boundary, Runtime Guards & Attribution
 
-- **Keep the GAS `/exec` URL stable.** Push code and re-deploy the **existing** deployment only (`clasp deploy -i <ID>` from `.gas-config.json`).
+- **Keep the GAS `/exec` URL stable (`@517` / `V517`).** Push code and re-deploy the **existing** deployment IDs only (`clasp deploy -i <ID>` from `.gas-config.json` — leads `…CvP-Z`, school `…Qa_DMg`). Keep `Code.js` `GAS_DEPLOY_VERSION` synced with `.gas-config.json` (`scripts/test_gas_version_sync.mjs`).
 - **Never** create a new Web App deployment that changes the URL without an explicit human order.
+- **`masterPage.js` Import & Studio Guard Invariants**: `src/pages/masterPage.js` MUST NEVER import from `public/*` or `backend/*` (Wix AMD strict-mode runtime crash). Every `$w('#...')` / `$item('#...')` lookup in `src/pages/` and `src/public/` must live inside a `try` block in the same function (`scripts/test_studio_element_guards.mjs`).
+- **Netlify Embeds Parity & Security Headers**: `netlify-embeds/{bail-school,first-appearance,communication-preferences}.html` must remain byte-for-byte identical to `src/custom-embeds/*-embed.html` (`scripts/test_netlify_embeds_parity.mjs`). Private embeds (`/defendant-dashboard*`, `/indemnitor-dashboard*`, `/portal-login*`, `/communication-preferences*`) enforce `noindex/no-store/no-referrer` in `netlify-embeds/_headers` and auto-deploy via `.github/workflows/deploy-netlify-embeds.yml`.
 - **Wix Secrets Manager Invariant**: Website wizard applications (`leadsIntake.jsw`) POST directly to ShamrockLeads CRM (`/api/webhooks/wix-intake`) authenticated via `X-Wix-Webhook-Secret`. The Wix secret `LEADS_WEBHOOK_SECRET` (Wix forbids names starting with "wix") must exist in Wix Developer Tools → Secrets Manager and match `WIX_WEBHOOK_SECRET` in the VPS `.env` (`<WIX_WEBHOOK_SECRET>`). See [WIX_SECRETS_SOURCE_OF_TRUTH.md](docs/WIX_SECRETS_SOURCE_OF_TRUTH.md).
-- **Signing Boundary**: DocuSeal is the sole active signing provider. Packets are created and issued strictly by authorized staff inside Super CRM (`shamrock-leads`). Wix, GAS, and Telegram act as secure launchpads and NEVER create DocuSeal submissions directly.
+- **UTM Attribution & GA4 Pipeline (`zero PII`)**: Session attribution (`shamrock_attribution_v1`) is captured in `masterPage.js`, forwarded to `paperwork.shamrockbailbonds.biz` (non-`ht` launches only) and `/api/webhooks/wix-intake` via `src/public/attribution.js`, and emitted via `trackGa4CustomEvent` (`wixWindow.trackEvent('CustomEvent', ...)` → Wix Marketing Tags GA4 `G-2GR9NGRNRF`, GTM `GTM-M5HK4JZ`, Meta Pixel `878001080070717`). Never emit PII (`email`, `phoneNumber`, `lat`/`lng`, `ssn`, `dob`) in analytics or URL query params. See [`docs/ANALYTICS_TRACKING_PLAN.md`](docs/ANALYTICS_TRACKING_PLAN.md) and `scripts/test_attribution_pipeline.mjs`.
+- **Signing Boundary**: DocuSeal is the sole active signing provider (SignNow is retired). Packets are created and issued strictly by authorized staff inside Super CRM (`shamrock-leads`). Wix, GAS, and Telegram act as secure launchpads and NEVER create DocuSeal submissions directly.
+- **Shannon Direct Hetzner FastAPI ID Endpoints**: `request_id_photo` and `check_id_upload` route directly to `shamrock-leads` FastAPI (`/api/paperwork/shannon/*`) to eliminate GAS cold-start retries.
 - **Verbatim Charge Integrity (CRITICAL LAW)**: On all legal paperwork, Appearance Bonds, and court filings, **CHARGES MUST APPEAR EXACTLY AS WRITTEN BY THE COUNTY / SHERIFF / CLERK SOURCE**. NEVER abbreviate, paraphrase, shorten, or "clean up" charge text. The exact verbatim text string from the jail roster/RMS is required so jail and court clerks can process the bond without rejection.
 
 
@@ -154,9 +158,9 @@ Reads detailed background reports (TLO/IRB/iDiCore) for both Defendant and Indem
 
 When working on the codebase, adopt these lenses:
 
-### 📱 `@paperwork-clipboard` (Intake & Signing Shell)
-- **Role:** Owns `/portal-start`, mobile/tablet ID scanning, Cloud Vision OCR hydration, canonical schema mapping, and `SigningLightbox`.
-- **Rules:** Role-scoped ID hydration (cosigner DL never overwrites defendant identity), delta-only fields, canonical person/case mapping (surety-agnostic), no direct DocuSeal submission creation in client code.
+### 📱 `@paperwork-clipboard` (Intake & Launchpad Shell)
+- **Role:** Owns `/portal-landing`, `buildPaperworkLaunchpadUrl` / `launchPaperworkWithHandoff`, attribution forwarding (`attribution.js`), canonical schema mapping, and redirects to `https://paperwork.shamrockbailbonds.biz/` (hosted by `shamrock-leads`).
+- **Rules:** `IdUploadLightbox`, `SigningLightbox`, and `ConsentLightbox` are retired (`scripts/test_portal_lightbox_launchpad.mjs`); signed `ht` handoff URLs carry strictly `['case', 'ht', 'role']` with no Wix `st` session token (`scripts/test_portal_handoff.mjs`); role-scoped ID hydration only; no direct DocuSeal submission creation in client code.
 
 ### 🎨 `@studio-translator` (Wix Studio Layout & IA)
 - **Role:** Translates Wix Editor pages into modern Wix Studio responsive layouts with fluid typography, container queries, and the 3-tier Expansion IA.
