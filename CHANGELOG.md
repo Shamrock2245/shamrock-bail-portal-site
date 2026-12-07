@@ -6,6 +6,14 @@ Format: **[Date] — [Version] — [Category] — [Change]**
 
 ---
 
+### 2026-12-07 — v2.8.41 — Blog county-guide template: Rule 3.130, premium wording, no dispatch phone in the jail row
+
+**Blog generator and ready-to-publish drafts (`scripts/blog/generate_annual_calendar.py`, `docs/blog-posts-ready-to-publish/annual-editorial-calendar-2026-2027/*.md`):**
+- The county-guide template cited Fla. R. Crim. P. 3.131 for the 24-hour first appearance. It now cites 3.130.
+- The premium section said "Flat statutory minimum of $100 per charge" and "Exactly 10%". It now says "10% of the bond amount or $100 per charge, whichever is higher." The facility-guide "Statutory Costs" line uses the same wording. The 15% federal/immigration line is untouched and stays held for legal review.
+- The jail row put Shamrock's (239) 332-2245 under "24/7 Dispatch" with no jail address. The Primary Phone column is gone from the facility table until each jail's phone and address are verified from its sheriff's site.
+- Scope: this changes the repo copies only. The scheduled Wix drafts were created from the old template and still have to be updated in Wix before their publish dates.
+
 ### 2026-12-02 — v2.8.40 — Dedicated FAQ text stays readable on mobile
 
 **Wix Velo (`src/public/visibleFaq.js`):**

@@ -26,7 +26,7 @@ Navigating an arrest at **Monroe County Plantation Key Detention Center** in **I
 
 ## 3. Statutory Costs (F.S. § 648.33)
 
-Florida law sets bail premiums at exactly **10%** of the bond (or $100 minimum per charge). No hidden fees or inflated rates.
+Florida law sets the bail premium at 10% of the bond amount or $100 per charge, whichever is higher. No hidden fees or inflated rates.
 
 ---
 > [!NOTE]
