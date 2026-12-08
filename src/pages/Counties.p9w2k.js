@@ -73,6 +73,7 @@ function setHubLocalBusiness() {
         opens: '00:00',
         closes: '23:59'
     };
+    const logoUrl = 'https://static.wixstatic.com/media/4e4d4a_73224c172368430aa4039a16a1da5bde~mv2.png';
     const schema = {
         '@context': 'https://schema.org',
         '@type': 'LocalBusiness',
@@ -80,7 +81,8 @@ function setHubLocalBusiness() {
         name: 'Shamrock Bail Bonds',
         url: 'https://www.shamrockbailbonds.biz/florida-bail-bonds-1',
         telephone: '+1-239-332-2245',
-        image: 'https://www.shamrockbailbonds.biz/logo.png',
+        image: logoUrl,
+        logo: logoUrl,
         address: {
             '@type': 'PostalAddress',
             streetAddress: '1528 Broadway',
@@ -117,10 +119,37 @@ function setHubLocalBusiness() {
             dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
             opens: '09:00',
             closes: '17:00'
-        }
+        },
+        sameAs: [
+            'https://www.facebook.com/ShamrockBail',
+            'https://www.instagram.com/shamrock_bail_bonds',
+            'https://www.youtube.com/@ShamrockBailBonds_FL',
+            'https://www.linkedin.com/company/shamrock-bail-bonds-llc',
+            'https://t.me/Shamrock_Bail_Bonds',
+            'https://www.tiktok.com/@shamrockbailbonds',
+            'https://www.yelp.com/biz/shamrock-bail-bonds-fort-myers'
+        ]
+    };
+    const breadcrumbSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: 'https://www.shamrockbailbonds.biz/'
+            },
+            {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'Florida Bail Bonds',
+                item: 'https://www.shamrockbailbonds.biz/florida-bail-bonds-1'
+            }
+        ]
     };
     try {
-        wixSeo.setStructuredData([schema]);
+        wixSeo.setStructuredData([schema, breadcrumbSchema]);
     } catch (e) {
         console.warn('[County Hub] LocalBusiness schema failed', e);
     }

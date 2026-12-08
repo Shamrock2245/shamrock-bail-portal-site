@@ -13,30 +13,47 @@ import wixSeo from 'wix-seo';
 import wixData from 'wix-data';
 import wixLocation from 'wix-location';
 
-$w.onReady(function () {
+$w.onReady(async function () {
     console.log("[Shamrock Newsroom] Initializing Fortune 50 Editorial Index...");
-    
-    // 1. Initialize SEO, Meta Tags & Schema Graphs
-    initBlogSEO();
 
-    // 2. Initialize Interactive Newsroom UI Components (Safe Bindings)
+    // 1. Initialize Interactive Newsroom UI Components (Safe Bindings)
     initEditorialUI();
+
+    // 2. Await SEO, Meta Tags & Schema Graphs so Wix SSR captures them cleanly
+    await initBlogSEO();
 });
 
 /**
  * Sets comprehensive SEO meta tags and Schema.org structured data.
  */
 async function initBlogSEO() {
-    const pageTitle = "Florida Bail Bond Legal Newsroom & Statutory Insights | Shamrock Bail Bonds";
-    const pageDesc = "Institutional legal insights, Florida bail statutes analysis (F.S. Ch. 903 & 648), county jail release guides, and cosigner defense protocols. Published by licensed Florida bail professionals.";
+    const pageTitle = "Florida Bail Bonds Blog & Legal Guides | Shamrock Bail Bonds";
+    const pageDesc = "Florida bail bond guides, F.S. Ch. 903 & 648 insights, First Appearance rules, and county jail release help by licensed Florida agents. Call (239) 332-2245.";
     const pageUrl = "https://www.shamrockbailbonds.biz/blog";
     const logoUrl = "https://static.wixstatic.com/media/4e4d4a_73224c172368430aa4039a16a1da5bde~mv2.png";
 
-    // 1. Institutional Meta Tags
-    
-    
-
-    
+    // 1. Institutional Meta Tags (restored because Studio SEO panel has no description for /blog)
+    try {
+        if (typeof wixSeo.setTitle === 'function') {
+            await Promise.resolve(wixSeo.setTitle(pageTitle));
+        }
+        if (typeof wixSeo.setMetaTags === 'function') {
+            await Promise.resolve(wixSeo.setMetaTags([
+                { name: 'description', content: pageDesc },
+                { property: 'og:title', content: pageTitle },
+                { property: 'og:description', content: pageDesc },
+                { property: 'og:type', content: 'website' },
+                { property: 'og:url', content: pageUrl },
+                { property: 'og:image', content: logoUrl },
+                { name: 'twitter:card', content: 'summary_large_image' },
+                { name: 'twitter:title', content: pageTitle },
+                { name: 'twitter:description', content: pageDesc },
+                { name: 'twitter:image', content: logoUrl }
+            ]));
+        }
+    } catch (metaErr) {
+        console.warn("[Newsroom SEO] Meta tag setup warning:", metaErr);
+    }
 
     // 2. Build Structured Data Graphs
     const schemas = [
@@ -105,14 +122,14 @@ async function initBlogSEO() {
                 }
             ]
         },
-        // Speakable Specification for Voice / AI Search
+        // Speakable Specification for Voice / AI Search (plain selectors only — Wix strips attribute selectors)
         {
             "@context": "https://schema.org",
             "@type": "WebPage",
             "url": pageUrl,
             "speakable": {
                 "@type": "SpeakableSpecification",
-                "cssSelector": ["h1", "h2", ".newsroom-headline", ".executive-summary", "[data-hook='post-title']"]
+                "cssSelector": ["h1", "h2", ".newsroom-headline", ".executive-summary"]
             }
         }
     ];
@@ -130,12 +147,18 @@ async function initBlogSEO() {
                 "@type": "ItemList",
                 "name": "Featured Florida Bail & Legal Briefings",
                 "numberOfItems": posts.items.length,
-                "itemListElement": posts.items.map((post, idx) => ({
-                    "@type": "ListItem",
-                    "position": idx + 1,
-                    "url": `https://www.shamrockbailbonds.biz/post/${post.slug || post.postPageUrl || ''}`,
-                    "name": post.title
-                }))
+                "itemListElement": posts.items.map((post, idx) => {
+                    const rawPath = String(post.postPageUrl || '').trim();
+                    const postPath = rawPath.startsWith('/single-post/')
+                        ? rawPath
+                        : (post.slug ? `/single-post/${post.slug}` : (rawPath ? (rawPath.startsWith('/') ? rawPath : `/${rawPath}`) : '/blog'));
+                    return {
+                        "@type": "ListItem",
+                        "position": idx + 1,
+                        "url": `https://www.shamrockbailbonds.biz${postPath}`,
+                        "name": post.title
+                    };
+                })
             };
             schemas.push(itemList);
         }
@@ -144,7 +167,7 @@ async function initBlogSEO() {
     }
 
     // 4. Apply schemas
-    wixSeo.setStructuredData(schemas);
+    await Promise.resolve(wixSeo.setStructuredData(schemas));
 }
 
 /**

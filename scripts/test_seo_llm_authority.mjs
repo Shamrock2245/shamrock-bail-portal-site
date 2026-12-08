@@ -52,9 +52,11 @@ const authorityFiles = [
     'src/backend/llms-txt-builder.js',
     'src/pages/About.kc2xn.js',
     'src/pages/Blog.rstm1.js',
+    'src/pages/Counties.p9w2k.js',
     'src/pages/Post.q3r5w.js',
     'src/pages/Testimonials.zhezv.js',
     'src/pages/Privacy Policy.ap91k.js',
+    'src/pages/Terms and Conditions.fexk2.js',
     'src/pages/Contact.rvjs8.js',
     'src/pages/First Appearance.eo050.js',
     'src/pages/Florida Counties (Item).ygoim.js',
@@ -80,4 +82,40 @@ const richResults = read('src/backend/seo-rich-results.jsw');
 assert.equal(richResults.includes('backend-gas/'), false, 'seo-rich-results.jsw must not import backend-gas/');
 assert.match(richResults, /backend\/seoConfig/);
 
-console.log('SEO & LLM authority checks passed across all 10 authority files + robots + rich-results');
+// 6. Prevent Wix Thunderbolt JSON-LD sanitizer from wiping speakable schemas to {}
+// Attribute selectors like [data-hook='...'] inside speakable.cssSelector cause Wix
+// to strip the entire JSON-LD block to {}. Keep plain tag/class selectors only.
+for (const rel of ['src/pages/Blog.rstm1.js', 'src/pages/Post.q3r5w.js', 'src/pages/Testimonials.zhezv.js']) {
+    const text = read(rel);
+    assert.equal(
+        text.includes('[data-hook='),
+        false,
+        `${rel} must not use [data-hook=...] in speakable.cssSelector (Wix wipes JSON-LD to {})`
+    );
+}
+
+// 7. Blog.rstm1.js uses live /single-post/ URLs (never 404 /post/), sets meta tags, and awaits initBlogSEO
+const blogPage = read('src/pages/Blog.rstm1.js');
+assert.equal(blogPage.includes('shamrockbailbonds.biz/post/'), false, 'Blog.rstm1.js must use /single-post/ (not 404 /post/)');
+assert.match(blogPage, /\/single-post\//, 'Blog.rstm1.js must emit /single-post/ URLs in ItemList');
+assert.match(blogPage, /setMetaTags/, 'Blog.rstm1.js must set meta description for /blog');
+assert.match(blogPage, /await initBlogSEO\(\)/, 'Blog.rstm1.js must await initBlogSEO() for Wix SSR');
+
+// 8. Post.q3r5w.js normalizes wix:image:// cover images to HTTPS
+assert.match(postPage, /normalizeWixImageUrl/, 'Post.q3r5w.js must normalize wix:image:// URIs to HTTPS');
+
+// 9. No live page JSON-LD points to the 404 /logo.png path
+for (const rel of [
+    'src/pages/Counties.p9w2k.js',
+    'src/pages/Privacy Policy.ap91k.js',
+    'src/pages/Terms and Conditions.fexk2.js',
+]) {
+    const text = read(rel);
+    assert.equal(
+        text.includes('shamrockbailbonds.biz/logo.png'),
+        false,
+        `${rel} must use the live Wix CDN logo URL (not 404 /logo.png)`
+    );
+}
+
+console.log('SEO & LLM authority checks passed across all 12 authority files + robots + rich-results + Wix JSON-LD guards');

@@ -57,7 +57,7 @@ function setupStructuredData() {
             "@id": "https://www.shamrockbailbonds.biz/#organization",
             "name": "Shamrock Bail Bonds",
             "url": "https://www.shamrockbailbonds.biz",
-            "logo": "https://www.shamrockbailbonds.biz/logo.png",
+            "logo": "https://static.wixstatic.com/media/4e4d4a_73224c172368430aa4039a16a1da5bde~mv2.png",
             "telephone": "+1-239-332-2245",
             "priceRange": "$$",
             "address": {
@@ -98,6 +98,15 @@ function setupStructuredData() {
                         "opens": "00:00", "closes": "23:59"
                     }
                 }
+            ],
+            "sameAs": [
+                "https://www.facebook.com/ShamrockBail",
+                "https://www.instagram.com/shamrock_bail_bonds",
+                "https://www.youtube.com/@ShamrockBailBonds_FL",
+                "https://www.linkedin.com/company/shamrock-bail-bonds-llc",
+                "https://t.me/Shamrock_Bail_Bonds",
+                "https://www.tiktok.com/@shamrockbailbonds",
+                "https://www.yelp.com/biz/shamrock-bail-bonds-fort-myers"
             ]
         }
     ]).catch(function(e) { console.warn('[SEO] Terms schema non-fatal error:', e); });
@@ -174,6 +183,6 @@ These Terms & Conditions and all related bail agreements shall be governed by an
 
 Shamrock Bail Bonds, LLC
 1528 Broadway, Fort Myers, FL 33901
-Phone: (239) 332-2245 | Email: shamrockbailoffice@gmail.com`;
+Phone: (239) 332-2245 | Email: admin@shamrockbailbonds.biz`;
 }
 

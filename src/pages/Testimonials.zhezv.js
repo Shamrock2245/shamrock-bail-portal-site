@@ -1,7 +1,7 @@
 import wixSeo from 'wix-seo';
 
 $w.onReady(async function () {
-    updatePageSEO();
+    await updatePageSEO();
 });
 
 async function updatePageSEO() {
@@ -17,7 +17,7 @@ async function updatePageSEO() {
     
 
     // 3. Structured Data
-    wixSeo.setStructuredData([
+    return wixSeo.setStructuredData([
         // CollectionPage
         {
             "@context": "https://schema.org",
@@ -27,7 +27,7 @@ async function updatePageSEO() {
             "description": pageDesc,
             "speakable": {
                 "@type": "SpeakableSpecification",
-                "cssSelector": ["h1", "h2", ".testimonial-text", "[data-hook='review-body']"]
+                "cssSelector": ["h1", "h2", ".testimonial-text"]
             }
         },
         // LocalBusiness (no self-serving rating/review markup)

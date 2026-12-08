@@ -46,7 +46,7 @@ function setupStructuredData() {
             "@id": "https://www.shamrockbailbonds.biz/#organization",
             "name": "Shamrock Bail Bonds",
             "url": "https://www.shamrockbailbonds.biz",
-            "logo": "https://www.shamrockbailbonds.biz/logo.png",
+            "logo": "https://static.wixstatic.com/media/4e4d4a_73224c172368430aa4039a16a1da5bde~mv2.png",
             "telephone": "+1-239-332-2245",
             "priceRange": "$$",
             "address": {

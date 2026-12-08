@@ -27,6 +27,33 @@ $w.onReady(async function () {
 });
 
 /**
+ * Convert Wix internal media URIs (wix:image://v1/<id>/...) into public HTTPS URLs
+ * so BlogPosting.image, og:image, and twitter:image are always valid crawlable URLs.
+ */
+function normalizeWixImageUrl(rawUrl, fallbackUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return fallbackUrl;
+    const trimmed = rawUrl.trim();
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    const wixMatch = trimmed.match(/^wix:image:\/\/v1\/([^/]+)/i);
+    if (wixMatch && wixMatch[1]) {
+        return `https://static.wixstatic.com/media/${wixMatch[1]}`;
+    }
+    return fallbackUrl;
+}
+
+/**
+ * Trim meta description cleanly on a word boundary so SERP/OG snippets never cut mid-word.
+ */
+function trimMetaDescription(text, maxLen = 158) {
+    const clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!clean) return '';
+    if (clean.length <= maxLen) return clean;
+    const sliced = clean.slice(0, maxLen - 1);
+    const lastSpace = sliced.lastIndexOf(' ');
+    return (lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).replace(/[,;:\-\s]+$/, '') + '…';
+}
+
+/**
  * Loads post data and configures enterprise-grade SEO, OpenGraph, and Schema.org markup.
  */
 async function updatePostSEO() {
@@ -49,8 +76,9 @@ async function updatePostSEO() {
         const post = result.items[0];
         const postUrl = wixLocation.url;
         const logoUrl = "https://static.wixstatic.com/media/4e4d4a_73224c172368430aa4039a16a1da5bde~mv2.png";
-        const imageUrl = post.coverImage || logoUrl;
+        const imageUrl = normalizeWixImageUrl(post.coverImage, logoUrl);
         const excerpt = post.excerpt || "Authoritative Florida bail bond intelligence and legal defense guidance from Shamrock Bail Bonds.";
+        const metaDesc = trimMetaDescription(excerpt, 158);
         const publishDate = post.publishedDate || post._createdDate || new Date().toISOString();
         const modifiedDate = post.lastPublishedDate || post._updatedDate || publishDate;
         const postTitle = `${post.title} | Shamrock Legal Newsroom`;
@@ -67,10 +95,10 @@ async function updatePostSEO() {
             }
             if (typeof wixSeo.setMetaTags === 'function') {
                 await Promise.resolve(wixSeo.setMetaTags([
-                    { name: 'description', content: excerpt },
+                    { name: 'description', content: metaDesc },
                     { name: 'author', content: "Brendan O'Neal" },
                     { property: 'og:title', content: postTitle },
-                    { property: 'og:description', content: excerpt },
+                    { property: 'og:description', content: metaDesc },
                     { property: 'og:type', content: 'article' },
                     { property: 'og:url', content: postUrl },
                     { property: 'og:image', content: imageUrl },
@@ -78,7 +106,7 @@ async function updatePostSEO() {
                     { property: 'article:modified_time', content: modifiedDate },
                     { name: 'twitter:card', content: 'summary_large_image' },
                     { name: 'twitter:title', content: postTitle },
-                    { name: 'twitter:description', content: excerpt },
+                    { name: 'twitter:description', content: metaDesc },
                     { name: 'twitter:image', content: imageUrl }
                 ]));
             }
@@ -196,10 +224,10 @@ async function updatePostSEO() {
                 "speakable": {
                     "@type": "SpeakableSpecification",
                     "cssSelector": [
-                        "[data-hook='post-title']",
-                        "h1", "h2",
+                        "h1",
+                        "h2",
                         ".executive-summary",
-                        ".post-content p:first-of-type"
+                        ".post-content"
                     ]
                 }
             },
