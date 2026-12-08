@@ -149,7 +149,9 @@
     "category": "County Spotlight",
     "hero_image": "charlotte-county-courthouse-bail-bonds.jpg",
     "draft_id": "a0a77013-9d3f-46b8-9b99-eb9bb0089e47",
-    "status": "DRAFT_SCHEDULED"
+    "status": "PUBLISHED_LIVE",
+    "post_id": "a0a77013-9d3f-46b8-9b99-eb9bb0089e47",
+    "published_at": "2026-12-08T23:59:43.692329+00:00"
   },
   {
     "number": 15,
