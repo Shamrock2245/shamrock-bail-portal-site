@@ -1,29 +1,41 @@
 # Military Personnel Arrested in Florida: Coordinating Bail and Command Notification
 
-## Executive Overview: Military Personnel Arrested in Florida: Coordinating Bail and Command Notification
+Florida is home to some of the country's biggest military installations, including NAS Jacksonville, Naval Station Mayport, NAS Pensacola, Eglin Air Force Base, Hurlburt Field, MacDill Air Force Base and Patrick Space Force Base. With that many service members, off-base arrests happen. When they do, two separate systems are involved, and both need attention.
 
-Under Florida criminal procedure and the governing statutes (Florida Statutes Chapters 648 and 903), navigating bail release requires precise understanding of legal rules, court schedules, and surety obligations.
+## System 1: The Florida Criminal Case
 
----
+An arrest by a city officer, deputy or state trooper off base is a state case. The service member is booked into the county jail and goes through the same steps as anyone else:
 
-## Key Legal Framework
+- Charges on the county bond schedule can be posted after booking.
+- Other charges wait for First Appearance, which Florida Rule of Criminal Procedure 3.130 requires within 24 hours of arrest.
+- For state charges, the premium is set by Florida law: **10% of the bond amount or $100 per charge, whichever is higher**.
 
-1.  **Statutory Authority:** Governed by **Fla. Stat. Chapters 903 & 648** and local judicial administrative orders.
-2.  **Pretrial Rights:** The Florida Constitution guarantees a presumption of pretrial release on reasonable conditions for non-capital offenses.
-3.  **Bondsman Requirements:** All surety bonds must be executed by an active, licensed Florida bail bond agent.
-4.  **Indemnitor Duties:** Cosigners guarantee the defendant's appearance at all scheduled court proceedings.
+Military status does not change the bail law. It can, however, help at First Appearance. A steady job, a known address and a supervisor who expects you back are exactly the community ties a judge looks for.
 
----
+## System 2: The Chain of Command
 
-## Practical Action Steps for Families
+Most branches require service members to report civilian arrests to their command, often within a short time. The exact rule depends on the branch and sometimes the unit. Not reporting can cause more trouble than the arrest itself.
 
-*   **Before First Appearance:** Contact a licensed bondsman before the hearing so paperwork can be prepared.
-*   **Gather Information:** Have the defendant's full legal name, date of birth, and booking facility ready.
-*   **Digital Convenience:** Use Shamrock's mobile intake portal to sign all documents securely from home or work.
+Practical tips:
 
----
-> [!TIP]
-> **Phones answered 24/7:** Shamrock Bail Bonds operates 24/7 across all 67 Florida counties. Call **(239) 332-2245** anytime.
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+1. Check your branch's reporting rule, or ask a trusted leader in your unit.
+2. Talk to a civilian defense lawyer before giving any detailed statement about the facts of the case.
+3. Ask whether your installation's legal office can advise on the military side.
 
+## If the Service Member Is Due Back on Duty
+
+Missing a duty day because of jail time is a real worry. Let the command know where the service member is as soon as you can. Once bond is posted, the jail handles the release on its own schedule.
+
+## Veterans and Servicemember Court Options
+
+Florida has special programs for current and former service members. Section 948.16, Florida Statutes, allows a misdemeanor pretrial veterans' treatment intervention program for eligible veterans and servicemembers. Section 948.08 has a similar option for some felonies. Many circuits also run veterans treatment courts. Completing a program can lead to the charges being dismissed. A defense lawyer can tell you whether the case qualifies.
+
+## For Spouses and Families
+
+If you are a military spouse handling this alone, you can cosign the bond from your phone. Have your photo ID, address and phone number ready, plus the service member's full name and date of birth.
+
+## We Work With Military Families
+
+Call Shamrock Bail Bonds at **(239) 332-2245**, 24/7.
+
+*This article is general information, not legal advice. Military reporting rules vary, so check with your command or legal office.*

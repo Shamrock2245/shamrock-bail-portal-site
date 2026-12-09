@@ -1,29 +1,45 @@
 # New Year's Eve Booking Surges: How to Bail Out a Loved One Overnight
 
-## Executive Overview: New Year's Eve Booking Surges: How to Bail Out a Loved One Overnight
+New Year's Eve brings more arrests than almost any other night of the year. Booking desks fill up, phone lines at the jail stay busy, and families are left waiting for news. If your person was picked up on December 31, here is how the night usually goes and what you can do from home.
 
-Under Florida criminal procedure and the governing statutes (Florida Statutes Chapters 648 and 903), navigating bail release requires precise understanding of legal rules, court schedules, and surety obligations.
+## Step 1: Find Out Where They Are
 
----
+Most people arrested in a Florida county are taken to that county's main jail. Every sheriff's office in Florida has an online inmate search. Search by last name and date of birth. The record can take a while to appear on a busy night, so check again later if you do not see it right away.
 
-## Key Legal Framework
+Write down three things from the record:
 
-1.  **Statutory Authority:** Governed by **Fla. Stat. Chapters 903 & 648** and local judicial administrative orders.
-2.  **Pretrial Rights:** The Florida Constitution guarantees a presumption of pretrial release on reasonable conditions for non-capital offenses.
-3.  **Bondsman Requirements:** All surety bonds must be executed by an active, licensed Florida bail bond agent.
-4.  **Indemnitor Duties:** Cosigners guarantee the defendant's appearance at all scheduled court proceedings.
+- the booking number,
+- each charge, and
+- the bond amount for each charge.
 
----
+## Step 2: See if a Bond Is Already Set
 
-## Practical Action Steps for Families
+Many common charges, such as disorderly conduct, petit theft or a first DUI, have a set amount on the county bond schedule. If the bond is listed, it can be posted that night.
 
-*   **Before First Appearance:** Contact a licensed bondsman before the hearing so paperwork can be prepared.
-*   **Gather Information:** Have the defendant's full legal name, date of birth, and booking facility ready.
-*   **Digital Convenience:** Use Shamrock's mobile intake portal to sign all documents securely from home or work.
+Some charges have no bond listed. Domestic violence arrests are one example. Florida law requires that person to see a judge before bail is set. That hearing is called First Appearance, and Florida Rule of Criminal Procedure 3.130 requires it within 24 hours of arrest. Courts hold First Appearance on holidays too, including New Year's Day.
 
----
-> [!TIP]
-> **Phones answered 24/7:** Shamrock Bail Bonds operates 24/7 across all 67 Florida counties. Call **(239) 332-2245** anytime.
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+## Step 3: Understand the Cost
 
+For state charges, the premium is set by Florida law: **10% of the bond amount or $100 per charge, whichever is higher**. It is paid once and is not returned at the end of the case. A person with three small charges may pay more than you expect because of the per-charge minimum, so count the charges on the booking record.
+
+## Step 4: Sign From Your Phone
+
+The person who signs for the bond is called the cosigner, or indemnitor. They promise the court that the defendant will come to every hearing. To sign, you will need:
+
+- a photo ID,
+- your current address and phone number, and
+- basic details about your job or income.
+
+With Shamrock Bail Bonds, you can do all of this on a phone or tablet. You do not need to leave a party, a hotel, or your kids to sign paperwork.
+
+## Step 5: Plan the Pickup
+
+After the bond is posted, the jail handles the release. Holiday nights often mean a long wait while jail staff process paperwork and shift changes. Plan for a ride, a phone charger, and a warm jacket. Many jails release people at a side door, not the front lobby, so ask the jail where to wait.
+
+## After the Holiday
+
+Look at the paperwork for the first court date and put it in your phone right away. Missing court can lead to a new warrant and can cost the cosigner the full bond. If the court date changes, the person can check the county clerk's website.
+
+If someone you love is in jail this New Year's Eve, call Shamrock Bail Bonds at **(239) 332-2245**. Phones are answered 24/7, every day of the year.
+
+*This article is general information about Florida bail, not legal advice. For advice about a specific case, talk to a licensed Florida criminal defense attorney.*

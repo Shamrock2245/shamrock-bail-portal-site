@@ -37,23 +37,23 @@
 | 030 | 2027-01-19 | Orient Road Jail Intake: Inmate Booking, Jail | County Spotlight | 📅 SCHEDULED | `eb5ed1d0-088f-497b-84c2-e0d748e1486b` | sarasota-county-jail-bai |
 | 031 | 2027-01-22 | Pinellas Criminal Justice Center: Inmate Book | County Spotlight | 📅 SCHEDULED | `a92583f0-7e42-4932-bc4d-7526c6cd7802` | charlotte-county-courtho |
 | 032 | 2027-01-24 | Land O' Lakes Detention Center: Inmate Bookin | County Spotlight | 📅 SCHEDULED | `871f1912-8ae2-410f-b03a-5b7677089b82` | sarasota-county-jail-bai |
-| 033 | 2027-01-26 | Bail Bonds in Hernando County: Complete 2027  | County Spotlight | 📅 SCHEDULED | `2712e177-c13a-4fe5-8fb2-7e8eda660824` | charlotte-county-courtho |
-| 034 | 2027-01-29 | Bail Bonds in Citrus County: Complete 2027 Ja | County Spotlight | 📅 SCHEDULED | `5ea26d2b-1528-49e3-9489-68a999ffd31c` | sarasota-county-jail-bai |
+| 033 | 2027-01-26 | Hernando County Arrest? A Family Checklist fo | County Spotlight | 📅 SCHEDULED | `2712e177-c13a-4fe5-8fb2-7e8eda660824` | charlotte-county-courtho |
+| 034 | 2027-01-29 | Citrus County Bail: What Families Should Know | County Spotlight | 📅 SCHEDULED | `5ea26d2b-1528-49e3-9489-68a999ffd31c` | sarasota-county-jail-bai |
 | 035 | 2027-01-31 | Domestic Violence Mandatory 24-Hour Hold in F | Florida Legal Updates | 📅 SCHEDULED | `745b2d41-652a-4264-9a87-1c0b5b52b42d` | florida-bail-bond-laws-g |
 | 036 | 2027-02-02 | Gun Charges and Bail in Florida: Understandin | Florida Legal Updates | 📅 SCHEDULED | `97d3ffcd-84fe-4fe9-899f-20f98db445b9` | missed-court-date-bail-f |
 | 037 | 2027-02-05 | What to Do When Bail is Set at 'No Bond' in F | How Bail Bonds Work | 📅 SCHEDULED | `d96a9995-7543-4217-9fa5-f99599b1e54f` | bail-bond-myths-facts-fl |
-| 038 | 2027-02-07 | Smartphone ID Scanning for Instant Bail: How  | Bail Bond Tips | 📅 SCHEDULED | `d8dd165e-27a5-42ec-9be1-9adbe90e790c` | after-posting-bail-flori |
-| 039 | 2027-02-12 | Bail Bonds in Duval County: Complete 2027 Jai | County Spotlight | 📅 SCHEDULED | `15d4da72-d922-4583-b66f-52467ea91534` | sarasota-county-jail-bai |
-| 040 | 2027-02-14 | Bail Bonds in St. Johns County: Complete 2027 | County Spotlight | 📅 SCHEDULED | `ad4aa2d6-818f-4abf-9a3e-324d4e36b463` | charlotte-county-courtho |
-| 041 | 2027-02-16 | Bail Bonds in Volusia County: Complete 2027 J | County Spotlight | 📅 SCHEDULED | `afcfc0d3-58fb-4438-85d2-6952387f6c41` | sarasota-county-jail-bai |
-| 042 | 2027-02-19 | Bail Bonds in Brevard County: Complete 2027 J | County Spotlight | 📅 SCHEDULED | `19176572-1083-4f1d-ac14-c8ee33a979fa` | charlotte-county-courtho |
+| 038 | 2027-02-07 | Signing for Bail From Your Phone: How Digital | Bail Bond Tips | 📅 SCHEDULED | `d8dd165e-27a5-42ec-9be1-9adbe90e790c` | after-posting-bail-flori |
+| 039 | 2027-02-12 | Jacksonville Arrests: Bail at the John E. Goo | County Spotlight | 📅 SCHEDULED | `15d4da72-d922-4583-b66f-52467ea91534` | sarasota-county-jail-bai |
+| 040 | 2027-02-14 | St. Johns County Bail: How to Spot a Bail Bon | County Spotlight | 📅 SCHEDULED | `ad4aa2d6-818f-4abf-9a3e-324d4e36b463` | charlotte-county-courtho |
+| 041 | 2027-02-16 | Volusia County Jail Rules Every Family Should | County Spotlight | 📅 SCHEDULED | `afcfc0d3-58fb-4438-85d2-6952387f6c41` | sarasota-county-jail-bai |
+| 042 | 2027-02-19 | Brevard County Bail: Watching First Appearanc | County Spotlight | 📅 SCHEDULED | `19176572-1083-4f1d-ac14-c8ee33a979fa` | charlotte-county-courtho |
 | 043 | 2027-02-21 | Spring Break Arrests in Daytona Beach, Miami  | Bail Bonds | 📅 SCHEDULED | `89efa6ad-894f-4526-b330-5933fb4d903f` | ExteriorofShamrockBailBo |
 | 044 | 2027-02-23 | Out-of-State Visitors Arrested in Florida: Re | Bail Bond Tips | 📅 SCHEDULED | `edc0cfc0-6a13-4043-80ee-4b4c4135e5e5` | family-bail-bond-support |
 | 045 | 2027-02-26 | Underage Drinking & Disorderly Conduct Bail B | Bail Bonds | 📅 SCHEDULED | `6472edc6-70cb-49d8-9f83-ece424ebb0c5` | choose-reliable-bail-bon |
-| 046 | 2027-02-28 | How Fast Can a Bail Bondsman Post Bond at Nig | How Bail Bonds Work | 📅 SCHEDULED | `98db66d2-0845-4e1e-9cf5-f47dbcbda4d7` | after-posting-bail-flori |
+| 046 | 2027-02-28 | Posting Bail at Night in Florida: What Happen | How Bail Bonds Work | 📅 SCHEDULED | `98db66d2-0845-4e1e-9cf5-f47dbcbda4d7` | after-posting-bail-flori |
 | 047 | 2027-03-02 | Cash Bail vs Surety Bail Bonds in Florida: Th | How Bail Bonds Work | 📅 SCHEDULED | `afefa157-02d3-4d5f-8c08-abfa5e99e03e` | bail-bond-premium-florid |
-| 048 | 2027-03-07 | Bail Bonds in Leon County: Complete 2027 Jail | County Spotlight | 📅 SCHEDULED | `8de40e74-5270-4bcc-ab35-f0b4b45977c7` | charlotte-county-courtho |
-| 049 | 2027-03-09 | Bail Bonds in Escambia County: Complete 2027  | County Spotlight | 📅 SCHEDULED | `14931488-2381-4334-a385-576fede8c0a5` | sarasota-county-jail-bai |
+| 048 | 2027-03-07 | Tallahassee Arrests: Bail at the Leon County  | County Spotlight | 📅 SCHEDULED | `8de40e74-5270-4bcc-ab35-f0b4b45977c7` | charlotte-county-courtho |
+| 049 | 2027-03-09 | Pensacola Arrests: Bail Questions Escambia Co | County Spotlight | 📅 SCHEDULED | `14931488-2381-4334-a385-576fede8c0a5` | sarasota-county-jail-bai |
 | 050 | 2027-03-12 | Bail Bonds in Santa Rosa County: Complete 202 | County Spotlight | 📅 SCHEDULED | `a8a00c8c-9e5c-46b9-83b9-fce15db05ed2` | charlotte-county-courtho |
 | 051 | 2027-03-14 | Bail Bonds in Okaloosa County: Complete 2027  | County Spotlight | 📅 SCHEDULED | `d1791eb4-62e6-4fa3-9bec-06796d8a6115` | sarasota-county-jail-bai |
 | 052 | 2027-03-16 | Bail Bonds in Walton County: Complete 2027 Ja | County Spotlight | 📅 SCHEDULED | `b0892616-6bcb-437d-81a3-d005086081cb` | charlotte-county-courtho |
@@ -62,8 +62,8 @@
 | 055 | 2027-03-23 | Bail Bonds in Franklin County: Complete 2027  | County Spotlight | 📅 SCHEDULED | `9af35d33-7357-4d93-9046-78be21086b96` | sarasota-county-jail-bai |
 | 056 | 2027-03-26 | Military Personnel Arrested in Florida: Coord | Bail Bonds | 📅 SCHEDULED | `263e26e9-b1f4-4004-8d9a-f5105dd739ae` | choose-reliable-bail-bon |
 | 057 | 2027-03-30 | Interstate Warrants on I-10 and I-95: Extradi | Florida Legal Updates | 📅 SCHEDULED | `867583f6-de9f-44b4-a111-e8ba99049483` | missed-court-date-bail-f |
-| 058 | 2027-04-02 | Bail Bonds in Alachua County: Complete 2027 J | County Spotlight | 📅 SCHEDULED | `d9930cc9-4920-47b4-a852-7c9ffdcea771` | charlotte-county-courtho |
-| 059 | 2027-04-04 | Bail Bonds in Marion County: Complete 2027 Ja | County Spotlight | 📅 SCHEDULED | `4ea76b2d-9da3-4a0f-9635-58a6dd904a27` | sarasota-county-jail-bai |
+| 058 | 2027-04-02 | Gainesville Arrest? Bail at the Alachua Count | County Spotlight | 📅 SCHEDULED | `d9930cc9-4920-47b4-a852-7c9ffdcea771` | charlotte-county-courtho |
+| 059 | 2027-04-04 | Ocala and Marion County Arrests: A Cosigner's | County Spotlight | 📅 SCHEDULED | `4ea76b2d-9da3-4a0f-9635-58a6dd904a27` | sarasota-county-jail-bai |
 | 060 | 2027-04-06 | Bail Bonds in Columbia County: Complete 2027  | County Spotlight | 📅 SCHEDULED | `29d6f263-3b54-4009-8187-e081319a47b2` | charlotte-county-courtho |
 | 061 | 2027-04-09 | Bail Bonds in Suwannee County: Complete 2027  | County Spotlight | 📅 SCHEDULED | `8dbdd1a5-e1cf-4c1a-a2d5-47b7277cd12b` | sarasota-county-jail-bai |
 | 062 | 2027-04-11 | Bail Bonds in Levy County: Complete 2027 Jail | County Spotlight | 📅 SCHEDULED | `91e9a32d-4d74-462b-89f0-ca33ee8262e1` | charlotte-county-courtho |
@@ -75,12 +75,12 @@
 | 068 | 2027-04-27 | Bail Bonds in Highlands County: Complete 2027 | County Spotlight | 📅 SCHEDULED | `f7b1de4f-f7b9-4f32-b50a-0ecaee6d8fe7` | charlotte-county-courtho |
 | 069 | 2027-04-30 | Bail Bonds in Hardee County: Complete 2027 Ja | County Spotlight | 📅 SCHEDULED | `3f82f5a8-43fa-4796-b492-73f918f247f1` | sarasota-county-jail-bai |
 | 070 | 2027-05-02 | Bail Bonds in Okeechobee County: Complete 202 | County Spotlight | 📅 SCHEDULED | `487b75eb-7546-40c1-ae5d-715825694089` | charlotte-county-courtho |
-| 071 | 2027-05-04 | Bail Bonds in Indian River County: Complete 2 | County Spotlight | 📅 SCHEDULED | `352677d4-a2dd-469d-817c-9a64af00dc38` | sarasota-county-jail-bai |
-| 072 | 2027-05-07 | Bail Bonds in St. Lucie County: Complete 2027 | County Spotlight | 📅 SCHEDULED | `1a707906-01bd-4060-9e0a-d07a129408ed` | charlotte-county-courtho |
-| 073 | 2027-05-09 | Bail Bonds in Martin County: Complete 2027 Ja | County Spotlight | 📅 SCHEDULED | `20c64263-51b7-4913-95e3-29a8f5429798` | sarasota-county-jail-bai |
+| 071 | 2027-05-04 | Vero Beach Arrests: The First 24 Hours at the | County Spotlight | 📅 SCHEDULED | `352677d4-a2dd-469d-817c-9a64af00dc38` | sarasota-county-jail-bai |
+| 072 | 2027-05-07 | Port St. Lucie Arrest? How Bail Works at the  | County Spotlight | 📅 SCHEDULED | `1a707906-01bd-4060-9e0a-d07a129408ed` | charlotte-county-courtho |
+| 073 | 2027-05-09 | Martin County Bail: Questions to Ask Before Y | County Spotlight | 📅 SCHEDULED | `20c64263-51b7-4913-95e3-29a8f5429798` | sarasota-county-jail-bai |
 | 074 | 2027-05-11 | How Bail Bondsmen Help Clients Clear Active A | How Bail Bonds Work | 📅 SCHEDULED | `30d2643e-da94-4b04-a93b-b5e9a9c45f19` | missed-court-date-bail-f |
 | 075 | 2027-05-14 | What Happens if You Miss Court on a Bail Bond | Florida Legal Updates | 📅 SCHEDULED | `d771b2dc-4400-4edc-9021-8198c3fcc376` | bail-bond-myths-facts-fl |
-| 076 | 2027-05-18 | Payment Plans for Bail Bonds in Florida: Stat | How Bail Bonds Work | 📅 SCHEDULED | `90021757-bb40-48d7-ade9-917543b1d2fc` | bail-premium-payment-pla |
+| 076 | 2027-05-18 | Payment Plans for Bail Bonds in Florida: How  | How Bail Bonds Work | 📅 SCHEDULED | `90021757-bb40-48d7-ade9-917543b1d2fc` | bail-premium-payment-pla |
 | 077 | 2027-05-21 | Collateral Return Timelines: When Does Shamro | How Bail Bonds Work | 📅 SCHEDULED | `342b2c1a-d385-462a-aa51-85f7a22bd4e5` | bail-bond-premium-florid |
 | 078 | 2027-05-23 | Bail Bonds in Taylor County: Complete 2027 Ja | County Spotlight | 📅 SCHEDULED | `b1ff48d8-7056-4744-9f38-dc0102ed42e5` | charlotte-county-courtho |
 | 079 | 2027-05-25 | Bail Bonds in Madison County: Complete 2027 J | County Spotlight | 📅 SCHEDULED | `83726be9-e885-4094-9bb1-fa3e880c1381` | sarasota-county-jail-bai |
@@ -109,7 +109,7 @@
 | 102 | 2027-07-23 | Pretrial Services vs Private Bail Bonds in Fl | How Bail Bonds Work | 📅 SCHEDULED | `af85d899-45da-4db4-8800-0d6f1288ba7f` | bail-bond-myths-facts-fl |
 | 103 | 2027-07-25 | Walk-Through Bonds in Florida: Clearing Activ | How Bail Bonds Work | 📅 SCHEDULED | `45a0025c-14eb-4798-883e-fea3fbb7392b` | missed-court-date-bail-f |
 | 104 | 2027-07-30 | Transfer Bonds in Florida: Posting Bail for a | Bail Bonds | 📅 SCHEDULED | `89a48db4-6064-4b15-8c5d-c8cd5de75c76` | ExteriorofShamrockBailBo |
-| 105 | 2027-08-01 | The Complete 2027 Guide to Florida Jail Relea | Bail Bond Tips | 📅 SCHEDULED | `a1304f69-6538-424d-ace6-6fa11f158255` | after-posting-bail-flori |
+| 105 | 2027-08-01 | Florida Jail Release Explained: The Steps, Co | Bail Bond Tips | 📅 SCHEDULED | `a1304f69-6538-424d-ace6-6fa11f158255` | after-posting-bail-flori |
 | 106 | 2027-08-03 | Monroe County Marathon Detention Center: Inma | County Spotlight | 📅 SCHEDULED | `eb09f274-d059-427f-8325-4360b4433969` | charlotte-county-courtho |
 | 107 | 2027-08-06 | Monroe County Plantation Key Detention Center | County Spotlight | 📅 SCHEDULED | `88984931-a914-432c-bbb0-262925d72cb5` | sarasota-county-jail-bai |
 | 108 | 2027-08-08 | Polk County South County Jail (Frostproof): I | County Spotlight | 📅 SCHEDULED | `e57bd7c6-6cdf-4800-bb67-84834c9f0987` | charlotte-county-courtho |
@@ -121,13 +121,13 @@
 | 114 | 2027-08-24 | Metro West Detention Center: Inmate Booking,  | County Spotlight | 📅 SCHEDULED | `86555766-0a59-42be-8706-6157436a6cb8` | sarasota-county-jail-bai |
 | 115 | 2027-08-27 | Broward County North Broward Bureau: Inmate B | County Spotlight | 📅 SCHEDULED | `5635c040-7496-4088-b676-10dbbadc5223` | charlotte-county-courtho |
 | 116 | 2027-08-29 | West Detention Center (Belle Glade): Inmate B | County Spotlight | 📅 SCHEDULED | `b5bb0ab1-a72d-4840-9fe1-a2d3a80f381c` | sarasota-county-jail-bai |
-| 117 | 2027-08-31 | Labor Day Weekend Arrests in Florida: Fast Ja | Bail Bond Tips | 📅 SCHEDULED | `9ab24ff7-aeef-4346-8a0e-1cbd393d6d12` | family-bail-bond-support |
+| 117 | 2027-08-31 | Labor Day Weekend Arrests in Florida: What Fa | Bail Bond Tips | 📅 SCHEDULED | `9ab24ff7-aeef-4346-8a0e-1cbd393d6d12` | family-bail-bond-support |
 | 118 | 2027-09-03 | Bail Bond Surrender Laws in Florida: When Can | Florida Legal Updates | 📅 SCHEDULED | `88be1263-a1b7-4218-8b9b-770129c97ee0` | florida-bail-bond-laws-g |
 | 119 | 2027-09-05 | Appearance Bonds vs Supersedeas Bonds in Flor | How Bail Bonds Work | 📅 SCHEDULED | `7a574a83-76ac-4a46-aeb3-ff49f16fb612` | charlotte-county-courtho |
 | 120 | 2027-09-07 | How to Obtain a Bail Bond Discharge Certifica | How Bail Bonds Work | 📅 SCHEDULED | `ae9ae7d6-2aa8-4230-b676-235963fbac3d` | bail-bond-myths-facts-fl |
 | 121 | 2027-09-10 | Florida Extradition Warrants: Bond Hearings f | Florida Legal Updates | 📅 SCHEDULED | `ada0d983-cdeb-4192-b82b-d1e3cc3996f2` | missed-court-date-bail-f |
 | 122 | 2027-09-14 | Understanding Florida Bail Bond Lien Releases | How Bail Bonds Work | 📅 SCHEDULED | `7dab16d5-cd6d-44ab-a8f2-79104f40a38d` | bail-bond-premium-florid |
-| 123 | 2027-09-17 | What Happens During Florida Booking Fingerpri | Bail Bond Tips | 📅 SCHEDULED | `ebe4976c-4f56-430b-a579-51ab5c2739d4` | after-posting-bail-flori |
+| 123 | 2027-09-17 | What Happens During Florida Booking: Fingerpr | Bail Bond Tips | 📅 SCHEDULED | `ebe4976c-4f56-430b-a579-51ab5c2739d4` | after-posting-bail-flori |
 | 124 | 2027-09-19 | How Florida Judges Set Bond Amounts at First  | How Bail Bonds Work | 📅 SCHEDULED | `06aef051-5b17-436f-aada-4cd16a868ea0` | charlotte-county-courtho |
 | 125 | 2027-09-21 | Can a Cosigner Cancel a Florida Bail Bond Aft | How Bail Bonds Work | 📅 SCHEDULED | `c3fe4e36-24c8-4738-a092-a65fc9aa5a5a` | family-bail-bond-support |
 | 126 | 2027-09-24 | Florida Cash Bond Forfeitures: What Happens I | Florida Legal Updates | 📅 SCHEDULED | `45850027-d6bd-439a-be4f-555e518b90ec` | florida-bail-bond-laws-g |

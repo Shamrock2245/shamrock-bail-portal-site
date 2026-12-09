@@ -1,29 +1,56 @@
 # Can You Travel Out of State While on Bail in Florida? Permitted Exceptions
 
-## Executive Overview: Can You Travel Out of State While on Bail in Florida? Permitted Exceptions
+Life does not stop while a criminal case is open. Family weddings, funerals, work trips and medical appointments come up. If you are out on bail in Florida, you may be able to travel, but you should never assume you can. Here is how to find out and how to ask.
 
-Under Florida criminal procedure and the governing statutes (Florida Statutes Chapters 648 and 903), navigating bail release requires precise understanding of legal rules, court schedules, and surety obligations.
+## Three Places to Check
 
----
+**1. The court's release conditions.** Read your release paperwork. Some judges limit travel to the county or state. Some require permission for any travel. Others say nothing about it. Domestic violence and serious felony cases often come with stricter limits.
 
-## Key Legal Framework
+**2. Your bond agreement.** Your agreement with the bail company may require you to tell the company before you leave the state, or to get approval first. Check the paperwork you signed.
 
-1.  **Statutory Authority:** Governed by **Fla. Stat. Chapters 903 & 648** and local judicial administrative orders.
-2.  **Pretrial Rights:** The Florida Constitution guarantees a presumption of pretrial release on reasonable conditions for non-capital offenses.
-3.  **Bondsman Requirements:** All surety bonds must be executed by an active, licensed Florida bail bond agent.
-4.  **Indemnitor Duties:** Cosigners guarantee the defendant's appearance at all scheduled court proceedings.
+**3. Pretrial supervision.** If you are on pretrial supervision, GPS monitoring or check-ins, the supervising agency may have its own rules.
 
----
+All three have to be satisfied.
 
-## Practical Action Steps for Families
+## How to Ask the Court
 
-*   **Before First Appearance:** Contact a licensed bondsman before the hearing so paperwork can be prepared.
-*   **Gather Information:** Have the defendant's full legal name, date of birth, and booking facility ready.
-*   **Digital Convenience:** Use Shamrock's mobile intake portal to sign all documents securely from home or work.
+If the conditions limit travel, your defense lawyer can ask the judge for permission. This is usually done with a motion that explains:
 
----
-> [!TIP]
-> **Phones answered 24/7:** Shamrock Bail Bonds operates 24/7 across all 67 Florida counties. Call **(239) 332-2245** anytime.
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+- where you are going and why,
+- the dates you will be gone,
+- where you will stay, and
+- how you can be reached.
 
+The prosecutor may agree or object. The judge decides. Ask well ahead of the trip, because hearings can take time to schedule.
+
+## How to Tell the Bail Company
+
+Call us before you book anything. We will want:
+
+- the dates of travel,
+- the address where you will stay, and
+- a phone number that works while you are away.
+
+## Trips That Are Usually Easier
+
+- Short trips with a clear purpose, such as a family funeral.
+- Trips where the person has a steady record of making every court date and check-in.
+- Travel within Florida, when the conditions allow it.
+
+## Trips That Are Usually Harder
+
+- International travel. Courts often require the person to surrender a passport.
+- Long trips with no fixed address.
+- Travel close to a court date or trial.
+
+## The Big Rule
+
+No trip is worth a missed court date. If a hearing is scheduled while you are away, you must be back, unless your lawyer gets it moved. Missing court can lead to a warrant and loss of the bond.
+
+For state charges, the bail premium is set by Florida law: **10% of the bond amount or $100 per charge, whichever is higher**.
+
+## Ask Us First
+
+Call Shamrock Bail Bonds at **(239) 332-2245**, 24/7.
+
+*This article is general information about Florida bail, not legal advice. Your release conditions control what you can do, so talk to your defense lawyer.*

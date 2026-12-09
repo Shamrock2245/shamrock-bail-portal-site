@@ -21,7 +21,6 @@ If your loved one has been booked into the **Hamilton County Jail**, the family 
 In Hamilton County and across Florida, bail bond premiums are strictly regulated by the Florida Department of Financial Services (FLDFS). Bail bond agencies cannot discount or mark up these statutory rates:
 
 *   **State bonds:** 10% of the bond amount or $100 per charge, whichever is higher.
-*   **Federal or Immigration Bonds:** 15% statutory premium.
 
 ---
 
@@ -44,8 +43,7 @@ Yes. Shamrock Bail Bonds offers 100% remote digital paperwork via secure DocuSea
 
 ---
 
-> [!IMPORTANT]
-> **24/7 Emergency Dispatch**: Phones answered 24/7. Call Shamrock Bail Bonds at **(239) 332-2245** or start your paperwork online at `shamrockbailbonds.biz`.
+**Need help now?** Call Shamrock Bail Bonds 24/7 at **(239) 332-2245** or start your paperwork online at `shamrockbailbonds.biz`.
 
 ---
 *Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*

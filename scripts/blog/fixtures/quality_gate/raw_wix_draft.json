@@ -1,0 +1,97 @@
+{
+ "id": "raw-1",
+ "title": "Raw draft",
+ "excerpt": "x",
+ "categoryIds": [
+  "c"
+ ],
+ "heroImage": {
+  "id": "h.jpg",
+  "url": "u",
+  "altText": "alt"
+ },
+ "seoData": {
+  "tags": [
+   {
+    "type": "title",
+    "children": "SEO T"
+   },
+   {
+    "type": "meta",
+    "props": {
+     "name": "description",
+     "content": "Meta D"
+    }
+   }
+  ]
+ },
+ "richContent": {
+  "nodes": [
+   {
+    "type": "HEADING",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "Head"
+      }
+     }
+    ]
+   },
+   {
+    "type": "PARAGRAPH",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "Hello "
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "world",
+       "decorations": [
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "https://www.shamrockbailbonds.biz/how-bail-works"
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "type": "BULLETED_LIST",
+    "nodes": [
+     {
+      "type": "LIST_ITEM",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "textData": {
+           "text": "Item one"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "IMAGE",
+    "imageData": {
+     "altText": "pic"
+    }
+   }
+  ]
+ }
+}

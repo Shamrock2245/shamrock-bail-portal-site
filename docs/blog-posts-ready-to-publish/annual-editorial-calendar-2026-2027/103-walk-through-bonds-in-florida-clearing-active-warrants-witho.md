@@ -1,29 +1,51 @@
-# Walk-Through Bonds in Florida: Clearing Active Warrants Without Jail Booking
+# Walk-Through Bonds in Florida: Clearing Active Warrants Without a Surprise Arrest
 
-## Executive Overview: Walk-Through Bonds in Florida: Clearing Active Warrants Without Jail Booking
+A walk-through bond is a planned surrender. The person with a warrant goes to the jail with the bail paperwork already done, gets booked, and is released on the bond once the jail finishes its process. It replaces a surprise arrest with an appointment.
 
-Under Florida criminal procedure and the governing statutes (Florida Statutes Chapters 648 and 903), navigating bail release requires precise understanding of legal rules, court schedules, and surety obligations.
+One common misunderstanding: the person is still booked. A walk-through bond does not skip booking. It just means the bond is ready before the person walks in.
 
----
+## Who Can Use One
 
-## Key Legal Framework
+A walk-through bond works when:
 
-1.  **Statutory Authority:** Governed by **Fla. Stat. Chapters 903 & 648** and local judicial administrative orders.
-2.  **Pretrial Rights:** The Florida Constitution guarantees a presumption of pretrial release on reasonable conditions for non-capital offenses.
-3.  **Bondsman Requirements:** All surety bonds must be executed by an active, licensed Florida bail bond agent.
-4.  **Indemnitor Duties:** Cosigners guarantee the defendant's appearance at all scheduled court proceedings.
+- there is an active warrant,
+- the warrant lists a bond amount, and
+- the person is ready to turn themselves in.
 
----
+It does not work when the warrant says no bond, such as some probation violation warrants. In those cases, the person will see a judge at First Appearance, which Florida Rule of Criminal Procedure 3.130 requires within 24 hours of arrest.
 
-## Practical Action Steps for Families
+## How It Works, Step by Step
 
-*   **Before First Appearance:** Contact a licensed bondsman before the hearing so paperwork can be prepared.
-*   **Gather Information:** Have the defendant's full legal name, date of birth, and booking facility ready.
-*   **Digital Convenience:** Use Shamrock's mobile intake portal to sign all documents securely from home or work.
+1. **Confirm the warrant and bond.** Check the county clerk's case search or the sheriff's warrant list, or ask a lawyer to check.
+2. **Call us.** Give us the county, the case number if you have it, and the bond amount.
+3. **Sign the paperwork.** The cosigner signs and pays the premium ahead of time, from a phone.
+4. **Pick a time.** We help you choose when to go to the jail.
+5. **Go to the jail.** Bring a photo ID. The jail books the person on the warrant.
+6. **Release.** The bond is posted, and the jail processes the release on its own schedule.
 
----
-> [!TIP]
-> **Phones answered 24/7:** Shamrock Bail Bonds operates 24/7 across all 67 Florida counties. Call **(239) 332-2245** anytime.
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+## What It Costs
 
+For state charges, Florida law sets the premium at **10% of the bond amount or $100 per charge, whichever is higher**. That is the same premium you would pay after a surprise arrest.
+
+## Why It Is Usually Better
+
+- You choose the day, instead of being picked up at work or during a traffic stop.
+- You can arrange child care, time off and a ride ahead of time.
+- Showing up on your own can help when a judge later looks at your record of appearing.
+
+## What to Bring
+
+- Photo ID.
+- A list of any medications.
+- The phone number of someone who will pick you up.
+- No weapons, no large amounts of cash and no valuables.
+
+## Talk to a Lawyer Too
+
+Before turning yourself in, it is smart to talk with a defense lawyer about the case. Sometimes a lawyer can ask the court to recall a warrant for a missed date, which may change the plan.
+
+## Plan Your Walk-Through
+
+Call Shamrock Bail Bonds at **(239) 332-2245**, 24/7.
+
+*This article is general information about Florida law, not legal advice.*

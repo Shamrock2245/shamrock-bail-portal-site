@@ -1,52 +1,49 @@
-# Bail Bonds in Marion County: Complete 2027 Jail & Release Guide
+# Ocala and Marion County Arrests: A Cosigner's Guide to the Marion County Jail
 
-## Executive Summary: How Bail Bonds Work in Marion County, Florida
+When someone is arrested in Ocala, Belleview, Dunnellon, Silver Springs Shores or The Villages area of Marion County, a family member usually ends up as the cosigner. It is a big step. This guide is for the person being asked to sign.
 
-If your loved one has been booked into the **Marion County Jail**, the family has to navigate the booking and bond intake procedures of Florida's **5th Judicial Circuit**. Under Florida law, defendants are entitled to a bond determination either through a standardized local bail schedule or at a mandatory First Appearance hearing within 24 hours of arrest (Fla. R. Crim. P. 3.130).
+## Where They Are Held
 
-**Shamrock Bail Bonds** provides 24/7 licensed bail bond underwriting across Marion County, including Ocala. With our smartphone digital intake system, family members and indemnitors can complete paperwork and secure jail release without driving to an office.
+- **Facility:** Marion County Jail
+- **Address:** 700 NW 30th Avenue, Ocala, FL 34475
+- **Phone:** (352) 351-8077
+- **Run by:** Marion County Sheriff's Office
 
----
+Use the Sheriff's Office online inmate search to confirm the booking. Write down the booking number, each charge and each bond amount.
 
-## 1. Key Detention Facility in Marion County
+## How the Bond Gets Set
 
-| Facility Name | Primary Location | Operational Status |
-|---|---|---|
-| **Marion County Jail** | Serving Ocala, FL | Open 24/7 / 365 Days |
+Some charges have a set amount on the county bond schedule. Others wait for First Appearance, a hearing that Florida Rule of Criminal Procedure 3.130 requires within 24 hours of arrest. Marion County is part of Florida's Fifth Judicial Circuit, with Citrus, Hernando, Lake and Sumter counties.
 
----
+## What a Cosigner Agrees To
 
-## 2. Florida Statutory Bail Rates (Fla. Stat. § 648.33)
+The cosigner, also called the indemnitor, signs a contract with the bail company. In plain terms, you are promising:
 
-In Marion County and across Florida, bail bond premiums are strictly regulated by the Florida Department of Financial Services (FLDFS). Bail bond agencies cannot discount or mark up these statutory rates:
+- **to help get the defendant to court.** That means reminders, rides if needed, and a call to us if something changes.
+- **to cover the loss if they skip.** If the defendant misses court and the bond is forfeited, the cosigner can owe the full bond amount.
+- **to keep your contact details current.** We need to reach you.
 
-*   **State bonds:** 10% of the bond amount or $100 per charge, whichever is higher.
-*   **Federal or Immigration Bonds:** 15% statutory premium.
+## Questions to Ask Yourself First
 
----
+1. Do I trust this person to go to every court date?
+2. Can I afford the full bond if things go wrong?
+3. Will I know if they move or change their phone number?
 
-## 3. Step-by-Step Release Protocol for Marion County
+If the answer to any of these is no, it is fine to say so. Someone else may be a better fit.
 
-1.  **Locate the Inmate:** Verify booking number, charges, and bond amounts. Shamrock Bail Bonds verifies inmate status.
-2.  **Verify Bond Eligibility:** If the charges carry a standard bond schedule, bail can be posted. For domestic violence, felony holds, or Nebbia conditions, the defendant must attend a First Appearance hearing.
-3.  **Complete Digital Intake:** The indemnitor (cosigner) signs documentation online on any smartphone or tablet.
-4.  **Posting and Discharge:** A licensed bondsman posts the surety appearance bond directly with the jail clerk, triggering the release process.
+## What It Costs
 
----
+The premium on a state bond is set by Florida law: **10% of the bond amount or $100 per charge, whichever is higher**. The premium is not refunded. Larger bonds may need collateral, such as a vehicle title or real estate. Florida law requires a written receipt for any collateral and its return once the bond is discharged.
 
-## 4. Frequently Asked Questions in Marion County
+## How to Protect Yourself
 
-### How long does release take at Marion County Jail?
-Typically between **3 and 7 hours** after the surety bond is posted, depending on jail shift changes and processing volume.
+- Read the whole agreement before signing.
+- Keep copies of everything, including receipts.
+- Put every court date in your own phone, not just the defendant's.
+- Call us right away if you think the defendant may miss court. Early calls fix most problems.
 
-### Can I post bail if I live outside Marion County?
-Yes. Shamrock Bail Bonds offers 100% remote digital paperwork via secure DocuSeal and smartphone ID verification.
+## Sign From Home
 
----
+You can sign the paperwork from your phone. Call Shamrock Bail Bonds at **(239) 332-2245**, 24/7.
 
-> [!IMPORTANT]
-> **24/7 Emergency Dispatch**: Phones answered 24/7. Call Shamrock Bail Bonds at **(239) 332-2245** or start your paperwork online at `shamrockbailbonds.biz`.
-
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
-
+*This article is general information about Florida bail, not legal advice. Your bond contract controls your rights. Confirm jail details with the Marion County Sheriff's Office.*

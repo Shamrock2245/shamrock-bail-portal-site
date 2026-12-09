@@ -73,7 +73,9 @@ jobs:
 
       # ── 5. Commit Updated Calendar ───────────────────────────────────────────
       - name: Commit and push calendar updates
-        if: github.event.inputs.dry_run != 'true'
+        # Runs even when the publisher exits non-zero (a post held by the quality
+        # gate), so the held reasons and any post that did publish are recorded.
+        if: ${{ !cancelled() && github.event.inputs.dry_run != 'true' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

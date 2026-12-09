@@ -1,29 +1,54 @@
 # How to Obtain a Bail Bond Discharge Certificate from Florida Clerks of Court
 
-## Executive Overview: How to Obtain a Bail Bond Discharge Certificate from Florida Clerks of Court
+When a criminal case ends, the bail bond that kept the defendant out of jail should end too. In court language, the bond is discharged or exonerated. Most of the time this happens in the background. Sometimes, though, you need proof on paper. Here is how to get it.
 
-Under Florida criminal procedure and the governing statutes (Florida Statutes Chapters 648 and 903), navigating bail release requires precise understanding of legal rules, court schedules, and surety obligations.
+## Why You Might Need Proof
 
----
+- **Collateral.** Under section 648.442, Florida Statutes, collateral is returned when the surety's obligation has been released in writing by the court. A discharge record helps move that along.
+- **Peace of mind for the cosigner.** Seeing the discharge in writing confirms your responsibility has ended.
+- **Record keeping.** If questions come up later, a certified copy settles them.
 
-## Key Legal Framework
+## When a Bond Is Discharged
 
-1.  **Statutory Authority:** Governed by **Fla. Stat. Chapters 903 & 648** and local judicial administrative orders.
-2.  **Pretrial Rights:** The Florida Constitution guarantees a presumption of pretrial release on reasonable conditions for non-capital offenses.
-3.  **Bondsman Requirements:** All surety bonds must be executed by an active, licensed Florida bail bond agent.
-4.  **Indemnitor Duties:** Cosigners guarantee the defendant's appearance at all scheduled court proceedings.
+A bond is usually discharged when:
 
----
+- the charges are dismissed or dropped,
+- the defendant is found not guilty,
+- the defendant is sentenced, or
+- the surety surrenders the defendant and the court exonerates the bond.
 
-## Practical Action Steps for Families
+## Step 1: Find the Case
 
-*   **Before First Appearance:** Contact a licensed bondsman before the hearing so paperwork can be prepared.
-*   **Gather Information:** Have the defendant's full legal name, date of birth, and booking facility ready.
-*   **Digital Convenience:** Use Shamrock's mobile intake portal to sign all documents securely from home or work.
+Go to the clerk of court's website for the county where the case was filed. Search by name or case number. Look at the docket for entries such as "bond discharged," "bond exonerated" or "release of surety."
 
----
-> [!TIP]
-> **Phones answered 24/7:** Shamrock Bail Bonds operates 24/7 across all 67 Florida counties. Call **(239) 332-2245** anytime.
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+## Step 2: Request a Copy
 
+If you see the entry, you can usually request a copy of the order or docket entry. Options vary by county:
+
+- download from the clerk's online records system,
+- request by email or mail, or
+- go to the clerk's office in person.
+
+For an official copy, ask for a certified copy. There may be a small fee per page.
+
+## Step 3: If You Do Not See a Discharge
+
+Sometimes the case is closed but the discharge has not been entered. In that case:
+
+1. Call the clerk's criminal division and ask whether the bond is still open.
+2. Ask the defense lawyer whether an order is needed.
+3. Let us know. We can check the bond status from our side.
+
+## Step 4: Bring It to the Bail Agency
+
+Bring the discharge record and your collateral receipt. We will confirm the discharge, check the account, and arrange the return of collateral.
+
+## A Note on the Premium
+
+The premium, set by Florida law at **10% of the bond amount or $100 per charge, whichever is higher**, is not returned when a bond is discharged. Collateral is.
+
+## Need Help Tracking It Down?
+
+Call Shamrock Bail Bonds at **(239) 332-2245**, 24/7.
+
+*This article is general information about Florida law, not legal advice. Clerk procedures vary by county.*

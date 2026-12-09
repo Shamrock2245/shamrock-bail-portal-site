@@ -1,29 +1,46 @@
 # Florida Jail Commissary and Phone Account Setup Following Bail Release
 
-## Executive Overview: Florida Jail Commissary and Phone Account Setup Following Bail Release
+While someone is in a Florida jail, families often put money on two kinds of accounts: a commissary or trust account for snacks and supplies, and a phone or messaging account so they can talk. Then the bond is posted, and the person comes home. What happens to the money left over?
 
-Under Florida criminal procedure and the governing statutes (Florida Statutes Chapters 648 and 903), navigating bail release requires precise understanding of legal rules, court schedules, and surety obligations.
+## Two Different Accounts
 
----
+**The inmate trust or commissary account** belongs to the person in jail. Deposits go into their account, and they spend it at the jail commissary.
 
-## Key Legal Framework
+**Phone and tablet accounts** are often run by private vendors under contract with the jail. Some are tied to the family member who funds them, others to the inmate.
 
-1.  **Statutory Authority:** Governed by **Fla. Stat. Chapters 903 & 648** and local judicial administrative orders.
-2.  **Pretrial Rights:** The Florida Constitution guarantees a presumption of pretrial release on reasonable conditions for non-capital offenses.
-3.  **Bondsman Requirements:** All surety bonds must be executed by an active, licensed Florida bail bond agent.
-4.  **Indemnitor Duties:** Cosigners guarantee the defendant's appearance at all scheduled court proceedings.
+Each county and vendor has its own rules, so check with the specific jail.
 
----
+## Commissary Money at Release
 
-## Practical Action Steps for Families
+In many Florida jails, the remaining balance in the inmate's account is returned to them at release, often on a debit card or check. In some jails, the person must request it, or it is mailed later. Ask about it at release, because it is easy to forget in the moment.
 
-*   **Before First Appearance:** Contact a licensed bondsman before the hearing so paperwork can be prepared.
-*   **Gather Information:** Have the defendant's full legal name, date of birth, and booking facility ready.
-*   **Digital Convenience:** Use Shamrock's mobile intake portal to sign all documents securely from home or work.
+Some jails deduct fees owed to the jail, such as medical co-pays or booking fees, from the balance first.
 
----
-> [!TIP]
-> **Phones answered 24/7:** Shamrock Bail Bonds operates 24/7 across all 67 Florida counties. Call **(239) 332-2245** anytime.
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+## Phone and Messaging Balances
 
+Funds on a family-funded phone account usually stay in the family member's account with the vendor. Some vendors allow refunds of unused balances, sometimes with a fee. Others allow the balance to be used for calls to another facility later. Contact the vendor directly and ask about their refund policy.
+
+## Before You Deposit More
+
+If a bond is about to be posted, hold off on large deposits. Smaller amounts are easier to recover if the person is released soon.
+
+## Getting Property Back
+
+Personal property, such as phones, wallets and keys, is usually returned at release. If something is missing or was held as evidence, ask the jail about its property release process.
+
+## What This Has to Do With Bail
+
+Commissary and phone accounts are separate from the bond. The bail premium, set by Florida law at **10% of the bond amount or $100 per charge, whichever is higher**, is paid to the bail agency, not the jail.
+
+## A Simple Checklist at Release
+
+1. Ask about the commissary balance and how it will be paid out.
+2. Collect personal property, and check that it is all there.
+3. Contact the phone vendor about any family-funded balance.
+4. Save the first court date in your phone.
+
+## Questions About the Bond?
+
+Call Shamrock Bail Bonds at **(239) 332-2245**, 24/7.
+
+*This article is general information, not legal advice. Account rules vary by county and vendor.*

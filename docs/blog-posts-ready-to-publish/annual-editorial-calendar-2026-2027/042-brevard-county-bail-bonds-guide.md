@@ -1,52 +1,45 @@
-# Bail Bonds in Brevard County: Complete 2027 Jail & Release Guide
+# Brevard County Bail: Watching First Appearance and Finding the Bond Amount
 
-## Executive Summary: How Bail Bonds Work in Brevard County, Florida
+Brevard County gives families more ways than most to follow what happens after an arrest. You can look up charges online, call a 24-hour line for bond amounts and court dates, and watch First Appearance on a livestream. Here is how to use each tool, from Titusville down to Palm Bay.
 
-If your loved one has been booked into the **Brevard County Jail Complex**, the family has to navigate the booking and bond intake procedures of Florida's **18th Judicial Circuit**. Under Florida law, defendants are entitled to a bond determination either through a standardized local bail schedule or at a mandatory First Appearance hearing within 24 hours of arrest (Fla. R. Crim. P. 3.130).
+## Where Everyone Is Booked
 
-**Shamrock Bail Bonds** provides 24/7 licensed bail bond underwriting across Brevard County, including Sharpes & Cocoa. With our smartphone digital intake system, family members and indemnitors can complete paperwork and secure jail release without driving to an office.
+The Brevard County Jail Complex is at 860 Camp Road, Cocoa, FL 32927. The county owns the building and the Sheriff's Office runs it. It is a large facility that houses more than 1,600 people on a typical day, so booking and release can take a while.
 
----
+## Step 1: Find the Charges and Bond
 
-## 1. Key Detention Facility in Brevard County
+The Sheriff's Office has an online inmate search and a bookings page. You can search by name, or by booking number in the format YYYY-NNNNNNNN.
 
-| Facility Name | Primary Location | Operational Status |
-|---|---|---|
-| **Brevard County Jail Complex** | Serving Sharpes & Cocoa, FL | Open 24/7 / 365 Days |
+If you would rather talk to someone, the jail's inmate information line, (321) 690-1501, is answered 24 hours a day. Staff can tell you the charges, bond amounts and any pending court dates.
 
----
+Write down every charge and its bond. You will need the list when you call a bail agent.
 
-## 2. Florida Statutory Bail Rates (Fla. Stat. § 648.33)
+## Step 2: Watch First Appearance
 
-In Brevard County and across Florida, bail bond premiums are strictly regulated by the Florida Department of Financial Services (FLDFS). Bail bond agencies cannot discount or mark up these statutory rates:
+Charges without a set bond wait for First Appearance. Florida Rule of Criminal Procedure 3.130 requires it within 24 hours of arrest. In Brevard, the hearing happens inside the jail, and the Sheriff's Office streams it on its website. Posted start times:
 
-*   **State bonds:** 10% of the bond amount or $100 per charge, whichever is higher.
-*   **Federal or Immigration Bonds:** 15% statutory premium.
+- Weekdays: 1:15 p.m.
+- Weekends and holidays: 9:30 a.m.
 
----
+Juvenile hearings sometimes go first, which can push the start back. Watching lets you hear the bond and any conditions the judge sets, such as no contact or GPS monitoring.
 
-## 3. Step-by-Step Release Protocol for Brevard County
+Brevard is part of Florida's Eighteenth Judicial Circuit, along with Seminole County.
 
-1.  **Locate the Inmate:** Verify booking number, charges, and bond amounts. Shamrock Bail Bonds verifies inmate status.
-2.  **Verify Bond Eligibility:** If the charges carry a standard bond schedule, bail can be posted. For domestic violence, felony holds, or Nebbia conditions, the defendant must attend a First Appearance hearing.
-3.  **Complete Digital Intake:** The indemnitor (cosigner) signs documentation online on any smartphone or tablet.
-4.  **Posting and Discharge:** A licensed bondsman posts the surety appearance bond directly with the jail clerk, triggering the release process.
+## Step 3: Post the Bond
 
----
+You have two options:
 
-## 4. Frequently Asked Questions in Brevard County
+- **Pay the full bond** at the jail by cashier's check, certified check or money order made out to the Brevard County Clerk of Courts. Cash and card deposits go through the jail's payment vendor.
+- **Use a bail agent.** The premium on a state bond is set by Florida law: **10% of the bond amount or $100 per charge, whichever is higher**.
 
-### How long does release take at Brevard County Jail Complex?
-Typically between **3 and 7 hours** after the surety bond is posted, depending on jail shift changes and processing volume.
+The jail will not recommend a bail agency. That is the law, so do not expect a referral.
 
-### Can I post bail if I live outside Brevard County?
-Yes. Shamrock Bail Bonds offers 100% remote digital paperwork via secure DocuSeal and smartphone ID verification.
+## Step 4: Plan the Pickup
 
----
+Release takes several hours because of the checks the jail runs to make sure the right person walks out. People being released get one local phone call from booking, at no charge, to arrange a ride. Make sure your phone is on and charged.
 
-> [!IMPORTANT]
-> **24/7 Emergency Dispatch**: Phones answered 24/7. Call Shamrock Bail Bonds at **(239) 332-2245** or start your paperwork online at `shamrockbailbonds.biz`.
+## We Are a Call Away
 
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+Shamrock Bail Bonds helps families across Brevard County. Call **(239) 332-2245**, 24/7.
 
+*This article is general information, not legal advice. Jail procedures change, so confirm details with the Brevard County Sheriff's Office.*

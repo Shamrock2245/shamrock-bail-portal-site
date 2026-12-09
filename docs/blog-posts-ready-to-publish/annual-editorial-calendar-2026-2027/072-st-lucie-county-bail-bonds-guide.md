@@ -1,52 +1,51 @@
-# Bail Bonds in St. Lucie County: Complete 2027 Jail & Release Guide
+# Port St. Lucie Arrest? How Bail Works at the St. Lucie County Jail in Fort Pierce
 
-## Executive Summary: How Bail Bonds Work in St. Lucie County, Florida
+Port St. Lucie has grown into one of the largest cities in Florida. Families there are often surprised to learn that an arrest in Port St. Lucie does not stay in Port St. Lucie. The person is taken to the county jail in Fort Pierce, and that is where bail is handled.
 
-If your loved one has been booked into the **Rock Road Jail Facility**, the family has to navigate the booking and bond intake procedures of Florida's **19th Judicial Circuit**. Under Florida law, defendants are entitled to a bond determination either through a standardized local bail schedule or at a mandatory First Appearance hearing within 24 hours of arrest (Fla. R. Crim. P. 3.130).
+## The County Jail
 
-**Shamrock Bail Bonds** provides 24/7 licensed bail bond underwriting across St. Lucie County, including Fort Pierce & Port St. Lucie. With our smartphone digital intake system, family members and indemnitors can complete paperwork and secure jail release without driving to an office.
+- **Facility:** St. Lucie County Jail
+- **Address:** 900 North Rock Road, Fort Pierce, FL 34945
+- **Phone:** (772) 462-3450
+- **Run by:** St. Lucie County Sheriff's Office
 
----
+The jail is west of downtown Fort Pierce, near I-95. Allow time for the drive from Port St. Lucie or Tradition.
 
-## 1. Key Detention Facility in St. Lucie County
+## City Police Arrests Go Here Too
 
-| Facility Name | Primary Location | Operational Status |
-|---|---|---|
-| **Rock Road Jail Facility** | Serving Fort Pierce & Port St. Lucie, FL | Open 24/7 / 365 Days |
+It does not matter whether the arrest was made by Port St. Lucie Police, Fort Pierce Police or a sheriff's deputy. Adults arrested in the county are booked at the county jail. Use the Sheriff's Office online inmate search to confirm the booking and see the charges.
 
----
+## How the Bond Is Set
 
-## 2. Florida Statutory Bail Rates (Fla. Stat. § 648.33)
+- Charges listed on the county bond schedule have a set amount and can be posted after booking.
+- Other charges wait for First Appearance, which Florida Rule of Criminal Procedure 3.130 requires within 24 hours of arrest.
+- The judge can also set conditions, such as no contact with an alleged victim or GPS monitoring.
 
-In St. Lucie County and across Florida, bail bond premiums are strictly regulated by the Florida Department of Financial Services (FLDFS). Bail bond agencies cannot discount or mark up these statutory rates:
+St. Lucie County is part of Florida's Nineteenth Judicial Circuit, along with Indian River, Martin and Okeechobee counties.
 
-*   **State bonds:** 10% of the bond amount or $100 per charge, whichever is higher.
-*   **Federal or Immigration Bonds:** 15% statutory premium.
+## Where Court Happens
 
----
+Many families expect court to be close to home. Most criminal hearings for St. Lucie County cases are held at the courthouse in Fort Pierce. Check the paperwork for the exact address and courtroom.
 
-## 3. Step-by-Step Release Protocol for St. Lucie County
+## What It Costs
 
-1.  **Locate the Inmate:** Verify booking number, charges, and bond amounts. Shamrock Bail Bonds verifies inmate status.
-2.  **Verify Bond Eligibility:** If the charges carry a standard bond schedule, bail can be posted. For domestic violence, felony holds, or Nebbia conditions, the defendant must attend a First Appearance hearing.
-3.  **Complete Digital Intake:** The indemnitor (cosigner) signs documentation online on any smartphone or tablet.
-4.  **Posting and Discharge:** A licensed bondsman posts the surety appearance bond directly with the jail clerk, triggering the release process.
+For state charges, Florida law sets the premium at **10% of the bond amount or $100 per charge, whichever is higher**. A few examples:
 
----
+- One charge, $2,000 bond: $200.
+- Two charges, $150 bond each: $200, because of the $100 per-charge minimum.
 
-## 4. Frequently Asked Questions in St. Lucie County
+## Signing Without the Drive
 
-### How long does release take at Rock Road Jail Facility?
-Typically between **3 and 7 hours** after the surety bond is posted, depending on jail shift changes and processing volume.
+You do not have to drive to Fort Pierce to sign. With Shamrock Bail Bonds, the cosigner can sign and pay from a phone in Port St. Lucie or anywhere else.
 
-### Can I post bail if I live outside St. Lucie County?
-Yes. Shamrock Bail Bonds offers 100% remote digital paperwork via secure DocuSeal and smartphone ID verification.
+## A Few Tips for Pickup
 
----
+1. Ask the jail where people are released.
+2. Bring a charged phone and the person's ID if you have it.
+3. Have a plan to get them back to Port St. Lucie, since rides from Rock Road can be hard to find late at night.
 
-> [!IMPORTANT]
-> **24/7 Emergency Dispatch**: Phones answered 24/7. Call Shamrock Bail Bonds at **(239) 332-2245** or start your paperwork online at `shamrockbailbonds.biz`.
+## We Are One Call Away
 
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+Call Shamrock Bail Bonds at **(239) 332-2245**, 24/7.
 
+*This article is general information about Florida bail, not legal advice. Jail procedures change, so confirm details with the St. Lucie County Sheriff's Office.*

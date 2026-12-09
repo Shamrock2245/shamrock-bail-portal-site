@@ -1,29 +1,39 @@
 # Fugitive Recovery & Bounty Hunting in Florida: F.S. Chapter 648 Regulations
 
-## Executive Overview: Fugitive Recovery & Bounty Hunting in Florida: F.S. Chapter 648 Regulations
+TV shows have made "bounty hunter" a familiar phrase. In Florida, the reality is very different. The state does not license independent bounty hunters at all. Here is how defendant recovery actually works in Florida, and why most cases never get that far.
 
-Under Florida criminal procedure and the governing statutes (Florida Statutes Chapters 648 and 903), navigating bail release requires precise understanding of legal rules, court schedules, and surety obligations.
+## Who Can Recover a Defendant in Florida
 
----
+Bail bond agents in Florida are regulated under Chapter 648 of the Florida Statutes and licensed by the Florida Department of Financial Services. Under that chapter, only a licensed bail bond agent may arrest a defendant on a bond. A person without that license may not act as a bounty hunter, a recovery agent or anything similar.
 
-## Key Legal Framework
+The law also sets rules for how licensed agents do business, and agents must follow the same criminal laws as everyone else. A bail agent is not a police officer.
 
-1.  **Statutory Authority:** Governed by **Fla. Stat. Chapters 903 & 648** and local judicial administrative orders.
-2.  **Pretrial Rights:** The Florida Constitution guarantees a presumption of pretrial release on reasonable conditions for non-capital offenses.
-3.  **Bondsman Requirements:** All surety bonds must be executed by an active, licensed Florida bail bond agent.
-4.  **Indemnitor Duties:** Cosigners guarantee the defendant's appearance at all scheduled court proceedings.
+## When Recovery Happens
 
----
+Recovery comes up when a defendant misses court and the bond is forfeited, or when the defendant has stopped cooperating and the surety decides to surrender them under Chapter 903. Under section 903.26, the surety generally has 60 days after notice of a forfeiture to resolve it. Returning the defendant to custody is one way to do that.
 
-## Practical Action Steps for Families
+## What Families Should Know
 
-*   **Before First Appearance:** Contact a licensed bondsman before the hearing so paperwork can be prepared.
-*   **Gather Information:** Have the defendant's full legal name, date of birth, and booking facility ready.
-*   **Digital Convenience:** Use Shamrock's mobile intake portal to sign all documents securely from home or work.
+If someone you cosigned for has missed court, the safest outcome is a voluntary return. That means:
 
----
-> [!TIP]
-> **Phones answered 24/7:** Shamrock Bail Bonds operates 24/7 across all 67 Florida counties. Call **(239) 332-2245** anytime.
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+1. calling us right away,
+2. calling the defense lawyer, and
+3. arranging for the defendant to turn themselves in or go back before the judge.
 
+A voluntary surrender is calmer, safer and usually better for the case than an arrest. It may also limit the costs the cosigner faces under the indemnity agreement.
+
+## Your Rights as a Family Member
+
+- You do not have to let anyone into your home without a warrant or your consent.
+- You can ask anyone who says they are a bail agent for their name and license number, and verify it with the Florida Department of Financial Services.
+- If someone claims to be police and you are not sure, call 911 or the local sheriff's non-emergency line.
+
+## Avoiding It Altogether
+
+Nearly every recovery starts with a missed date that could have been prevented. Keep court dates in your phone, keep your address current, and call us if anything changes. The premium on a state bond, set by Florida law at **10% of the bond amount or $100 per charge, whichever is higher**, covers the bond, not chasing anyone. We would much rather help someone reschedule than look for them.
+
+## Questions?
+
+Call Shamrock Bail Bonds at **(239) 332-2245**, 24/7.
+
+*This article is general information about Florida law, not legal advice.*
