@@ -5,6 +5,7 @@ Full production runner with deep GEO/SEO enrichment for all Florida localities.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -22,7 +23,8 @@ from publish_ready_posts import (
 )
 
 OUT_DIR = ROOT / "docs" / "blog-posts-ready-to-publish" / "2026-10-october-november-calendar"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+LIVE_CONFIRM_ENV = "SHAMROCK_BLOG_LIVE"
+LIVE_CONFIRM_VALUE = "I_UNDERSTAND_THIS_WRITES_TO_WIX"
 START = date(2026, 10, 7)
 
 # High-resolution verified Wix Media assets
@@ -718,9 +720,49 @@ def generate_legal_article(l_data, publish_date_str):
         "body": body.strip()
     }
 
-def main():
-    token = load_token()
-    print("✓ Successfully authenticated with Wix API.")
+def wix_live_allowed(live_flag: bool) -> tuple[bool, str]:
+    """Wix writes need BOTH the --live flag and the env confirmation."""
+    if not live_flag:
+        return False, "--live was not passed"
+    if os.environ.get(LIVE_CONFIRM_ENV) != LIVE_CONFIRM_VALUE:
+        return False, f"{LIVE_CONFIRM_ENV}={LIVE_CONFIRM_VALUE} is not set"
+    return True, ""
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description=(
+            "October/November 2026 editorial calendar generator (30 articles). "
+            "DRY RUN BY DEFAULT: writes nothing to Wix and writes no files. "
+            "Creating Wix drafts requires --live AND the environment variable "
+            f"{LIVE_CONFIRM_ENV}={LIVE_CONFIRM_VALUE}."
+        )
+    )
+    parser.add_argument(
+        "--live",
+        action="store_true",
+        help=(
+            "Actually create the Wix drafts. Also requires "
+            f"{LIVE_CONFIRM_ENV}={LIVE_CONFIRM_VALUE}. Without both, this is a dry run."
+        ),
+    )
+    parser.add_argument(
+        "--write-local",
+        action="store_true",
+        help="In a dry run, also write the 30 local markdown files (never the calendar manifest, never Wix).",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None):
+    args = parse_args(argv)
+    live, why_not = wix_live_allowed(args.live)
+    if live:
+        token = load_token()
+        print("✓ LIVE MODE: authenticated with Wix API. This run will create Wix drafts.")
+    else:
+        token = None
+        print(f"◇ DRY RUN (default): no Wix calls will be made and no calendar manifest will be written ({why_not}).")
 
     articles = []
 
@@ -744,12 +786,16 @@ def main():
 
     print(f"✓ Generated {len(articles)} comprehensive Florida locality & legal articles.")
 
-    # Save all markdown files locally in calendar directory
-    for art in articles:
-        md_file = OUT_DIR / f"{art['day_idx']+1:02d}-{art['file']}"
-        full_content = f"# {art['title']}\n\n{art['body']}\n"
-        md_file.write_text(full_content, encoding="utf-8")
-    print(f"✓ Wrote 30 markdown articles to {OUT_DIR}")
+    # Save all markdown files locally in calendar directory (live runs, or dry run with --write-local)
+    if live or args.write_local:
+        OUT_DIR.mkdir(parents=True, exist_ok=True)
+        for art in articles:
+            md_file = OUT_DIR / f"{art['day_idx']+1:02d}-{art['file']}"
+            full_content = f"# {art['title']}\n\n{art['body']}\n"
+            md_file.write_text(full_content, encoding="utf-8")
+        print(f"✓ Wrote 30 markdown articles to {OUT_DIR}")
+    else:
+        print("◇ Dry run: local markdown files not written (use --write-local to write them).")
 
     # Process and upload to Wix Blog API
     results = []
@@ -757,7 +803,9 @@ def main():
 
     for art in articles:
         day_offset = art["day_idx"]
-        is_day_one = (day_offset == 0) # Oct 7 published immediately, rest scheduled drafts
+        # Never publish on creation. Everything is created as an unpublished draft; the daily
+        # publisher (publish_due_posts.py) publishes existing drafts on their calendar date.
+        is_day_one = False
 
         # Build media object
         m_meta = MEDIA[art["image_key"]]
@@ -812,6 +860,12 @@ def main():
             "seo_title": art["seo_title"],
         }
 
+        if not live:
+            entry["status"] = "DRY_RUN"
+            print(f"[Day {entry['day']:02d} | {art['date']}] [DRY RUN] Would create draft: {art['title'][:55]}")
+            results.append(entry)
+            continue
+
         try:
             # Create post via Wix API
             resp = http_json(
@@ -856,14 +910,20 @@ def main():
             f"| {r['day']:02d} | {r['date']} | {status_badge} | {r['title']} | {r['category']} | `{r.get('draft_id','N/A')}` |"
         )
 
-    (OUT_DIR / "PUBLISH_CALENDAR.md").write_text("\n".join(calendar_md) + "\n", encoding="utf-8")
-    (OUT_DIR / "publish-calendar.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    if live:
+        (OUT_DIR / "PUBLISH_CALENDAR.md").write_text("\n".join(calendar_md) + "\n", encoding="utf-8")
+        (OUT_DIR / "publish-calendar.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    else:
+        print("◇ Dry run: calendar manifest (publish-calendar.json / PUBLISH_CALENDAR.md) not written.")
 
     print("\n=======================================================")
-    print(f"🎉 Complete! 30 Articles written, formatted, and synced to Wix Blog.")
-    print(f"   Published Live: {sum(1 for r in results if r.get('status') == 'PUBLISHED_LIVE')}")
-    print(f"   Drafts Scheduled: {sum(1 for r in results if r.get('status') == 'DRAFT_SCHEDULED')}")
-    print(f"   Calendar docs: {OUT_DIR / 'PUBLISH_CALENDAR.md'}")
+    if live:
+        print(f"🎉 Complete! 30 Articles written, formatted, and synced to Wix Blog.")
+        print(f"   Drafts Created: {sum(1 for r in results if r.get('status') == 'DRAFT_SCHEDULED')}")
+        print(f"   Calendar docs: {OUT_DIR / 'PUBLISH_CALENDAR.md'}")
+    else:
+        print(f"◇ Dry run complete. {sum(1 for r in results if r.get('status') == 'DRY_RUN')} articles previewed. Nothing was sent to Wix.")
+        print(f"   To create Wix drafts: --live with {LIVE_CONFIRM_ENV}={LIVE_CONFIRM_VALUE}")
     print("=======================================================")
 
 if __name__ == "__main__":

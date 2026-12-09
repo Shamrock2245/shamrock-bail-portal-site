@@ -148,6 +148,9 @@ jobs:
       - name: GAS Closer dry-run and review candidate guards
         run: node scripts/test_gas_closer_and_review.mjs
 
+      - name: Blog monthly runner is dry-run by default and never publishes
+        run: python3 scripts/test_blog_monthly_runner_guard.py
+
       - name: Blog publisher IndexNow integration
         run: python3 scripts/test_blog_indexnow.py
 

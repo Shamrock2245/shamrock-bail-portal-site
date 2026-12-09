@@ -39,6 +39,19 @@ from publish_ready_posts import (
 
 OUT_DIR = ROOT / "docs" / "blog-posts-ready-to-publish" / "annual-editorial-calendar-2026-2027"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
+LIVE_CONFIRM_ENV = "SHAMROCK_BLOG_LIVE"
+LIVE_CONFIRM_VALUE = "I_UNDERSTAND_THIS_WRITES_TO_WIX"
+
+
+def wix_live_allowed(live_flag: bool) -> tuple[bool, str]:
+    """Wix writes need BOTH the --live flag and the env confirmation."""
+    if not live_flag:
+        return False, "--live was not passed"
+    if os.environ.get(LIVE_CONFIRM_ENV) != LIVE_CONFIRM_VALUE:
+        return False, f"{LIVE_CONFIRM_ENV}={LIVE_CONFIRM_VALUE} is not set"
+    return True, ""
+
+
 START_DATE = date(2026, 11, 6)
 END_DATE = date(2027, 10, 6)
 
@@ -648,6 +661,14 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Dry run simulation")
     parser.add_argument("--sync-wix", action="store_true", help="Sync drafts to Wix Blog API")
     parser.add_argument("--limit", type=int, help="Limit number of posts to sync in this run")
+    parser.add_argument(
+        "--live",
+        action="store_true",
+        help=(
+            "Allow Wix writes for --sync-wix. Also requires "
+            f"{LIVE_CONFIRM_ENV}={LIVE_CONFIRM_VALUE}. Without both, --sync-wix is a simulation."
+        ),
+    )
     args = parser.parse_args()
 
     articles = generate_full_annual_curriculum(dry_run=args.dry_run)
@@ -666,7 +687,12 @@ def main():
         return
 
     if args.sync_wix:
-        sync_annual_calendar_to_wix(articles, limit=args.limit, dry_run=args.dry_run)
+        live, why_not = wix_live_allowed(args.live)
+        if not live or args.dry_run:
+            print(f"\n◇ --sync-wix running as a SIMULATION: no Wix calls ({why_not or '--dry-run was passed'}).")
+            print(f"   To sync for real: --sync-wix --live with {LIVE_CONFIRM_ENV}={LIVE_CONFIRM_VALUE}")
+            return
+        sync_annual_calendar_to_wix(articles, limit=args.limit, dry_run=False)
         return
 
     # Default action
