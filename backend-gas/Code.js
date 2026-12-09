@@ -35,7 +35,7 @@ var ComplianceControls = this.ComplianceControls;
 // Global config cache (hydrated by CONFIG.js getConfig())
 let _CONFIG_CACHE = null;
 // Single source of truth for ?action=health version reporting (synced with .gas-config.json)
-var GAS_DEPLOY_VERSION = 'V517';
+var GAS_DEPLOY_VERSION = 'V518';
 // ============================================================================
 // WEB APP HANDLERS
 // ============================================================================
