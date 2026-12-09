@@ -32,6 +32,18 @@ Format: **[Date] — [Version] — [Category] — [Change]**
 - `daily-blog-publisher.yml`: the "Commit and push calendar updates" step now runs `if: !cancelled() && dry_run != 'true'`. A held post makes the publish step exit 1, so without this change the held reasons, and the calendar row of any post that did publish, would not be committed.
 - `ci.yml`: runs `python3 scripts/test_blog_quality_gate.py`. The tests use fixtures (clean, near-duplicate, AI-tell-heavy, compliance violation) and make no network calls.
 
+### 2026-12-09 — v2.8.42 — Guard the blog generators so they are dry-run by default
+
+**Blog generators (`scripts/blog/generate_october_november_calendar.py`, `scripts/blog/generate_annual_calendar.py`, `scripts/blog/generate_and_schedule_monthly_blogs.py`):**
+- On 12/7 at 2:30 PM ET, `generate_october_november_calendar.py --help` ran the whole script and created 30 Wix drafts, publishing the first one (a duplicate Hillsborough guide) live. The script had no argument parsing.
+- `generate_october_november_calendar.py` now uses argparse, so `--help` only prints help. Its default is a dry run: it makes no Wix calls and writes no files. `--write-local` lets a dry run write the 30 local markdown files.
+- Creating Wix drafts now needs both `--live` and the environment variable `SHAMROCK_BLOG_LIVE=I_UNDERSTAND_THIS_WRITES_TO_WIX`. With only one of them, the run stays a dry run.
+- In a live run the generator no longer publishes the first article on creation. Every article is created as an unpublished draft, and the daily publisher publishes existing drafts on their calendar date.
+- `generate_annual_calendar.py`: `--sync-wix` now also needs `--live` and the same environment variable. Without both it is a simulation and makes no Wix calls. Its default run never called Wix and is unchanged, but it still rewrites the local markdown and manifest files.
+- `generate_and_schedule_monthly_blogs.py` (the monthly runner) has the same guard. `--sync-wix` and `--annual-sync` are simulations unless both `--live` and `SHAMROCK_BLOG_LIVE=I_UNDERSTAND_THIS_WRITES_TO_WIX` are set; `--dry-run` always wins.
+- The monthly runner never publishes. `--sync-wix --live` creates every article as an unpublished draft (it used to publish Day 1 on creation), and `--publish-due` now only previews by calling the publisher with `--dry-run`. Publishing happens only in the daily-blog-publisher workflow.
+- New offline test `scripts/test_blog_monthly_runner_guard.py` (no network; Wix calls are recorded, not made) runs in CI. Still unchanged: `--sync-wix`, `--annual-sync`, `--generate-markdown-only` and `--annual-markdown` rewrite local markdown files even in a simulation.
+
 ### 2026-12-07 — v2.8.41 — Blog county-guide template: Rule 3.130, premium wording, no dispatch phone in the jail row
 
 **Blog generator and ready-to-publish drafts (`scripts/blog/generate_annual_calendar.py`, `docs/blog-posts-ready-to-publish/annual-editorial-calendar-2026-2027/*.md`):**

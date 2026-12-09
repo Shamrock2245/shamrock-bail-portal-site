@@ -11,15 +11,19 @@ Features:
 - Comprehensive coverage of Florida facilities, booking desks, release times, and statutory fees
 - Converts Markdown to Ricos JSON with verified high-resolution hero images
 - Idempotent: checks existing drafts/posts before creating duplicates
-- Integrated Daily Publisher: publishes drafts due on or before today (America/New_York)
+- Never publishes: Wix writes create DRAFTS only, and --publish-due only previews.
+  Publishing happens solely in the quality-gated daily-blog-publisher workflow.
+- Dry run by default: any Wix write (--sync-wix, --annual-sync) needs BOTH --live
+  and SHAMROCK_BLOG_LIVE=I_UNDERSTAND_THIS_WRITES_TO_WIX. Otherwise it is simulated.
 - Token resilience: auto-refreshes OAuth credentials via ~/.wix or environment variables
 
 Usage:
   python3 scripts/blog/generate_and_schedule_monthly_blogs.py --status
-  python3 scripts/blog/generate_and_schedule_monthly_blogs.py --publish-due
-  python3 scripts/blog/generate_and_schedule_monthly_blogs.py --publish-due --dry-run
+  python3 scripts/blog/generate_and_schedule_monthly_blogs.py --publish-due      # preview only
   python3 scripts/blog/generate_and_schedule_monthly_blogs.py --generate-markdown-only
-  python3 scripts/blog/generate_and_schedule_monthly_blogs.py --sync-wix [--dry-run]
+  python3 scripts/blog/generate_and_schedule_monthly_blogs.py --sync-wix          # simulation
+  SHAMROCK_BLOG_LIVE=I_UNDERSTAND_THIS_WRITES_TO_WIX \
+    python3 scripts/blog/generate_and_schedule_monthly_blogs.py --sync-wix --live # creates drafts
 """
 from __future__ import annotations
 
@@ -51,6 +55,25 @@ CALENDAR_MD = CALENDAR_DIR / "PUBLISH_CALENDAR.md"
 
 ANNUAL_DIR = ROOT / "docs" / "blog-posts-ready-to-publish" / "annual-editorial-calendar-2026-2027"
 ANNUAL_JSON = ANNUAL_DIR / "annual-calendar.json"
+
+LIVE_CONFIRM_ENV = "SHAMROCK_BLOG_LIVE"
+LIVE_CONFIRM_VALUE = "I_UNDERSTAND_THIS_WRITES_TO_WIX"
+
+
+def wix_live_allowed(live_flag: bool, dry_run: bool = False) -> tuple[bool, str]:
+    """Wix writes need BOTH the --live flag and the env confirmation, and no --dry-run."""
+    if dry_run:
+        return False, "--dry-run was passed"
+    if not live_flag:
+        return False, "--live was not passed"
+    if os.environ.get(LIVE_CONFIRM_ENV) != LIVE_CONFIRM_VALUE:
+        return False, f"{LIVE_CONFIRM_ENV}={LIVE_CONFIRM_VALUE} is not set"
+    return True, ""
+
+
+def _simulation_notice(action: str, why_not: str) -> None:
+    print(f"\n◇ {action} running as a SIMULATION: no Wix calls ({why_not}).")
+    print(f"   To write drafts for real: {action} --live with {LIVE_CONFIRM_ENV}={LIVE_CONFIRM_VALUE}")
 
 
 def get_calendar_status() -> dict:
@@ -130,8 +153,8 @@ def generate_local_markdown(start_date: date) -> list[dict]:
     return articles
 
 
-def sync_to_wix(articles: list[dict], dry_run: bool = False) -> list[dict]:
-    """Upload drafts to Wix Blog API and publish Day 1."""
+def sync_to_wix(articles: list[dict], dry_run: bool = True) -> list[dict]:
+    """Upload articles to Wix Blog API as DRAFTS. Never publishes (not even Day 1)."""
     if dry_run:
         print("\n[DRY RUN] Simulating Wix API sync for 30 articles...")
         simulated = []
@@ -145,7 +168,7 @@ def sync_to_wix(articles: list[dict], dry_run: bool = False) -> list[dict]:
                 "hero_image": MEDIA[a["image_key"]]["filename"],
                 "seo_title": a["seo_title"],
                 "draft_id": "simulated_draft_id",
-                "status": "PUBLISHED_LIVE" if a["day_idx"] == 0 else "DRAFT_SCHEDULED"
+                "status": "DRAFT_SCHEDULED"
             })
         print("✓ Dry run complete. 30 articles validated.")
         return simulated
@@ -156,7 +179,6 @@ def sync_to_wix(articles: list[dict], dry_run: bool = False) -> list[dict]:
     print("\n--- Synchronizing 30 Articles to Wix Blog API ---")
     for art in articles:
         day_offset = art["day_idx"]
-        is_day_one = (day_offset == 0)
 
         hero_meta = MEDIA[art["image_key"]]
         hero_img = {
@@ -201,18 +223,14 @@ def sync_to_wix(articles: list[dict], dry_run: bool = False) -> list[dict]:
         try:
             resp = http_json(
                 "https://www.wixapis.com/blog/v3/draft-posts",
-                {"draftPost": draft_payload, "publish": is_day_one, "fieldsets": ["URL"]},
+                {"draftPost": draft_payload, "publish": False, "fieldsets": ["URL"]},
                 auth=token
             )
             draft_post = resp.get("draftPost") or resp
             draft_id = draft_post.get("id")
             entry["draft_id"] = draft_id
-            if is_day_one:
-                entry["status"] = "PUBLISHED_LIVE"
-                print(f"[Day {entry['day']:02d} | {art['date']}] ✅ PUBLISHED LIVE: {art['title'][:55]}")
-            else:
-                entry["status"] = "DRAFT_SCHEDULED"
-                print(f"[Day {entry['day']:02d} | {art['date']}] 📅 DRAFT SCHEDULED: {art['title'][:55]}")
+            entry["status"] = "DRAFT_SCHEDULED"
+            print(f"[Day {entry['day']:02d} | {art['date']}] 📅 DRAFT SCHEDULED: {art['title'][:55]}")
         except Exception as e:
             entry["status"] = "ERROR"
             entry["error"] = str(e)[:300]
@@ -232,12 +250,13 @@ def sync_to_wix(articles: list[dict], dry_run: bool = False) -> list[dict]:
 def main():
     parser = argparse.ArgumentParser(description="Shamrock Bail Bonds — Monthly Editorial Calendar Master Runner")
     parser.add_argument("--status", action="store_true", help="Print current status of the 30-day editorial calendar")
-    parser.add_argument("--publish-due", action="store_true", help="Publish any drafts due on or before today")
-    parser.add_argument("--dry-run", action="store_true", help="Preview operations without making API changes")
+    parser.add_argument("--publish-due", action="store_true", help="PREVIEW drafts due on or before today (never publishes; the daily-blog-publisher workflow publishes)")
+    parser.add_argument("--dry-run", action="store_true", help="Force simulation (already the default without --live)")
+    parser.add_argument("--live", action="store_true", help=f"Allow Wix draft writes for --sync-wix/--annual-sync. Also requires {LIVE_CONFIRM_ENV}={LIVE_CONFIRM_VALUE}.")
     parser.add_argument("--generate-markdown-only", action="store_true", help="Generate/regenerate local Markdown articles only")
-    parser.add_argument("--sync-wix", action="store_true", help="Generate articles and sync Month 1 to Wix Blog (create drafts + publish Day 1)")
+    parser.add_argument("--sync-wix", action="store_true", help="Generate articles and sync Month 1 to Wix Blog as drafts (simulation unless --live)")
     parser.add_argument("--start-date", type=str, default="2026-10-07", help="Start date YYYY-MM-DD (defaults to 2026-10-07)")
-    parser.add_argument("--annual-sync", action="store_true", help="Sync 1-Year Annual Calendar drafts (Nov 2026 - Oct 2027) to Wix")
+    parser.add_argument("--annual-sync", action="store_true", help="Sync 1-Year Annual Calendar drafts (Nov 2026 - Oct 2027) to Wix (simulation unless --live)")
     parser.add_argument("--annual-markdown", action="store_true", help="Generate all 130 1-Year Annual Calendar markdown articles")
     args = parser.parse_args()
 
@@ -247,11 +266,10 @@ def main():
 
     if args.publish_due:
         # Run publish_due_posts routine across all calendars
-        print("\n☘️ Running Due Posts Publisher across all editorial calendars...")
-        if args.dry_run:
-            sys.argv = ["publish_due_posts.py", "--dry-run"]
-        else:
-            sys.argv = ["publish_due_posts.py"]
+        # This runner never publishes. It only previews what the gated publisher would do.
+        print("\n☘️ Previewing due posts (dry run; this script never publishes).")
+        print("   Publishing happens only in the daily-blog-publisher workflow, behind the quality gate.")
+        sys.argv = ["publish_due_posts.py", "--dry-run"]
         publish_due_posts.main()
         return
 
@@ -262,8 +280,12 @@ def main():
 
     if args.annual_sync:
         import generate_annual_calendar
-        articles = generate_annual_calendar.generate_full_annual_curriculum(dry_run=args.dry_run)
-        generate_annual_calendar.sync_annual_calendar_to_wix(articles, dry_run=args.dry_run)
+        live, why_not = wix_live_allowed(args.live, args.dry_run)
+        articles = generate_annual_calendar.generate_full_annual_curriculum(dry_run=not live)
+        if not live:
+            _simulation_notice("--annual-sync", why_not)
+            return
+        generate_annual_calendar.sync_annual_calendar_to_wix(articles, dry_run=False)
         return
 
     start_d = date.fromisoformat(args.start_date)
@@ -273,8 +295,13 @@ def main():
         return
 
     if args.sync_wix:
+        live, why_not = wix_live_allowed(args.live, args.dry_run)
         articles = generate_local_markdown(start_d)
-        sync_to_wix(articles, dry_run=args.dry_run)
+        if not live:
+            _simulation_notice("--sync-wix", why_not)
+            sync_to_wix(articles, dry_run=True)
+            return
+        sync_to_wix(articles, dry_run=False)
         return
 
     # Default action: show status and help hint
