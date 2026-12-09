@@ -6,6 +6,27 @@ Format: **[Date] — [Version] — [Category] — [Change]**
 
 ---
 
+### 2026-12-09 — v2.8.43 — Blog auto-publisher: fail-closed pre-publish quality gate
+
+**Blog publisher (`scripts/blog/publish_due_posts.py`, `scripts/blog/quality_gate.py`, `scripts/blog/quality_gate_config.json`):**
+- Every due draft is re-read from Wix (GET only) and checked before it publishes. A FAIL keeps the post a draft and leaves the calendar row `DRAFT_SCHEDULED` with a `quality_gate` record of the reasons. A per-post JSON report goes to `docs/blog-posts-ready-to-publish/quality-gate-reports/`, and a table goes to the job summary. The run exits non-zero, but other passing posts still publish. If the gate can't read Wix, nothing publishes.
+- The checks:
+  - Similarity against all published posts and every scheduled draft. Shared template blocks are stripped, then the gate scores 5-gram Jaccard, containment, pure-Python TF-IDF cosine, and shared facts such as jail names, addresses and ZIPs.
+  - Duplicate titles, slugs (including the `-1` case), SEO titles and meta descriptions. Hero-image reuse.
+  - Humanized-voice heuristics.
+  - Shamrock compliance rules: phones, premium wording, Rule 3.130, no speed or marketing claims, no surety names, the $100 transfer fee, waiver and hours wording, and legal-review holds.
+  - Required fields, placeholders, raw Markdown, manifest membership, and optional link checks.
+- At most one calendar post goes live per America/New_York day (`max_auto_publishes_per_day`, counted from Wix `firstPublishedDate`). Extra passing posts are deferred to the next run.
+- New flags:
+  - `--gate-only`: read-only report.
+  - `--gate-override-id`: manual, local. It can't override compliance failures.
+  - `--check-links`.
+- Calibration (12/9) is in `docs/blog-posts-ready-to-publish/QUALITY_GATE.md`. With today's drafts the gate would hold all 44 county guides on compliance: "Statutory 10% rates" in the SEO meta and the 15% federal/immigration line. 13 of those also repeat a county guide that is already live. It would also hold the two Orient Road facility guides (same jail), and all 54 topic drafts, which are one 245-word body with the title swapped. 16 facility guides pass with warnings.
+
+**Workflows (minimal):**
+- `daily-blog-publisher.yml`: the "Commit and push calendar updates" step now runs `if: !cancelled() && dry_run != 'true'`. A held post makes the publish step exit 1, so without this change the held reasons, and the calendar row of any post that did publish, would not be committed.
+- `ci.yml`: runs `python3 scripts/test_blog_quality_gate.py`. The tests use fixtures (clean, near-duplicate, AI-tell-heavy, compliance violation) and make no network calls.
+
 ### 2026-12-07 — v2.8.41 — Blog county-guide template: Rule 3.130, premium wording, no dispatch phone in the jail row
 
 **Blog generator and ready-to-publish drafts (`scripts/blog/generate_annual_calendar.py`, `docs/blog-posts-ready-to-publish/annual-editorial-calendar-2026-2027/*.md`):**
