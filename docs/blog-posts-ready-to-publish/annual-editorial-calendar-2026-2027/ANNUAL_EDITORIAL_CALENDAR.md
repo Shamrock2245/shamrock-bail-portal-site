@@ -37,12 +37,12 @@
 | 030 | 2027-01-19 | Orient Road Jail Intake: Inmate Booking, Jail | County Spotlight | 📅 SCHEDULED | `eb5ed1d0-088f-497b-84c2-e0d748e1486b` | sarasota-county-jail-bai |
 | 031 | 2027-01-22 | Pinellas Criminal Justice Center: Inmate Book | County Spotlight | 📅 SCHEDULED | `a92583f0-7e42-4932-bc4d-7526c6cd7802` | charlotte-county-courtho |
 | 032 | 2027-01-24 | Land O' Lakes Detention Center: Inmate Bookin | County Spotlight | 📅 SCHEDULED | `871f1912-8ae2-410f-b03a-5b7677089b82` | sarasota-county-jail-bai |
-| 033 | 2027-01-26 | Bail Bonds in Hernando County: Complete 2027  | County Spotlight | 📅 SCHEDULED | `2712e177-c13a-4fe5-8fb2-7e8eda660824` | charlotte-county-courtho |
-| 034 | 2027-01-29 | Bail Bonds in Citrus County: Complete 2027 Ja | County Spotlight | 📅 SCHEDULED | `5ea26d2b-1528-49e3-9489-68a999ffd31c` | sarasota-county-jail-bai |
+| 033 | 2027-01-26 | Hernando County Arrest? A Family Checklist fo | County Spotlight | 📅 SCHEDULED | `2712e177-c13a-4fe5-8fb2-7e8eda660824` | charlotte-county-courtho |
+| 034 | 2027-01-29 | Citrus County Bail: What Families Should Know | County Spotlight | 📅 SCHEDULED | `5ea26d2b-1528-49e3-9489-68a999ffd31c` | sarasota-county-jail-bai |
 | 035 | 2027-01-31 | Domestic Violence Mandatory 24-Hour Hold in F | Florida Legal Updates | 📅 SCHEDULED | `745b2d41-652a-4264-9a87-1c0b5b52b42d` | florida-bail-bond-laws-g |
 | 036 | 2027-02-02 | Gun Charges and Bail in Florida: Understandin | Florida Legal Updates | 📅 SCHEDULED | `97d3ffcd-84fe-4fe9-899f-20f98db445b9` | missed-court-date-bail-f |
 | 037 | 2027-02-05 | What to Do When Bail is Set at 'No Bond' in F | How Bail Bonds Work | 📅 SCHEDULED | `d96a9995-7543-4217-9fa5-f99599b1e54f` | bail-bond-myths-facts-fl |
-| 038 | 2027-02-07 | Smartphone ID Scanning for Instant Bail: How  | Bail Bond Tips | 📅 SCHEDULED | `d8dd165e-27a5-42ec-9be1-9adbe90e790c` | after-posting-bail-flori |
+| 038 | 2027-02-07 | Signing for Bail From Your Phone: How Digital | Bail Bond Tips | 📅 SCHEDULED | `d8dd165e-27a5-42ec-9be1-9adbe90e790c` | after-posting-bail-flori |
 | 039 | 2027-02-12 | Bail Bonds in Duval County: Complete 2027 Jai | County Spotlight | 📅 SCHEDULED | `15d4da72-d922-4583-b66f-52467ea91534` | sarasota-county-jail-bai |
 | 040 | 2027-02-14 | Bail Bonds in St. Johns County: Complete 2027 | County Spotlight | 📅 SCHEDULED | `ad4aa2d6-818f-4abf-9a3e-324d4e36b463` | charlotte-county-courtho |
 | 041 | 2027-02-16 | Bail Bonds in Volusia County: Complete 2027 J | County Spotlight | 📅 SCHEDULED | `afcfc0d3-58fb-4438-85d2-6952387f6c41` | sarasota-county-jail-bai |

@@ -1,52 +1,52 @@
-# Bail Bonds in Hernando County: Complete 2027 Jail & Release Guide
+# Hernando County Arrest? A Family Checklist for the Brooksville Jail
 
-## Executive Summary: How Bail Bonds Work in Hernando County, Florida
+Arrests in Hernando County, whether in Spring Hill, Brooksville, Weeki Wachee or along US-19, all lead to the same place: the Hernando County Detention Center. If you just got the call, take a breath. This checklist walks you through the next few hours in order.
 
-If your loved one has been booked into the **Hernando County Detention Center**, the family has to navigate the booking and bond intake procedures of Florida's **5th Judicial Circuit**. Under Florida law, defendants are entitled to a bond determination either through a standardized local bail schedule or at a mandatory First Appearance hearing within 24 hours of arrest (Fla. R. Crim. P. 3.130).
+## Checklist Item 1: Confirm the Booking
 
-**Shamrock Bail Bonds** provides 24/7 licensed bail bond underwriting across Hernando County, including Brooksville. With our smartphone digital intake system, family members and indemnitors can complete paperwork and secure jail release without driving to an office.
+The Hernando County Sheriff's Office runs the jail and posts an online inmate search on its website. You can search by first name, last name and booking date range. Write down:
 
----
+- the booking number,
+- every charge listed, and
+- the bond amount next to each charge.
 
-## 1. Key Detention Facility in Hernando County
+If the person is not listed yet, wait an hour and try again. Booking includes fingerprints, photos and a medical screen, so the record is not instant.
 
-| Facility Name | Primary Location | Operational Status |
-|---|---|---|
-| **Hernando County Detention Center** | Serving Brooksville, FL | Open 24/7 / 365 Days |
+The jail itself is at 16425 Spring Hill Drive, Brooksville, FL 34604. Its listed phone number is (352) 544-2334.
 
----
+## Checklist Item 2: Read the Bond Line
 
-## 2. Florida Statutory Bail Rates (Fla. Stat. § 648.33)
+Some charges show a dollar amount from the county bond schedule. Those can usually be posted right away. Others show no bond yet. Those wait for First Appearance, a short hearing in front of a judge. Florida Rule of Criminal Procedure 3.130 requires it within 24 hours of arrest. Hernando County is part of Florida's Fifth Judicial Circuit, which also covers Citrus, Lake, Marion and Sumter counties.
 
-In Hernando County and across Florida, bail bond premiums are strictly regulated by the Florida Department of Financial Services (FLDFS). Bail bond agencies cannot discount or mark up these statutory rates:
+## Checklist Item 3: Count the Cost
 
-*   **State bonds:** 10% of the bond amount or $100 per charge, whichever is higher.
-*   **Federal or Immigration Bonds:** 15% statutory premium.
+For state charges, Florida law sets the premium at **10% of the bond amount or $100 per charge, whichever is higher**. Here is how that works with two common examples:
 
----
+- A single charge with a $500 bond costs $100, because 10% would only be $50.
+- Two charges at $2,500 each come to $5,000 in bonds, so the premium is $500.
 
-## 3. Step-by-Step Release Protocol for Hernando County
+Larger bonds may also need collateral. We will tell you up front if yours does.
 
-1.  **Locate the Inmate:** Verify booking number, charges, and bond amounts. Shamrock Bail Bonds verifies inmate status.
-2.  **Verify Bond Eligibility:** If the charges carry a standard bond schedule, bail can be posted. For domestic violence, felony holds, or Nebbia conditions, the defendant must attend a First Appearance hearing.
-3.  **Complete Digital Intake:** The indemnitor (cosigner) signs documentation online on any smartphone or tablet.
-4.  **Posting and Discharge:** A licensed bondsman posts the surety appearance bond directly with the jail clerk, triggering the release process.
+## Checklist Item 4: Pick the Cosigner
 
----
+The cosigner signs the bond paperwork and promises the defendant will come to court. Choose someone who:
 
-## 4. Frequently Asked Questions in Hernando County
+- has a steady phone number and address,
+- can show a photo ID, and
+- is willing to help with court reminders.
 
-### How long does release take at Hernando County Detention Center?
-Typically between **3 and 7 hours** after the surety bond is posted, depending on jail shift changes and processing volume.
+You can sign with us from your phone, so the cosigner does not have to drive to Brooksville.
 
-### Can I post bail if I live outside Hernando County?
-Yes. Shamrock Bail Bonds offers 100% remote digital paperwork via secure DocuSeal and smartphone ID verification.
+## Checklist Item 5: Plan the Ride
 
----
+Once the bond is posted, the jail handles the release paperwork. Spring Hill Drive is outside downtown Brooksville, so line up a ride ahead of time. Bring a phone charger and a jacket. Ask the jail where people are released so you wait in the right spot.
 
-> [!IMPORTANT]
-> **24/7 Emergency Dispatch**: Phones answered 24/7. Call Shamrock Bail Bonds at **(239) 332-2245** or start your paperwork online at `shamrockbailbonds.biz`.
+## Checklist Item 6: Mark the Court Date
 
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+Criminal cases in Hernando County are heard at the courthouse in downtown Brooksville. The first court date will be on the release paperwork. Put it in your phone with a reminder two days before. The Hernando County Clerk of Court's website lists case information if the date ever changes.
 
+## Keep This Number Handy
+
+Shamrock Bail Bonds helps families in Hernando County and across Florida. Call **(239) 332-2245** any time, day or night.
+
+*This article is general information about Florida bail, not legal advice. For advice about a specific case, talk to a licensed Florida criminal defense attorney.*
