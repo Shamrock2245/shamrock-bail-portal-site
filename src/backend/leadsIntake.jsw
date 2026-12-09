@@ -157,3 +157,68 @@ export async function submitWizardToLeads(payload, formType, meta) {
     console.warn('[leadsIntake] CRM intake failed:', lastError);
     return { success: false, error: 'We could not submit your application. Please try again or call (239) 332-2245.' };
 }
+
+/**
+ * Forward a website contact form inquiry to the CRM (/api/webhooks/wix-intake)
+ * so it enters MongoDB intake_queue and triggers Sheets + Slack + Staff SMS alerts.
+ * Non-fatal — never blocks the Contact page if CRM is briefly unreachable.
+ */
+export async function submitContactToLeads(contactData) {
+    if (!contactData || typeof contactData !== 'object') {
+        return { success: false, error: 'Empty contact payload.' };
+    }
+    let secret = '';
+    try {
+        secret = await getSecureSecret(SECRET_NAME);
+    } catch (e) {
+        secret = '';
+    }
+    if (!secret) {
+        console.warn('[leadsIntake] LEADS_WEBHOOK_SECRET not set for contact forward');
+        return { success: false, error: 'missing_secret' };
+    }
+
+    const attr = sanitizeAttribution(contactData.attribution || contactData);
+    const body = {
+        source: 'wix_contact',
+        source_detail: 'wix_contact_form',
+        form_type: 'contact_inquiry',
+        indemnitorName: String(contactData.name || '').trim(),
+        phone: String(contactData.phone || '').trim(),
+        email: String(contactData.email || '').trim(),
+        relationship: String(contactData.relationship || '').trim(),
+        defendantName: String(contactData.defendantName || '').trim(),
+        defendantDOB: String(contactData.defendantDob || '').trim(),
+        facility: String(contactData.jail || '').trim(),
+        county: String(contactData.county || contactData.landing_county || '').trim(),
+        bookingNumber: String(contactData.bookingNumber || '').trim(),
+        charges: String(contactData.charges || '').trim(),
+        notes: String(contactData.notes || '').trim(),
+        consentGiven: !!contactData.consent
+    };
+    if (Object.keys(attr).length > 0) {
+        body.attribution = attr;
+        for (let i = 0; i < TOP_LEVEL_UTM_KEYS.length; i++) {
+            const k = TOP_LEVEL_UTM_KEYS[i];
+            if (attr[k] && !body[k]) body[k] = attr[k];
+        }
+    }
+
+    try {
+        const res = await withTimeout(fetch(`${LEADS_BASE}${INTAKE_PATH}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Wix-Webhook-Secret': secret },
+            body: JSON.stringify(body)
+        }), 10000);
+        const text = await res.text();
+        let data = {};
+        try { data = JSON.parse(text); } catch (e) { data = {}; }
+        if (res.ok && data && data.success === true) {
+            return { success: true, intakeId: data.intake_id || '' };
+        }
+        return { success: false, error: (data && data.error) || `HTTP ${res.status}` };
+    } catch (err) {
+        console.warn('[leadsIntake] Contact CRM forward failed (non-fatal):', (err && err.message) || String(err));
+        return { success: false, error: (err && err.message) || String(err) };
+    }
+}

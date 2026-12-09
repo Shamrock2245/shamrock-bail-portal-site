@@ -6,6 +6,7 @@
  */
 
 import { sendAdminNotification, NOTIFICATION_TYPES } from 'backend/notificationService';
+import { submitContactToLeads } from 'backend/leadsIntake';
 import wixData from 'wix-data';
 
 /**
@@ -104,18 +105,26 @@ export async function submitContactForm(formData) {
             // We proceed to notifications anyway
         }
 
-        // 4. Send Notification (Slack + Email via GAS)
-        const result = await sendAdminNotification(
-            NOTIFICATION_TYPES.NEW_CONTACT_INQUIRY,
-            notificationData
-        );
+        // 4. Forward to CRM intake_queue (triggers Sheets + Slack + Staff SMS to 9365/7008/0178)
+        //    and send legacy GAS admin notification in parallel.
+        const [crmResult, result] = await Promise.all([
+            submitContactToLeads({
+                ...notificationData,
+                consent: !!consent,
+                attribution: cleanAttr || undefined
+            }).catch((err) => ({ success: false, error: (err && err.message) || 'crm_error' })),
+            sendAdminNotification(
+                NOTIFICATION_TYPES.NEW_CONTACT_INQUIRY,
+                notificationData
+            ).catch((err) => ({ success: false, error: (err && err.message) || 'gas_error' }))
+        ]);
 
-        if (!result.success) {
-            console.error("Failed to send contact notification:", result.error);
+        if (!result.success && !crmResult.success) {
+            console.error("Failed to send contact notification:", result.error, crmResult.error);
             return { success: true, meta: "notification_failed_but_queued" };
         }
 
-        return { success: true };
+        return { success: true, intakeId: (crmResult && crmResult.intakeId) || '' };
 
     } catch (error) {
         console.error("submitContactForm Error:", error);

@@ -113,11 +113,10 @@ function shannonLeadsHeaders_() {
 }
 
 // Staff phones that must get a BlueBubbles text when Shannon needs a human.
-// 0178 is also the BB from-line; include it so the office iMessage thread sees the alert.
+// Owner-configured default recipients: 9365, 7008, and 0178 (also the office iMessage line).
 var SHANNON_STAFF_DESK_PHONES = [
   '+12397849365',
   '+12393197008',
-  '+12399550301',
   '+12399550178'
 ];
 
