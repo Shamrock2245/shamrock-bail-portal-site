@@ -10,6 +10,14 @@ Usage:
   python3 scripts/blog/publish_due_posts.py --dry-run        # Preview due drafts without publishing
   python3 scripts/blog/publish_due_posts.py --date 2026-10-08 # Target specific date
   python3 scripts/blog/publish_due_posts.py --status         # Print current calendar status
+  python3 scripts/blog/publish_due_posts.py --gate-only      # Read-only: run the quality gate on due drafts, publish nothing
+
+Every due draft must pass the pre-publish quality gate (scripts/blog/quality_gate.py,
+thresholds in quality_gate_config.json) before it is published. The gate fails
+closed: a held draft stays DRAFT_SCHEDULED, its reasons are written to the
+calendar row and to docs/blog-posts-ready-to-publish/quality-gate-reports/, and
+the run exits non-zero after any passing posts are published. At most
+publishing.max_auto_publishes_per_day calendar posts go live per America/New_York day.
 """
 from __future__ import annotations
 
@@ -29,6 +37,7 @@ SCRIPTS_DIR = ROOT / "scripts" / "blog"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 from publish_ready_posts import load_token, http_json, SITE_ID
+import quality_gate as qg
 
 SITE_HOST = "www.shamrockbailbonds.biz"
 SITE_ORIGIN = f"https://{SITE_HOST}"
@@ -48,6 +57,106 @@ CALENDARS = [
         "md": ROOT / "docs" / "blog-posts-ready-to-publish" / "annual-editorial-calendar-2026-2027" / "ANNUAL_EDITORIAL_CALENDAR.md",
     }
 ]
+
+
+GATE_REPORT_DIR = ROOT / "docs" / "blog-posts-ready-to-publish" / "quality-gate-reports"
+
+
+def _eastern_date(iso_ts: str | None) -> date | None:
+    if not iso_ts:
+        return None
+    try:
+        from zoneinfo import ZoneInfo
+        ts = datetime.fromisoformat(str(iso_ts).replace("Z", "+00:00"))
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=timezone.utc)
+        return ts.astimezone(ZoneInfo("America/New_York")).date()
+    except Exception:
+        return None
+
+
+def calendar_posts_published_on(corpus: "qg.Corpus", manifest_ids: set[str], day: date) -> int:
+    """Calendar posts Wix reports as first published on `day` (America/New_York)."""
+    n = 0
+    for p in corpus.posts.values():
+        if p.get("source") != "published" or p.get("id") not in manifest_ids:
+            continue
+        if _eastern_date(p.get("firstPublishedDate")) == day:
+            n += 1
+    return n
+
+
+def write_gate_report(report: dict, report_dir: Path = GATE_REPORT_DIR) -> Path:
+    report_dir.mkdir(parents=True, exist_ok=True)
+    path = report_dir / f"{report['post_id']}.json"
+    path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path
+
+
+def _display_path(path: Path) -> str:
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
+def record_gate_result(post: dict, report: dict, report_path: Path | None) -> None:
+    """Keep a short, human-readable gate record on the calendar row."""
+    reasons = report["failures"] if report["decision"] == qg.FAIL else report["warnings"]
+    post["quality_gate"] = {
+        "decision": report["decision"],
+        "checked_at": report.get("checked_at"),
+        "reasons": list(dict.fromkeys(f"{i['check']}: {i['message']}" for i in reasons))[:12],
+        "report": _display_path(report_path) if report_path else None,
+    }
+
+
+def gate_due_posts(due_posts: list[dict], corpus: "qg.Corpus", drafts: dict, cfg: dict,
+                   manifest_ids: set[str], today: date, link_checker=None,
+                   report_dir: Path | None = GATE_REPORT_DIR, override_id: str | None = None) -> dict:
+    """Decide what happens to each due post. Pure apart from writing report files.
+
+    Returns {"publish": [...], "held": [...], "deferred": [...], "already_live": [...], "reports": [...]}.
+    """
+    out = {"publish": [], "held": [], "deferred": [], "already_live": [], "reports": []}
+    cap = int(cfg["publishing"].get("max_auto_publishes_per_day", 1))
+    used = calendar_posts_published_on(corpus, manifest_ids, today)
+    for post in sorted(due_posts, key=lambda p: (p.get("date") or "", p.get("draft_id") or "")):
+        did = post["draft_id"]
+        live = corpus.posts.get(did)
+        if live and live.get("source") == "published":
+            out["already_live"].append(post)
+            continue
+        draft = drafts.get(did)
+        if not draft:
+            report = {
+                "post_id": did, "title": post.get("title"), "target_date": post.get("date"), "decision": qg.FAIL,
+                "checked_at": datetime.now(timezone.utc).isoformat(),
+                "failures": [{"check": "structure.draft_unreadable", "severity": "fail",
+                              "message": "draft could not be read from Wix, so it cannot be checked"}],
+                "warnings": [], "scores": {},
+            }
+        else:
+            draft.setdefault("target_date", post.get("date"))
+            report = qg.evaluate(draft, corpus, cfg, manifest_item=post, link_checker=link_checker)
+        if report["decision"] == qg.FAIL and override_id == did:
+            blocking = [i for i in report["failures"] if i["check"].startswith("compliance.")
+                        or i["check"] == "structure.draft_unreadable"]
+            if not blocking:
+                report["override"] = "manual --gate-override-id (non-compliance failures only)"
+                report["decision"] = qg.WARN
+                report["warnings"] = report["failures"] + report["warnings"]
+                report["failures"] = []
+        path = write_gate_report(report, report_dir) if report_dir else None
+        record_gate_result(post, report, path)
+        out["reports"].append(report)
+        if report["decision"] == qg.FAIL:
+            out["held"].append(post)
+        elif used + len(out["publish"]) >= cap:
+            out["deferred"].append(post)
+        else:
+            out["publish"].append(post)
+    return out
 
 
 def get_eastern_today() -> date:
@@ -345,6 +454,12 @@ def main():
     parser.add_argument("--date", type=str, help="Target date YYYY-MM-DD (defaults to today in America/New_York)")
     parser.add_argument("--status", action="store_true", help="Print calendar status summary and exit")
     parser.add_argument("--force-id", type=str, help="Publish specific draft ID regardless of date")
+    parser.add_argument("--gate-only", action="store_true",
+                        help="Read-only: run the quality gate on due drafts and report; publish nothing, write no manifests")
+    parser.add_argument("--gate-override-id", type=str,
+                        help="Manual, local use: publish this draft even if similarity/voice/structure checks fail "
+                             "(compliance failures can never be overridden)")
+    parser.add_argument("--check-links", action="store_true", help="HEAD-check links in each draft (network)")
     args = parser.parse_args()
 
     calendars = load_all_calendars()
@@ -415,13 +530,44 @@ def main():
         print("\n[DRY RUN] No API requests sent. Use without --dry-run to publish.")
         return
 
-    # Authenticate and publish
+    # Authenticate (read access is needed for the quality gate even in --gate-only)
     print("\nAuthenticating with Wix Blog API...")
     token = load_token()
+
+    # ── Pre-publish quality gate (fails closed) ─────────────────────────────
+    gate_cfg = qg.load_config()
+    all_items = [it for cal in calendars for it in cal["items"]]
+    manifest_ids = {it.get("draft_id") for it in all_items if it.get("draft_id")}
+    scheduled_rows = [it for it in all_items if it.get("status") == "DRAFT_SCHEDULED"]
+    print("Loading published posts and scheduled drafts for the quality gate (read-only)...")
+    try:
+        corpus, drafts = qg.build_corpus_from_wix(
+            qg.WixReader(token, http_json), scheduled_rows + due_posts, gate_cfg)
+    except Exception as exc:
+        msg = f"Quality gate could not load the comparison corpus: {str(exc)[:300]}"
+        print(f"❌ {msg}\nNothing was published (the gate fails closed).")
+        qg.write_step_summary(f"## Blog quality gate\n\n⛔ {msg}\n\nNothing was published.\n")
+        sys.exit(1)
+    checker = qg.LinkChecker(timeout=gate_cfg["structure"]["link_timeout_seconds"]) if args.check_links else None
+    gate = gate_due_posts(
+        due_posts, corpus, drafts, gate_cfg, manifest_ids, today,
+        link_checker=checker, report_dir=None if args.gate_only else GATE_REPORT_DIR,
+        override_id=args.gate_override_id,
+    )
+    summary = qg.summary_markdown(gate["reports"], heading=f"Blog quality gate — {today.isoformat()}")
+    if gate["deferred"]:
+        summary += "\n**Deferred by the daily cap** (will be retried next run): " + ", ".join(
+            f"{p.get('date')} {p.get('title')}" for p in gate["deferred"]) + "\n"
+    qg.write_step_summary(summary)
+    print("\n" + summary)
+    if args.gate_only:
+        print("[GATE ONLY] Nothing was published and no files were written.")
+        sys.exit(1 if gate["held"] else 0)
+
     published_count = 0
     published_post_urls: list[str] = []
     errors = []
-    modified_calendars = set()
+    modified_calendars = set(p.get("_cal_name") for p in gate["held"] + gate["deferred"] + gate["publish"])
 
     def accept(post: dict, post_id: str, detail: str, publish_res: dict | None = None) -> None:
         nonlocal published_count
@@ -469,7 +615,20 @@ def main():
         )
         return True
 
-    for post in due_posts:
+    for post in gate["already_live"]:
+        accept(post, post["draft_id"],
+               f"  ✅ ALREADY LIVE: Wix lists {post['draft_id']} as published. Marked PUBLISHED_LIVE.")
+
+    for post in gate["held"]:
+        reasons = (post.get("quality_gate") or {}).get("reasons") or []
+        print(f"\n⛔ HELD by quality gate: '{post['title']}' (draft: {post['draft_id']}) stays a draft.")
+        for r in reasons:
+            print(f"     - {r}")
+
+    for post in gate["deferred"]:
+        print(f"\n⏸️ DEFERRED (daily cap {gate_cfg['publishing']['max_auto_publishes_per_day']}): '{post['title']}'")
+
+    for post in gate["publish"]:
         draft_id = post["draft_id"]
         title = post["title"]
         num = post.get("day") or post.get("number") or 0
@@ -533,11 +692,15 @@ def main():
             print(f"IndexNow ping skipped/failed (non-fatal): {idx_res}")
 
     print(f"\nSuccessfully published: {published_count}/{len(due_posts)}")
+    if gate["held"]:
+        print(f"Quality gate held {len(gate['held'])} post(s); see the job summary and {_display_path(GATE_REPORT_DIR)}/.")
 
     if errors:
         print(f"Encountered {len(errors)} error(s):")
         for draft_id, err in errors:
             print(f"  • {draft_id}: {err}")
+        sys.exit(1)
+    if gate["held"]:
         sys.exit(1)
 
 
