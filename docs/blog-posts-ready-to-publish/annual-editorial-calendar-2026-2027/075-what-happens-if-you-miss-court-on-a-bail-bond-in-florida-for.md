@@ -1,29 +1,51 @@
 # What Happens if You Miss Court on a Bail Bond in Florida? Forfeiture & Surrender
 
-## Executive Overview: What Happens if You Miss Court on a Bail Bond in Florida? Forfeiture & Surrender
+Life gets in the way. A car breaks down, a notice goes to an old address, or someone simply mixes up the date. Missing court while out on bail is serious, but it is often fixable if you act right away. Here is what happens in Florida, step by step.
 
-Under Florida criminal procedure and the governing statutes (Florida Statutes Chapters 648 and 903), navigating bail release requires precise understanding of legal rules, court schedules, and surety obligations.
+## What the Court Does
 
----
+When a defendant on bond does not show up, the judge usually does two things:
 
-## Key Legal Framework
+1. **Issues a warrant** for the defendant's arrest, often called a capias or bench warrant.
+2. **Orders the bond forfeited.** This means the court is starting the process of collecting the full bond amount from the surety.
 
-1.  **Statutory Authority:** Governed by **Fla. Stat. Chapters 903 & 648** and local judicial administrative orders.
-2.  **Pretrial Rights:** The Florida Constitution guarantees a presumption of pretrial release on reasonable conditions for non-capital offenses.
-3.  **Bondsman Requirements:** All surety bonds must be executed by an active, licensed Florida bail bond agent.
-4.  **Indemnitor Duties:** Cosigners guarantee the defendant's appearance at all scheduled court proceedings.
+## The Forfeiture Process
 
----
+Section 903.26, Florida Statutes, lays out the steps. After a forfeiture, the clerk sends notice to the surety and the bail agent. The surety then has 60 days to either pay the forfeiture or get it discharged. A forfeiture can be set aside during that time for reasons listed in the statute, such as the defendant being returned to custody.
 
-## Practical Action Steps for Families
+If the forfeiture is paid, section 903.28 allows the surety to ask the court for remission, a full or partial refund, if the defendant is later returned within the time the law allows.
 
-*   **Before First Appearance:** Contact a licensed bondsman before the hearing so paperwork can be prepared.
-*   **Gather Information:** Have the defendant's full legal name, date of birth, and booking facility ready.
-*   **Digital Convenience:** Use Shamrock's mobile intake portal to sign all documents securely from home or work.
+## What It Means for the Cosigner
 
----
-> [!TIP]
-> **Phones answered 24/7:** Shamrock Bail Bonds operates 24/7 across all 67 Florida counties. Call **(239) 332-2245** anytime.
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+The cosigner signed an agreement promising to cover the bond company's loss. If the forfeiture is not resolved, the cosigner may owe:
 
+- the full bond amount, and
+- costs of locating and returning the defendant, as the agreement allows.
+
+Any collateral pledged can be used to cover the loss.
+
+## How to Fix It
+
+**Call your bail agent right away.** We see missed dates often. The sooner we know, the more options there are.
+
+**Call your defense lawyer.** The lawyer may be able to file a motion to set aside the warrant and reschedule the hearing, especially with a good reason.
+
+**Be ready to go back to court or to jail.** In many cases, the defendant needs to appear before a judge or be booked on the warrant. We can help plan a surrender so it is orderly.
+
+## Surrender by the Surety
+
+If a defendant stops cooperating, the surety can surrender them to the sheriff under Chapter 903. That ends the bond. It is a last resort, and a phone call usually avoids it.
+
+## How to Avoid a Missed Date
+
+- Save every court date in your phone, with two reminders.
+- Keep your address current with the court clerk and the bond company.
+- Check the clerk's online case search before each hearing.
+
+The premium on a state bond is set by Florida law at **10% of the bond amount or $100 per charge, whichever is higher**, and it is earned once the bond is posted.
+
+## Call Us First
+
+If you missed court, call Shamrock Bail Bonds at **(239) 332-2245**, 24/7.
+
+*This article is general information about Florida law, not legal advice. Forfeiture deadlines matter, so talk to a licensed Florida criminal defense attorney right away.*

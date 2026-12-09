@@ -45,7 +45,12 @@ DEFAULT_CONFIG_PATH = HERE / "quality_gate_config.json"
 PASS, WARN, FAIL = "PASS", "WARN", "FAIL"
 
 _WORD_RE = re.compile(r"[a-z0-9]+(?:['’][a-z]+)?")
-_SENT_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[\"'“(]?[A-Z0-9])")
+# Split after . ! ? unless the period ends a common abbreviation ("St. Lucie", "Fla. Stat.", "U.S.").
+_SENT_SPLIT_RE = re.compile(
+    r"(?<=[.!?])(?<!\bSt\.)(?<!\bFt\.)(?<!\bMt\.)(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bMrs\.)"
+    r"(?<!\bFla\.)(?<!\bStat\.)(?<!\bU\.S\.)(?<!\bNo\.)(?<!\bvs\.)(?<!\bv\.)"
+    r"\s+(?=[\"'“(]?[A-Z0-9])"
+)
 _PHONE_RE = re.compile(r"\(?\b(\d{3})\)?[\s.\-–]*(\d{3})[\s.\-–]*(\d{4})\b")
 _DOLLAR_RE = re.compile(r"\$\s?(\d[\d,]*)")
 _FACT_RE = re.compile(r"\b(?:[A-Z][a-zA-Z'’]{2,}|\d{3,}[\d,]*)\b")
@@ -708,6 +713,8 @@ def check_compliance(post: dict, cfg: dict, f: Findings, is_new_post: bool = Tru
     allow_speed = [re.compile(p, re.I) for p in c["speed_allow_if_sentence"]]
     for pat in c["speed_patterns"]:
         for m in re.finditer(pat, text, re.I):
+            if "\n" in m.group(0):
+                continue  # spans two blocks (e.g. a phone number line, then an "Hours ..." heading)
             sent = _sentence_at_safe(text, m)
             if any(a.search(sent) for a in allow_speed):
                 continue

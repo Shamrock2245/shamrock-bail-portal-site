@@ -1,29 +1,47 @@
 # How Criminal Background Checks Affect Florida Bail Underwriting
 
-## Executive Overview: How Criminal Background Checks Affect Florida Bail Underwriting
+When families call about a bond, one of the first things we ask about is the defendant's history. That can feel personal. It is not a judgment. A person's record affects bail in two places: the judge's decision and the bail agent's review. Here is how each one works.
 
-Under Florida criminal procedure and the governing statutes (Florida Statutes Chapters 648 and 903), navigating bail release requires precise understanding of legal rules, court schedules, and surety obligations.
+## What the Judge Looks At
 
----
+Florida judges consider a list of factors when setting bail, found in section 903.046, Florida Statutes. They include:
 
-## Key Legal Framework
+- the nature of the current charge,
+- the person's past criminal record,
+- whether the person has missed court before,
+- ties to the community, such as family, job and how long they have lived in the area, and
+- any danger to the community.
 
-1.  **Statutory Authority:** Governed by **Fla. Stat. Chapters 903 & 648** and local judicial administrative orders.
-2.  **Pretrial Rights:** The Florida Constitution guarantees a presumption of pretrial release on reasonable conditions for non-capital offenses.
-3.  **Bondsman Requirements:** All surety bonds must be executed by an active, licensed Florida bail bond agent.
-4.  **Indemnitor Duties:** Cosigners guarantee the defendant's appearance at all scheduled court proceedings.
+A person with a clean record and steady ties may get a lower bond. A person with past failures to appear may get a higher one, or extra conditions.
 
----
+## What a Bail Agent Looks At
 
-## Practical Action Steps for Families
+When a bail agent writes a bond, the agency is promising the court that the defendant will appear. If they do not, the agency may owe the full amount. So agents look at risk too. Common questions include:
 
-*   **Before First Appearance:** Contact a licensed bondsman before the hearing so paperwork can be prepared.
-*   **Gather Information:** Have the defendant's full legal name, date of birth, and booking facility ready.
-*   **Digital Convenience:** Use Shamrock's mobile intake portal to sign all documents securely from home or work.
+- Has the defendant missed court before?
+- Are there other open cases or holds?
+- Does the defendant live and work locally?
+- Is the cosigner reachable and stable?
 
----
-> [!TIP]
-> **Phones answered 24/7:** Shamrock Bail Bonds operates 24/7 across all 67 Florida counties. Call **(239) 332-2245** anytime.
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+A past record does not mean a bond will be refused. It may mean more questions, a second cosigner, or collateral on a larger bond.
 
+## What Usually Does Not Matter
+
+The details of the current case, such as who was right or wrong, are for the court. A bail agent is not deciding guilt. We care about one thing: will the person come to court?
+
+## How the Premium Fits In
+
+The premium on a state bond is set by Florida law: **10% of the bond amount or $100 per charge, whichever is higher**. It does not go up because of a person's record. What can change is whether collateral or an extra cosigner is needed.
+
+## How to Make the Process Easier
+
+1. Be honest about past cases and missed court dates. Surprises cause delays.
+2. Have the cosigner's ID, address, job details and phone number ready.
+3. List any other cases or warrants you know about.
+4. If the person has strong ties, such as a job or children at home, say so. It helps.
+
+## Ask Us Directly
+
+Call Shamrock Bail Bonds at **(239) 332-2245**, 24/7. We will tell you plainly what we need.
+
+*This article is general information about Florida bail, not legal advice.*

@@ -1,29 +1,53 @@
 # Out-of-State Visitors Arrested in Florida: Remote Cosigning & Release Steps
 
-## Executive Overview: Out-of-State Visitors Arrested in Florida: Remote Cosigning & Release Steps
+Florida gets millions of visitors a year. Some of them, through a bad night or a misunderstanding, end up in a Florida county jail far from home. If that just happened to someone in your family, you can handle most of it without getting on a plane.
 
-Under Florida criminal procedure and the governing statutes (Florida Statutes Chapters 648 and 903), navigating bail release requires precise understanding of legal rules, court schedules, and surety obligations.
+## Find the Right County
 
----
+Florida has 67 counties, and each runs its own jail. The arrest location tells you which one. A few common examples:
 
-## Key Legal Framework
+- Orlando and the theme parks: Orange County or Osceola County.
+- Fort Lauderdale: Broward County.
+- Fort Myers and Sanibel: Lee County.
+- Key West: Monroe County.
 
-1.  **Statutory Authority:** Governed by **Fla. Stat. Chapters 903 & 648** and local judicial administrative orders.
-2.  **Pretrial Rights:** The Florida Constitution guarantees a presumption of pretrial release on reasonable conditions for non-capital offenses.
-3.  **Bondsman Requirements:** All surety bonds must be executed by an active, licensed Florida bail bond agent.
-4.  **Indemnitor Duties:** Cosigners guarantee the defendant's appearance at all scheduled court proceedings.
+Search the county sheriff's or corrections website for the inmate search. You will need the person's full legal name and date of birth.
 
----
+## Understand the Bond
 
-## Practical Action Steps for Families
+Out-of-state visitors are treated like anyone else under Florida law. If a charge has an amount on the county bond schedule, it can be posted after booking. If not, the person sees a judge at First Appearance within 24 hours of arrest, under Florida Rule of Criminal Procedure 3.130.
 
-*   **Before First Appearance:** Contact a licensed bondsman before the hearing so paperwork can be prepared.
-*   **Gather Information:** Have the defendant's full legal name, date of birth, and booking facility ready.
-*   **Digital Convenience:** Use Shamrock's mobile intake portal to sign all documents securely from home or work.
+Judges sometimes look harder at people who live out of state, since they are farther from the court. Proof of a home address, a job and family ties can help at that hearing. A lawyer can present it.
 
----
-> [!TIP]
-> **Phones answered 24/7:** Shamrock Bail Bonds operates 24/7 across all 67 Florida counties. Call **(239) 332-2245** anytime.
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+## Cosigning From Another State
 
+You do not have to be a Florida resident to cosign. With us, the whole process can happen on your phone:
+
+1. We text you a secure link.
+2. You scan your photo ID and fill in your contact details.
+3. You review and e-sign the agreement.
+4. You pay the premium.
+
+For state charges, Florida law sets the premium at **10% of the bond amount or $100 per charge, whichever is higher**.
+
+## Can They Go Home?
+
+Often, yes. But check before booking a flight. Some judges add conditions, such as staying in Florida or getting permission before travel. The release paperwork lists any conditions. If it is not clear, ask a Florida defense lawyer.
+
+## Court Dates From Far Away
+
+A bond means the person must appear at every court date in the Florida county where they were charged. Some hearings can be handled by a lawyer, and some courts allow remote appearances. Do not assume. Confirm each date with the lawyer and the county clerk.
+
+Keep these up to date with both the court and the bond company:
+
+- home address,
+- phone number, and
+- email.
+
+A missed notice can still lead to a warrant and a forfeited bond.
+
+## Help From Wherever You Are
+
+Call Shamrock Bail Bonds at **(239) 332-2245**, 24/7. We work with families across the country who have someone in a Florida jail.
+
+*This article is general information about Florida law, not legal advice. For advice about a specific case, talk to a licensed Florida criminal defense attorney.*

@@ -25,7 +25,7 @@ Trafficking cases often come with a source-of-funds condition. Under section 903
 
 ## What a Large Bond Costs
 
-The premium on a state bond is set by Florida law: **10% of the bond amount or $100 per charge, whichever is higher**. On a large bond, that number grows quickly. Collateral, such as real estate, is often part of the agreement too. We will walk you through what can be pledged and how it is returned when the case ends.
+The premium on a state bond is set by Florida law: **10% of the bond amount or $100 per charge, whichever is higher**. On a large bond, that number adds up. Collateral, such as real estate, is often part of the agreement too. We will walk you through what can be pledged and how it is returned when the case ends.
 
 ## What Families Can Do Now
 

@@ -1,29 +1,38 @@
 # Florida Cash Bond Forfeitures: What Happens If You Fail to Appear?
 
-## Executive Overview: Florida Cash Bond Forfeitures: What Happens If You Fail to Appear?
+A cash bond means someone paid the full bond amount to the court instead of using a bail agent. It feels safer, since the money is supposed to come back at the end. But if the defendant misses court, that cash is on the line. Here is what happens.
 
-Under Florida criminal procedure and the governing statutes (Florida Statutes Chapters 648 and 903), navigating bail release requires precise understanding of legal rules, court schedules, and surety obligations.
+## What Triggers a Forfeiture
 
----
+When a defendant on a cash bond does not appear for a required court date, the judge can order the bond forfeited and issue a warrant. The forfeiture is the court's step toward keeping the money.
 
-## Key Legal Framework
+## How It Differs From a Surety Bond
 
-1.  **Statutory Authority:** Governed by **Fla. Stat. Chapters 903 & 648** and local judicial administrative orders.
-2.  **Pretrial Rights:** The Florida Constitution guarantees a presumption of pretrial release on reasonable conditions for non-capital offenses.
-3.  **Bondsman Requirements:** All surety bonds must be executed by an active, licensed Florida bail bond agent.
-4.  **Indemnitor Duties:** Cosigners guarantee the defendant's appearance at all scheduled court proceedings.
+With a surety bond, a bail agency and its insurance company owe the court, and they work to get the defendant back. Section 903.26, Florida Statutes, gives the surety a set period after notice, generally 60 days, to pay or resolve the forfeiture.
 
----
+With a cash bond, there is no surety. The money is already sitting with the clerk. No one is tasked with finding the defendant except law enforcement serving the warrant.
 
-## Practical Action Steps for Families
+## Can the Forfeiture Be Set Aside?
 
-*   **Before First Appearance:** Contact a licensed bondsman before the hearing so paperwork can be prepared.
-*   **Gather Information:** Have the defendant's full legal name, date of birth, and booking facility ready.
-*   **Digital Convenience:** Use Shamrock's mobile intake portal to sign all documents securely from home or work.
+Often, yes, if the defendant takes steps to fix it right away. Common paths:
 
----
-> [!TIP]
-> **Phones answered 24/7:** Shamrock Bail Bonds operates 24/7 across all 67 Florida counties. Call **(239) 332-2245** anytime.
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+- **The defendant appears.** If the defendant comes to court or is arrested on the warrant, the lawyer can ask the judge to set aside the forfeiture.
+- **A good reason for missing.** A hospital stay, a notice sent to the wrong address, or another real reason can matter. The lawyer will need proof.
+- **Timing.** The sooner the defendant is back before the court, the better the odds.
 
+## Who Gets the Money Back
+
+If the forfeiture is set aside and the case later ends, the cash bond is returned to the person who posted it. Remember section 903.286: when someone other than a bail agent posts a cash bond, the clerk may keep enough to pay the defendant's unpaid court costs, fees and fines first.
+
+## Steps to Take Right Away
+
+1. Call the defense lawyer the same day you learn of the missed date.
+2. Get the defendant back before the judge, either by appearing or through a planned surrender.
+3. Gather proof of any reason for missing court.
+4. Keep the cash bond receipt.
+
+## Thinking About a Cash Bond?
+
+A cash bond can make sense for a small amount. For larger bonds, a surety bond means paying a premium, set by Florida law at **10% of the bond amount or $100 per charge, whichever is higher**, instead of putting the full amount at risk. Call Shamrock Bail Bonds at **(239) 332-2245**, 24/7, and we will walk through both options.
+
+*This article is general information about Florida law, not legal advice. Talk to a licensed Florida criminal defense attorney about a missed court date right away.*

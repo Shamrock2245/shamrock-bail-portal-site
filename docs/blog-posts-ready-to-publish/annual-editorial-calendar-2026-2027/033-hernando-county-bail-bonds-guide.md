@@ -10,7 +10,7 @@ The Hernando County Sheriff's Office runs the jail and posts an online inmate se
 - every charge listed, and
 - the bond amount next to each charge.
 
-If the person is not listed yet, wait an hour and try again. Booking includes fingerprints, photos and a medical screen, so the record is not instant.
+If the person is not listed yet, wait an hour and try again. Booking includes fingerprints, photos and a medical screen, so the record does not appear right away.
 
 The jail itself is at 16425 Spring Hill Drive, Brooksville, FL 34604. Its listed phone number is (352) 544-2334.
 

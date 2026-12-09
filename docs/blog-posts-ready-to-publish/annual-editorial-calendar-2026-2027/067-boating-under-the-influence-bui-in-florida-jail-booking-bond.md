@@ -1,29 +1,46 @@
 # Boating Under the Influence (BUI) in Florida: Jail Booking, Bond, and License Rules
 
-## Executive Overview: Boating Under the Influence (BUI) in Florida: Jail Booking, Bond, and License Rules
+Florida has more registered boats than almost any other state, and the waterways get busy on weekends and holidays. A BUI arrest can happen on a lake, a river or the Gulf. It follows a lot of the same steps as a DUI, but not all of them.
 
-Under Florida criminal procedure and the governing statutes (Florida Statutes Chapters 648 and 903), navigating bail release requires precise understanding of legal rules, court schedules, and surety obligations.
+## What the Law Says
 
----
+Section 327.35, Florida Statutes, makes it a crime to operate a vessel while:
 
-## Key Legal Framework
+- under the influence of alcohol or drugs to the extent that normal faculties are impaired, or
+- with a blood or breath alcohol level of 0.08 or higher.
 
-1.  **Statutory Authority:** Governed by **Fla. Stat. Chapters 903 & 648** and local judicial administrative orders.
-2.  **Pretrial Rights:** The Florida Constitution guarantees a presumption of pretrial release on reasonable conditions for non-capital offenses.
-3.  **Bondsman Requirements:** All surety bonds must be executed by an active, licensed Florida bail bond agent.
-4.  **Indemnitor Duties:** Cosigners guarantee the defendant's appearance at all scheduled court proceedings.
+"Operate" is broad. It can include being in control of the boat while it is underway, not just steering it.
 
----
+## Who Makes the Arrest
 
-## Practical Action Steps for Families
+BUI arrests are made by officers from the Florida Fish and Wildlife Conservation Commission, county sheriff's marine units, city police with marine patrols, and sometimes the U.S. Coast Guard. After the arrest, the person is usually taken to the county jail in the county where the stop happened.
 
-*   **Before First Appearance:** Contact a licensed bondsman before the hearing so paperwork can be prepared.
-*   **Gather Information:** Have the defendant's full legal name, date of birth, and booking facility ready.
-*   **Digital Convenience:** Use Shamrock's mobile intake portal to sign all documents securely from home or work.
+## Implied Consent on the Water
 
----
-> [!TIP]
-> **Phones answered 24/7:** Shamrock Bail Bonds operates 24/7 across all 67 Florida counties. Call **(239) 332-2245** anytime.
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+Florida has an implied consent law for boaters too, in section 327.352. By operating a vessel in Florida, a person is considered to have agreed to a breath, blood or urine test if lawfully arrested for BUI. Refusing carries its own penalties. A lawyer can explain how a refusal may be used in the case.
 
+## How Bond Is Set
+
+A first BUI with no injuries is usually a misdemeanor, and many counties list it on the bond schedule. If so, the bond can be posted once booking is finished. If someone was hurt, or the person has prior convictions, the charge may be more serious and wait for a judge at First Appearance. Florida Rule of Criminal Procedure 3.130 requires that hearing within 24 hours of arrest.
+
+For state charges, Florida law sets the premium at **10% of the bond amount or $100 per charge, whichever is higher**.
+
+## What About a Driver's License?
+
+BUI is a boating offense, not a driving offense, so it is handled under the boating laws. The penalties are different from a DUI. Still, prior DUI and BUI convictions can affect each other at sentencing. Ask a defense lawyer how your record may matter.
+
+## What Happens to the Boat?
+
+The officer may arrange for the boat to be taken to a marina or towed. Find out where it is and what you need to get it back. Fees can add up by the day.
+
+## After Release
+
+1. Save the court date in your phone.
+2. Write down what you remember about the stop while it is fresh.
+3. Talk to a defense lawyer before the first hearing.
+
+## Call Us From the Dock
+
+Call Shamrock Bail Bonds at **(239) 332-2245**, 24/7.
+
+*This article is general information about Florida law, not legal advice. For advice about a specific case, talk to a licensed Florida criminal defense attorney.*

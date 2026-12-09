@@ -138,6 +138,14 @@ def test_legal_usage_is_not_a_claim():
     assert not f.failures, f.failures
 
 
+def test_speed_pattern_does_not_span_two_blocks_and_abbreviations_do_not_split_sentences():
+    f = _compliance("Sheriff's Office phone: (772) 569-6700\nHours 0 to 4: Booking")
+    assert "compliance.speed_claim" not in _ids(f), f.failures
+    f2 = _compliance("We can get them out in 2 hours.")
+    assert "compliance.speed_claim" in _ids(f2)
+    assert qg._SENT_SPLIT_RE.split("Bail in St. Lucie County. Call us.") == ["Bail in St. Lucie County.", "Call us."]
+
+
 def test_office_line_as_jail_number_fails_but_cta_warns():
     f = _compliance("Lee County Jail · Jail phone: (239) 332-2245")
     assert "compliance.office_line_as_jail" in _ids(f)

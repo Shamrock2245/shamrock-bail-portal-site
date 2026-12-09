@@ -1,29 +1,47 @@
 # Transfer Bonds in Florida: Posting Bail for an Arrest in Another County
 
-## Executive Overview: Transfer Bonds in Florida: Posting Bail for an Arrest in Another County
+Florida is a big state. A family in Fort Myers may get a call that someone was arrested in Jacksonville or Pensacola. You may not know anyone there, and driving eight hours is not always possible. A transfer bond can help.
 
-Under Florida criminal procedure and the governing statutes (Florida Statutes Chapters 648 and 903), navigating bail release requires precise understanding of legal rules, court schedules, and surety obligations.
+## What a Transfer Bond Is
 
----
+With a transfer bond, the bail agency you call works with a licensed agent in the county where the person is held. You sign the paperwork and pay with us. The local agent posts the bond at that county's jail.
 
-## Key Legal Framework
+This lets you work with an agency you know, from home, while the bond is posted in the right place.
 
-1.  **Statutory Authority:** Governed by **Fla. Stat. Chapters 903 & 648** and local judicial administrative orders.
-2.  **Pretrial Rights:** The Florida Constitution guarantees a presumption of pretrial release on reasonable conditions for non-capital offenses.
-3.  **Bondsman Requirements:** All surety bonds must be executed by an active, licensed Florida bail bond agent.
-4.  **Indemnitor Duties:** Cosigners guarantee the defendant's appearance at all scheduled court proceedings.
+## When It Makes Sense
 
----
+- The arrest happened in a county far from you.
+- You want to work with one agency you trust.
+- You want to sign from your phone instead of traveling.
 
-## Practical Action Steps for Families
+## What It Costs
 
-*   **Before First Appearance:** Contact a licensed bondsman before the hearing so paperwork can be prepared.
-*   **Gather Information:** Have the defendant's full legal name, date of birth, and booking facility ready.
-*   **Digital Convenience:** Use Shamrock's mobile intake portal to sign all documents securely from home or work.
+There are two parts.
 
----
-> [!TIP]
-> **Phones answered 24/7:** Shamrock Bail Bonds operates 24/7 across all 67 Florida counties. Call **(239) 332-2245** anytime.
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+**The premium.** For state charges, Florida law sets it at **10% of the bond amount or $100 per charge, whichever is higher**. That is the same wherever in Florida the bond is posted.
 
+**The transfer fee.** Because a second agent posts the bond in the other county, we charge a $100 transfer fee, which we waive on most bonds over $25,000, at our discretion.
+
+Ask for both amounts in writing before you pay.
+
+## How It Works
+
+1. **Find the booking.** Use the county's online inmate search. Write down the booking number, charges and bond amounts.
+2. **Call us.** Tell us the county and the details.
+3. **Sign and pay.** The cosigner signs on a phone and pays the premium and the transfer fee.
+4. **The bond is posted.** We coordinate with a licensed agent in that county, who posts the bond at the jail.
+5. **The jail releases.** Release happens on the jail's own schedule.
+
+## If There Is No Bond Yet
+
+If the charge is not on the bond schedule, the person will see a judge at First Appearance, which Florida Rule of Criminal Procedure 3.130 requires within 24 hours of arrest. Once the judge sets a bond, a transfer bond can move forward.
+
+## Court Is Still in That County
+
+A transfer bond changes where you sign, not where the case is. Court dates will be in the county where the arrest happened. Plan travel for each court date, or ask a defense lawyer in that county whether any hearings can be handled remotely.
+
+## Get Started From Home
+
+Call Shamrock Bail Bonds at **(239) 332-2245**, 24/7.
+
+*This article is general information about Florida bail, not legal advice.*

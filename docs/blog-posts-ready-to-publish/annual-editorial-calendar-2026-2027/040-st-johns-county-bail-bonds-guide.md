@@ -1,50 +1,42 @@
-# Bail Bonds in St. Johns County: Complete 2027 Jail & Release Guide
+# St. Johns County Bail: How to Spot a Bail Bond Scam After an Arrest
 
-## Executive Summary: How Bail Bonds Work in St. Johns County, Florida
+When someone you love is arrested, you want to act right away. Scammers know that. The St. Johns County Sheriff's Office has warned the public about callers posing as bail bondsmen. They pull names from online inmate lists and call the family, hoping panic will win out over caution.
 
-If your loved one has been booked into the **St. Johns County Jail**, the family has to navigate the booking and bond intake procedures of Florida's **7th Judicial Circuit**. Under Florida law, defendants are entitled to a bond determination either through a standardized local bail schedule or at a mandatory First Appearance hearing within 24 hours of arrest (Fla. R. Crim. P. 3.130).
+Here is how to protect yourself, and how real bail works in St. Johns County.
 
-**Shamrock Bail Bonds** provides 24/7 licensed bail bond underwriting across St. Johns County, including St. Augustine. With our smartphone digital intake system, family members and indemnitors can complete paperwork and secure jail release without driving to an office.
+## How the Scam Usually Works
 
----
+The call often sounds urgent. The caller knows your relative's name and maybe the charge. Then comes the pitch:
 
-## 1. Key Detention Facility in St. Johns County
+- pay right now or your relative will be moved,
+- send money by gift card, wire transfer or a payment app, or
+- do not call the jail, because "it will slow things down."
 
-| Facility Name | Primary Location | Operational Status |
-|---|---|---|
-| **St. Johns County Jail** | Serving St. Augustine, FL | Open 24/7 / 365 Days |
+Any one of these is a warning sign. Together, they are a scam.
 
----
+## How to Check Who You Are Talking To
 
-## 2. Florida Statutory Bail Rates (Fla. Stat. § 648.33)
+1. **Hang up and call back.** Look up the bail agency's number yourself. Do not use the number the caller gives you.
+2. **Check the license.** Bail bond agents in Florida are licensed by the Florida Department of Financial Services. You can look up an agent's license on the department's website.
+3. **Call the jail.** The St. Johns County jail's booking line is (904) 209-3125. Booking staff can confirm whether your relative is there and what the bond is.
+4. **Get it in writing.** A real agent gives you a written agreement and a receipt for what you pay.
 
-In St. Johns County and across Florida, bail bond premiums are strictly regulated by the Florida Department of Financial Services (FLDFS). Bail bond agencies cannot discount or mark up these statutory rates:
+## The Real Process in St. Johns County
 
-*   **State bonds:** 10% of the bond amount or $100 per charge, whichever is higher.
+Everyone arrested in the county is processed at the Main Detention Unit, run by the Sheriff's Office on Lewis Speedway in St. Augustine. The listed address is 3955 Lewis Speedway, St. Augustine, FL 32084.
 
----
+- If a charge has an amount on the bond schedule, it can be posted after booking.
+- If not, the person goes to First Appearance. Florida Rule of Criminal Procedure 3.130 requires it within 24 hours of arrest.
+- St. Johns County is part of Florida's Seventh Judicial Circuit, with Flagler, Putnam and Volusia counties.
 
-## 3. Step-by-Step Release Protocol for St. Johns County
+The premium on a state bond is set by Florida law: **10% of the bond amount or $100 per charge, whichever is higher**. If someone quotes a different rule or asks for "processing fees" by gift card, stop and verify.
 
-1.  **Locate the Inmate:** Verify booking number, charges, and bond amounts. Shamrock Bail Bonds verifies inmate status.
-2.  **Verify Bond Eligibility:** If the charges carry a standard bond schedule, bail can be posted. For domestic violence, felony holds, or Nebbia conditions, the defendant must attend a First Appearance hearing.
-3.  **Complete Digital Intake:** The indemnitor (cosigner) signs documentation online on any smartphone or tablet.
-4.  **Posting and Discharge:** A licensed bondsman posts the surety appearance bond directly with the jail clerk, triggering the release process.
+## When the Online Search Is Down
 
----
+The sheriff's online inmate search is sometimes unavailable. When that happens, call the booking line or use the Florida Department of State's list of county jails and inmate searches.
 
-## 4. Frequently Asked Questions in St. Johns County
+## Talk to a Real Person
 
-### How long does release take at St. Johns County Jail?
-Typically between **3 and 7 hours** after the surety bond is posted, depending on jail shift changes and processing volume.
+Shamrock Bail Bonds is a licensed Florida bail agency. Call us at **(239) 332-2245**, 24/7. We will never ask you to pay with a gift card.
 
-### Can I post bail if I live outside St. Johns County?
-Yes. Shamrock Bail Bonds offers 100% remote digital paperwork via secure DocuSeal and smartphone ID verification.
-
----
-
-**Need help now?** Call Shamrock Bail Bonds 24/7 at **(239) 332-2245** or start your paperwork online at `shamrockbailbonds.biz`.
-
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
-
+*This article is general information, not legal advice. If you think you were targeted by a scam, report it to the St. Johns County Sheriff's Office.*

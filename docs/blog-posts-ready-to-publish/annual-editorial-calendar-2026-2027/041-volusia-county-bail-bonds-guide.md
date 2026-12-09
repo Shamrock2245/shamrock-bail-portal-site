@@ -1,50 +1,40 @@
-# Bail Bonds in Volusia County: Complete 2027 Jail & Release Guide
+# Volusia County Jail Rules Every Family Should Know Before Posting Bail
 
-## Executive Summary: How Bail Bonds Work in Volusia County, Florida
+If someone you love was arrested in Daytona Beach, DeLand, Ormond Beach, Deltona or New Smyrna Beach, they will most likely be booked at the Volusia County Branch Jail. Volusia does a few things differently from other Florida counties. Knowing them ahead of time can save you a long wait or a wasted drive.
 
-If your loved one has been booked into the **Volusia County Branch Jail**, the family has to navigate the booking and bond intake procedures of Florida's **7th Judicial Circuit**. Under Florida law, defendants are entitled to a bond determination either through a standardized local bail schedule or at a mandatory First Appearance hearing within 24 hours of arrest (Fla. R. Crim. P. 3.130).
+## Rule 1: The Sheriff Does Not Run the Jail
 
-**Shamrock Bail Bonds** provides 24/7 licensed bail bond underwriting across Volusia County, including Daytona Beach. With our smartphone digital intake system, family members and indemnitors can complete paperwork and secure jail release without driving to an office.
+In Volusia County, the jails are run by the county's Division of Corrections, which is separate from the Sheriff's Office. That matters when you call. Questions about bond, release and visits go to Corrections. Arrest records and fingerprinting go to the Sheriff's Office.
 
----
+## Rule 2: Know Which Building
 
-## 1. Key Detention Facility in Volusia County
+There are two jails, side by side off U.S. 92 west of I-95:
 
-| Facility Name | Primary Location | Operational Status |
-|---|---|---|
-| **Volusia County Branch Jail** | Serving Daytona Beach, FL | Open 24/7 / 365 Days |
+- **Volusia County Branch Jail**, 1300 Red John Drive, Daytona Beach, FL 32124. Phone (386) 254-1555. It holds people awaiting trial and handles bonds and First Appearance.
+- **Volusia County Correctional Facility**, 1354 Indian Lake Road, Daytona Beach, FL 32124. It holds people serving county sentences and all women in custody.
 
----
+To post a bond or attend First Appearance, go to the Branch Jail. The booking office there is open 24/7.
 
-## 2. Florida Statutory Bail Rates (Fla. Stat. § 648.33)
+## Rule 3: Overnight Releases Need a Ride on Site
 
-In Volusia County and across Florida, bail bond premiums are strictly regulated by the Florida Department of Financial Services (FLDFS). Bail bond agencies cannot discount or mark up these statutory rates:
+Since April 29, 2024, Volusia County Corrections has not released inmates between 10 p.m. and 6 a.m. The exception is when a responsible person is on site to drive them away. That person must check in with jail Control before the release.
 
-*   **State bonds:** 10% of the bond amount or $100 per charge, whichever is higher.
+If a bond is posted late at night and nobody is there to pick up, your family member may wait until morning. Plan the ride before you post.
 
----
+## Rule 4: Search Before You Call
 
-## 3. Step-by-Step Release Protocol for Volusia County
+The Division of Corrections has an online Inmate Information Search. You will need to accept a disclaimer, then search by name or booking number. Booking can take time after an arrest, so if the person is not listed yet, check with the arresting agency first.
 
-1.  **Locate the Inmate:** Verify booking number, charges, and bond amounts. Shamrock Bail Bonds verifies inmate status.
-2.  **Verify Bond Eligibility:** If the charges carry a standard bond schedule, bail can be posted. For domestic violence, felony holds, or Nebbia conditions, the defendant must attend a First Appearance hearing.
-3.  **Complete Digital Intake:** The indemnitor (cosigner) signs documentation online on any smartphone or tablet.
-4.  **Posting and Discharge:** A licensed bondsman posts the surety appearance bond directly with the jail clerk, triggering the release process.
+## Rule 5: Visits Are by Video
 
----
+There are no contact visits. Video visits are held at the Visitation Center at 1300A Red John Drive, next to the Branch Jail. You will need the 6-digit booking number to schedule. Arrive a little early to check in before your slot.
 
-## 4. Frequently Asked Questions in Volusia County
+## How Bail Works Here
 
-### How long does release take at Volusia County Branch Jail?
-Typically between **3 and 7 hours** after the surety bond is posted, depending on jail shift changes and processing volume.
+Volusia is in Florida's Seventh Judicial Circuit. Charges with an amount on the bond schedule can be posted after booking. Others wait for First Appearance, which Florida Rule of Criminal Procedure 3.130 requires within 24 hours of arrest. The premium on a state bond is set by Florida law: **10% of the bond amount or $100 per charge, whichever is higher**.
 
-### Can I post bail if I live outside Volusia County?
-Yes. Shamrock Bail Bonds offers 100% remote digital paperwork via secure DocuSeal and smartphone ID verification.
+## We Can Help You Plan It
 
----
+Call Shamrock Bail Bonds at **(239) 332-2245**, 24/7. We will help you time the bond and the ride so nobody is left waiting at the gate.
 
-**Need help now?** Call Shamrock Bail Bonds 24/7 at **(239) 332-2245** or start your paperwork online at `shamrockbailbonds.biz`.
-
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
-
+*This article is general information, not legal advice. Jail policies change, so confirm details with Volusia County Corrections.*

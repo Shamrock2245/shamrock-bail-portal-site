@@ -22,7 +22,7 @@ We need to confirm who is signing. You will be asked to take a photo of the fron
 3. Make sure all four corners are in the frame.
 4. Check that the name and date of birth are readable before you send it.
 
-Some steps may also ask for a quick selfie so the photo can be matched to the ID.
+Some steps may also ask for a selfie so the photo can be matched to the ID.
 
 ## Information to Have Ready
 

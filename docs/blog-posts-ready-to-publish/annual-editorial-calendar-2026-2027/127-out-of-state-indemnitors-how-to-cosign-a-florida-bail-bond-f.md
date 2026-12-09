@@ -1,29 +1,49 @@
 # Out-of-State Indemnitors: How to Cosign a Florida Bail Bond from Another State
 
-## Executive Overview: Out-of-State Indemnitors: How to Cosign a Florida Bail Bond from Another State
+Many of the calls we get come from outside Florida. A parent in Ohio, a sister in New York, a spouse stationed overseas. Someone they love was arrested here, and they want to help. You can cosign a Florida bail bond from another state. Here is what that involves.
 
-Under Florida criminal procedure and the governing statutes (Florida Statutes Chapters 648 and 903), navigating bail release requires precise understanding of legal rules, court schedules, and surety obligations.
+## What the Cosigner Does
 
----
+The cosigner, also called the indemnitor, signs an agreement with the bail company. You promise that the defendant will go to every court date, and you agree to cover the loss if they do not and the bond is forfeited.
 
-## Key Legal Framework
+That promise is the same whether you live in Florida or not. Distance does not reduce it.
 
-1.  **Statutory Authority:** Governed by **Fla. Stat. Chapters 903 & 648** and local judicial administrative orders.
-2.  **Pretrial Rights:** The Florida Constitution guarantees a presumption of pretrial release on reasonable conditions for non-capital offenses.
-3.  **Bondsman Requirements:** All surety bonds must be executed by an active, licensed Florida bail bond agent.
-4.  **Indemnitor Duties:** Cosigners guarantee the defendant's appearance at all scheduled court proceedings.
+## What You Will Need
 
----
+- a government-issued photo ID,
+- your home address and a phone number that works,
+- your employer's name and contact details,
+- the defendant's full name, date of birth and booking number, and
+- a payment method for the premium.
 
-## Practical Action Steps for Families
+For state charges, the premium is set by Florida law: **10% of the bond amount or $100 per charge, whichever is higher**.
 
-*   **Before First Appearance:** Contact a licensed bondsman before the hearing so paperwork can be prepared.
-*   **Gather Information:** Have the defendant's full legal name, date of birth, and booking facility ready.
-*   **Digital Convenience:** Use Shamrock's mobile intake portal to sign all documents securely from home or work.
+On larger bonds, we may ask about collateral. Real estate outside Florida can be harder to use. We will tell you plainly what works.
 
----
-> [!TIP]
-> **Phones answered 24/7:** Shamrock Bail Bonds operates 24/7 across all 67 Florida counties. Call **(239) 332-2245** anytime.
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+## How Signing Works From Afar
 
+Everything can be done electronically. Florida recognizes electronic signatures under section 668.50, Florida Statutes. We send a secure link, you scan your ID, review the agreement and sign.
+
+## Staying Involved From Another State
+
+This is the part out-of-state cosigners find hardest. A few habits help:
+
+1. **Save every court date** in your own phone, with reminders.
+2. **Check the clerk's website** for the Florida county before each date.
+3. **Set a regular check-in** with the defendant, such as a weekly call.
+4. **Have a local contact**, a friend or relative in Florida who can help with rides.
+5. **Tell us right away** if you lose touch with the defendant.
+
+## If the Defendant Lives Out of State Too
+
+If the defendant was visiting Florida, they may want to go home after release. Check the release conditions first, and talk to a Florida defense lawyer about travel and court appearances. A missed Florida court date can lead to a warrant, even if they are back home.
+
+## A Note on Scams
+
+Out-of-state families are common targets for bail scams. Only use a link or number you looked up yourself, and never pay a bail agent with gift cards.
+
+## We Work With Families Everywhere
+
+Call Shamrock Bail Bonds at **(239) 332-2245**, 24/7.
+
+*This article is general information about Florida bail, not legal advice. Your indemnity agreement controls your obligations.*

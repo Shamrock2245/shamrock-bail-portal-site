@@ -1,29 +1,54 @@
 # GPS Ankle Monitoring as a Condition of Bail in Florida: Rules and Costs
 
-## Executive Overview: GPS Ankle Monitoring as a Condition of Bail in Florida: Rules and Costs
+Sometimes a judge sets a bond and adds a condition: the person has to wear a GPS ankle monitor. It is a way for the court to allow release while keeping track of where the person goes. Here is what families should expect.
 
-Under Florida criminal procedure and the governing statutes (Florida Statutes Chapters 648 and 903), navigating bail release requires precise understanding of legal rules, court schedules, and surety obligations.
+## Why Judges Order GPS
 
----
+Florida judges can attach conditions to pretrial release to protect the community, protect an alleged victim, or make sure the person comes to court. GPS monitoring is common in:
 
-## Key Legal Framework
+- domestic violence and stalking cases, often paired with a stay-away order,
+- cases with a curfew or house arrest,
+- serious felonies where the judge wants extra supervision, and
+- cases where the person has missed court before.
 
-1.  **Statutory Authority:** Governed by **Fla. Stat. Chapters 903 & 648** and local judicial administrative orders.
-2.  **Pretrial Rights:** The Florida Constitution guarantees a presumption of pretrial release on reasonable conditions for non-capital offenses.
-3.  **Bondsman Requirements:** All surety bonds must be executed by an active, licensed Florida bail bond agent.
-4.  **Indemnitor Duties:** Cosigners guarantee the defendant's appearance at all scheduled court proceedings.
+## How It Works
 
----
+The monitor is a small device strapped to the ankle. It reports the wearer's location. Depending on the order, the monitoring agency may get an alert if the person:
 
-## Practical Action Steps for Families
+- goes into an exclusion zone, such as near a victim's home or workplace,
+- leaves home during curfew hours, or
+- tampers with or removes the device.
 
-*   **Before First Appearance:** Contact a licensed bondsman before the hearing so paperwork can be prepared.
-*   **Gather Information:** Have the defendant's full legal name, date of birth, and booking facility ready.
-*   **Digital Convenience:** Use Shamrock's mobile intake portal to sign all documents securely from home or work.
+The device has to be charged every day, usually by plugging it in for a set time.
 
----
-> [!TIP]
-> **Phones answered 24/7:** Shamrock Bail Bonds operates 24/7 across all 67 Florida counties. Call **(239) 332-2245** anytime.
----
-*Disclaimer: This advisory publication is provided for institutional information and general educational purposes under Florida law. It does not constitute formal legal counsel. Bail bond requirements, statutory holds, and judicial release procedures are governed by Florida Statutes Chapters 903 and 648 and local judicial circuit administrative orders. For case-specific underwriting and 24/7 jail release assistance, contact Shamrock Bail Bonds at (239) 332-2245 or consult a licensed Florida criminal defense attorney.*
+## Who Runs It
 
+In some counties, monitoring is handled by the county's pretrial services office. In others, the court uses an approved private vendor. The release paperwork will say who to contact. The person usually must report to get the device fitted soon after release.
+
+## Who Pays
+
+In many Florida counties, the defendant pays for GPS monitoring, often as a daily or weekly fee. Costs vary by county and vendor, and some counties reduce fees based on income. Ask the monitoring agency for the exact cost in writing.
+
+## How GPS Fits With the Bond
+
+GPS is a condition on top of the bond, not a replacement for it. The bond still has to be posted. For state charges, the premium is set by Florida law: **10% of the bond amount or $100 per charge, whichever is higher**. The person may need to be fitted with the monitor before the jail will release them.
+
+## Avoiding a Violation
+
+- Charge the device every day, on schedule.
+- Learn the exclusion zones and curfew hours exactly.
+- Keep the monitoring agency's phone number in your phone.
+- If the device beeps, vibrates or loses signal, call the agency right away.
+- Never cut, cover or try to remove it.
+
+A violation can lead to a new arrest and loss of the bond.
+
+## Asking to Change the Condition
+
+If GPS makes it hard to work or care for children, a defense lawyer can ask the judge to change or remove the condition later.
+
+## We Can Help You Plan
+
+Call Shamrock Bail Bonds at **(239) 332-2245**, 24/7.
+
+*This article is general information about Florida law, not legal advice.*
