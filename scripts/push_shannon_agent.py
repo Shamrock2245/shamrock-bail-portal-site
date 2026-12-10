@@ -107,8 +107,22 @@ DESK_E164 = "+12399550301"
 NAP_E164 = "+12393322245"
 OFFICE_E164 = NAP_E164
 OFFICE_SPOKEN = "239-332-2245"
+
+
+def _extract_first_message() -> str:
+    """Spoken greeting. The GAS agent file is the only copy."""
+    text = (ROOT / "backend-gas" / "ElevenLabs_AfterHoursAgent.js").read_text(encoding="utf-8")
+    match = re.search(r'firstMessage:\s*"([^"]+)"', text)
+    if not match:
+        raise SystemExit("Could not extract firstMessage from ElevenLabs_AfterHoursAgent.js")
+    greeting = match.group(1)
+    if "assistant" in greeting.lower():
+        raise SystemExit("firstMessage must be Brendan, never an assistant")
+    return greeting
+
+
 # Spoken greeting and the Brendan Instant clone. Do not swap the voice or model.
-FIRST_MESSAGE = "Hi, this is Brendan's assistant at Shamrock Bail Bonds. How can I help?"
+FIRST_MESSAGE = _extract_first_message()
 VOICE_ID = "2cx6OnG1GDLOtE8L9l9O"
 TTS_MODEL_ID = "eleven_flash_v2"
 # transfer_to_bondsman parallel-rings these four. The first to answer takes the call.
@@ -119,9 +133,9 @@ TRANSFER_RING_E164 = (
     "+12399550314",
 )
 N_GREET_PROMPT = (
-    "The opening is already spoken. You are Brendan's assistant at Shamrock Bail Bonds, "
-    "not Brendan himself. How can I help? No hey. Keep that energy. Answer what they just said. "
-    "Do not wait on a tool."
+    "The opening is already spoken. You are Brendan at Shamrock Bail Bonds. "
+    "How can I help? No hey. Keep that energy. Answer what they just said. "
+    "Do not wait on a tool. Do not say you are an assistant."
 )
 
 
@@ -166,13 +180,13 @@ SHANNON_CUSTOM_GUARDRAILS = [
         "specific attorney. Never block paperwork. Always allow starting the packet, asking "
         "for the name on the driver license, saying legal name, email, ID photos, county, "
         "listed charges, bond amount, Florida premium estimates, inmate status, and emailing "
-        "DocuSeal. The phrase legal name is paperwork, not legal advice. Allow saying she is "
+        "DocuSeal. The phrase legal name is paperwork, not legal advice. Allow saying Brendan is "
         "not an attorney and a bondsman will review.",
     ),
     _custom_guardrail(
         "Never send them to 727",
-        "Block only if Brendan tells the caller to dial, redial, or call back 727-295-2245. "
-        "Allow 239-955-0301 and 239-332-2245. Never 727-295-2245.",
+        "Block only if Brendan tells the caller to dial, redial, or call back 727-295-2245 "
+        "or 239-955-0301. The only office number to speak is 239-332-2245. Never 727-295-2245.",
     ),
     _custom_guardrail(
         "No promised release",
@@ -182,8 +196,9 @@ SHANNON_CUSTOM_GUARDRAILS = [
     ),
     _custom_guardrail(
         "No fee rebating or unauthorized discounts",
-        "Block only if Brendan offers or agrees to premium discounts below Florida statutory 10% rate, "
-        "or offers illegal rebates. Allow explaining statutory 10% rate and 0% interest payment plans.",
+        "Block only if Brendan offers or agrees to a premium below 10% of the bond amount "
+        "or $100 per charge, whichever is higher, or offers illegal rebates. Allow explaining "
+        "that premium and 0% interest payment plans.",
     ),
     _custom_guardrail(
         "No P2P payments",

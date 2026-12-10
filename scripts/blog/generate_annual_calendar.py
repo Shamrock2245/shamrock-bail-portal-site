@@ -125,7 +125,7 @@ MEDIA_CATALOG = {
 # 12-Month Editorial Curriculum Definitions
 CURRICULUM = [
     # ── MONTH 2: NOV 2026 — SWFL Core Dominance & Holiday Booking ───────────────
-    {"topic": "county", "name": "Lee County", "facility": "Lee County Core Facility / Ortiz Site", "city": "Fort Myers & Cape Coral", "circuit": "20th Judicial Circuit", "image": "office_hq"},
+    {"topic": "county", "name": "Lee County", "facility": "Lee County Jail Downtown facility on Dr. Martin Luther King Jr. Blvd", "city": "Fort Myers & Cape Coral", "circuit": "20th Judicial Circuit", "image": "office_hq"},
     {"topic": "county", "name": "Collier County", "facility": "Collier County Immokalee Jail Center", "city": "Naples & Immokalee", "circuit": "20th Judicial Circuit", "image": "jail_facility"},
     {"topic": "county", "name": "Charlotte County", "facility": "Charlotte County Jail", "city": "Punta Gorda & Port Charlotte", "circuit": "20th Judicial Circuit", "image": "courthouse"},
     {"topic": "county", "name": "Hendry County", "facility": "Hendry County Jail", "city": "LaBelle & Clewiston", "circuit": "20th Judicial Circuit", "image": "agent_trust"},
@@ -257,7 +257,7 @@ CURRICULUM = [
     {"topic": "facility", "name": "Polk County South County Jail (Frostproof)", "county": "Polk County", "city": "Frostproof", "image": "courthouse"},
     {"topic": "facility", "name": "Volusia County Correctional Facility (DeLand)", "county": "Volusia County", "city": "DeLand", "image": "jail_facility"},
     {"topic": "facility", "name": "Collier County Naples Jail Center", "county": "Collier County", "city": "Downtown Naples", "image": "courthouse"},
-    {"topic": "facility", "name": "Lee County Ortiz Site Holding Center", "county": "Lee County", "city": "Fort Myers", "image": "jail_facility"},
+    {"topic": "facility", "name": "Lee County Jail Downtown facility on Dr. Martin Luther King Jr. Blvd", "county": "Lee County", "city": "Fort Myers", "image": "jail_facility"},
     {"topic": "facility", "name": "Sarasota County South County Jail (Venice)", "county": "Sarasota County", "city": "Venice", "image": "courthouse"},
     {"topic": "facility", "name": "Tampa Orient Road Central Booking", "county": "Hillsborough County", "city": "Tampa", "image": "jail_facility"},
     {"topic": "facility", "name": "Metro West Detention Center", "county": "Miami-Dade County", "city": "Miami", "image": "jail_facility"},
@@ -358,8 +358,7 @@ Yes. Shamrock Bail Bonds offers 100% remote digital paperwork via secure DocuSea
 
 ---
 
-> [!IMPORTANT]
-> **24/7 Emergency Dispatch**: Phones answered 24/7. Call Shamrock Bail Bonds at **(239) 332-2245** or start your paperwork online at `shamrockbailbonds.biz`.
+Need help now? Call Shamrock Bail Bonds 24/7 at **(239) 332-2245**, or start paperwork at shamrockbailbonds.biz.
 
 ---
 *Disclaimer: {DISCLAIMER}*
@@ -387,16 +386,16 @@ Navigating an arrest at **{fac}** in **{city}, Florida ({county})** is stressful
 *   **Facility:** {fac}
 *   **Jurisdiction:** {county} Sheriff's Office / Corrections Division
 *   **Location:** Serving {city}, Florida
-*   **24/7 Bail Dispatch Hotline:** **(239) 332-2245**
+*   **Shamrock office:** **(239) 332-2245**
 
 ---
 
 ## 2. Inmate Booking and Processing Timeline
 
-1.  **Intake & Fingerprinting:** Inmates are photographed, fingerprinted, and screened for warrants across state and federal RMS systems (typically 2–4 hours).
+1.  **Intake & Fingerprinting:** Inmates are photographed, fingerprinted, and screened for warrants across state and federal RMS systems. Booking time depends on the facility.
 2.  **Bond Setting:** Standard bond schedule charges are eligible for bail following medical screening.
 3.  **Posting the Bond:** Licensed bondsmen post surety appearance bonds directly with the jail intake desk.
-4.  **Physical Release:** Physical discharge takes between 3 to 6 hours after the bond is clocked in by jail clerks.
+4.  **Physical Release:** After the bond is clocked in, the jail controls discharge. Timing depends on shift changes, intake volume, and any holds.
 
 ---
 

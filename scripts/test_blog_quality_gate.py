@@ -9,6 +9,7 @@ from __future__ import annotations
 import copy
 import io
 import json
+import re
 import sys
 import tempfile
 from contextlib import redirect_stdout
@@ -356,6 +357,95 @@ def test_gate_only_mode_never_publishes():
     assert code == 0
     pub.assert_not_called()
     save.assert_not_called()
+
+
+def test_generator_templates_clear_the_compliance_gate():
+    """County, facility, and legal templates must not emit a compliance FAIL.
+
+    The publisher converts Markdown with md_to_ricos before the gate runs,
+    so this check uses that same text.
+    """
+    from datetime import date
+
+    from generate_annual_calendar import CURRICULUM, build_article_markdown
+    from generate_october_november_calendar import (
+        COUNTIES, LEGAL_TOPICS, generate_county_article, generate_legal_article,
+    )
+    from publish_ready_posts import md_to_ricos
+
+    def node_text(node: dict) -> str:
+        parts = []
+        if "textData" in node:
+            parts.append(node["textData"].get("text") or "")
+        for child in node.get("nodes") or []:
+            parts.append(node_text(child))
+        return "".join(parts)
+
+    def blocks_for(md: str) -> list:
+        out = []
+        for node in md_to_ricos(md)["nodes"]:
+            if node.get("type") in ("BULLETED_LIST", "ORDERED_LIST"):
+                for child in node.get("nodes") or []:
+                    text = node_text(child).strip()
+                    if text:
+                        out.append(["LI", text])
+                continue
+            if node.get("type") == "DIVIDER":
+                continue
+            text = node_text(node).strip()
+            if text:
+                out.append(["P", text])
+        return out
+
+    cfg = qg.load_config()
+    articles = []
+    seen_topics = set()
+    for item in CURRICULUM:
+        lee = item.get("name") == "Lee County" or item.get("county") == "Lee County"
+        if item["topic"] in seen_topics and not lee:
+            continue
+        seen_topics.add(item["topic"])
+        articles.append(build_article_markdown(item, date(2027, 3, 3)))
+    for county in COUNTIES:
+        articles.append(generate_county_article(county, "March 3, 2027"))
+    for topic in LEGAL_TOPICS:
+        articles.append(generate_legal_article(topic, "March 3, 2027"))
+
+    problems = []
+    lee_seen = False
+    for art in articles:
+        post = {
+            "id": art["file"],
+            "title": art["title"],
+            "excerpt": art["meta_desc"],
+            "seoTitle": art["seo_title"],
+            "metaDesc": art["meta_desc"],
+            "blocks": blocks_for(art["body"]),
+            "hero": {"id": "hero", "alt": art.get("image_alt") or "Shamrock Bail Bonds"},
+            "categoryIds": ["county"],
+        }
+        text = qg.all_text(post)
+        if "lee county" in art["title"].lower() or "martin luther king" in text.lower():
+            lee_seen = True
+            if "Dr. Martin Luther King Jr. Blvd" not in text:
+                problems.append(art["title"] + " :: Lee booking must name Dr. Martin Luther King Jr. Blvd")
+            if "ortiz" in text.lower():
+                problems.append(art["title"] + " :: Lee booking must not name the Ortiz site")
+        if re.search(r"\bfree\b", text, re.I):
+            problems.append(art["title"] + " :: free claim")
+        if "3.131" in text or "fast-track" in text.lower() or "fast track" in text.lower():
+            problems.append(art["title"] + " :: banned speed or rule wording")
+        findings = qg.Findings(cfg)
+        qg.check_compliance(post, cfg, findings, is_new_post=True)
+        qg.check_voice(post, cfg, findings, {})
+        word_count = len(qg.words(qg.body_text(post)))
+        if word_count < cfg["structure"]["min_words_fail"]:
+            problems.append(f"{art['title']} :: {word_count} words")
+        for item in findings.failures:
+            if item["check"].startswith("compliance.") or item["check"] in ("voice.em_dash_heavy", "voice.ai_phrases_heavy"):
+                problems.append(f"{art['title']} :: {item['check']} :: {item['message']} :: {(item.get('evidence') or '')[:140]}")
+    assert lee_seen, "Lee County sample was not generated"
+    assert not problems, "\n".join(problems[:30])
 
 
 def test_wix_reader_is_get_only():

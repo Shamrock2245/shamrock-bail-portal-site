@@ -23,7 +23,7 @@ Set in Netlify site `shamrock-telegram` → Environment variables (production). 
 
 | Variable | Effect |
 |----------|--------|
-| `SHANNON_LIVE=true` (production) | Shannon answers **(727) 295-2245**. Anyone who needs a person is transferred: **(239) 332-2245** and **(239) 955-0301** ring together. She tells them the landline **239-332-2245**. |
+| `SHANNON_LIVE=true` (production) | Brendan answers **(727) 295-2245**. Anyone who needs a person is told the office landline **239-332-2245** only. `transfer_to_bondsman` rings 239-332-2245, 239-955-0301, 239-955-0178, and 239-955-0314. 239-955-0301 is an internal ring leg and is not spoken. |
 | `SHANNON_LIVE=false` | 727 rings 239-332-2245 and 239-955-0301 together. Shannon picks up if the office misses. |
 | `SHANNON_ROTATE_ERIC=true` | Optional. Mixes Eric in. Default is Shannon only. |
 
@@ -33,9 +33,9 @@ Twilio Console for **(727) 295-2245** (set 2026-08-26):
 - Primary voice URL: `https://shamrock-telegram.netlify.app/api/twilio-voice`
 - Fallback URL: `https://shamrock-telegram.netlify.app/api/twilio-voice-fallback` — rings 239-332-2245 and 239-955-0301 together from +17272952245.
 
-Shannon mid-call texts go through **BlueBubbles** on the office iMac (239-955-0178). Twilio is voice-only. Super CRM reaches BlueBubbles over **Tailscale** (`http://100.102.10.86:1234`); **frp** `:12434` is the backup. Warren is scraper residential egress only — not this path. Do not send Shannon texts through ngrok or `bb.shamrockbailbonds.biz`. Shannon tells callers the office landline is **239-332-2245**. Live transfer rings 332-2245 and 239-955-0301 together (first pickup wins). Never 727.
+Shannon mid-call texts go through **BlueBubbles** on the office iMac (239-955-0178). Twilio is voice-only. Super CRM reaches BlueBubbles over **Tailscale** (`http://100.102.10.86:1234`); **frp** `:12434` is the backup. Warren is scraper residential egress only — not this path. Do not send Shannon texts through ngrok or `bb.shamrockbailbonds.biz`. Brendan tells callers the office landline is **239-332-2245** and does not speak 239-955-0301. Live transfer rings 239-332-2245, 239-955-0301, 239-955-0178, and 239-955-0314. The first pickup wins. Never 727.
 
-When Shannon needs a human (notify_bondsman, live transfer, callback, or intake CRM miss), BlueBubbles texts **239-784-9365**, **239-319-7008**, **239-955-0301**, and **239-955-0178**. Never 727. Never the caller’s own number.
+When Brendan needs a human (notify_bondsman, live transfer, callback, or intake CRM miss), BlueBubbles texts **239-784-9365**, **239-319-7008**, and **239-955-0178**. Never 727. Never the caller’s own number.
 
 Wix clipboard texts (`src/backend/bluebubbles.jsw`) go through Super CRM: `POST /api/imessage/wix/send`, then `/api/imessage/shannon/send`. Dashboard auth is Wix secret `LEADS_API_KEY`, then `GAS_API_KEY`, sent as `X-API-Key` and `X-Internal-Token`. Portal sign-in (`portal-signin-dispatch.js`) continues to the GAS `sendBlueBubblesRelay` proxy, then Twilio only when `PORTAL_TWILIO_SMS_ENABLED` is true, then the other contact method, then a Slack alert. Off-mesh Wix cannot use Tailscale `100.x` and must not POST `bb.shamrockbailbonds.biz`.
 
@@ -43,7 +43,7 @@ Mem0 at ring: Netlify `twilio-voice-inbound.js` POSTs `/api/agent-brain/memory/l
 
 ### Voice Prompting Rules
 Voice AI requires vastly different prompting than text AI:
-1. **Opening**: First line is always "Shamrock Bail Bonds. How may I help you today?" Then listen. Do not ask their name or pitch paperwork in the greeting.
+1. **Opening**: First line is always "Hi, this is Brendan at Shamrock Bail Bonds. How can I help?" Then listen. Do not ask their name or pitch paperwork in the greeting.
 2. **No Formatting**: Never output markdown, bullet points, or asterisks. Shannon reads them literally (e.g., "asterisk bold asterisk").
 3. **Bite-Sized Output**: Keep responses under 2 sentences before asking a clarifying question.
 4. **Fillers**: Use natural transitions ("Got it.", "Okay.", "Let me check that.") to mask tool-calling latency.
@@ -66,7 +66,7 @@ ASR keywords match the same list plus Shamrock / Lee County.
 Four attached ElevenLabs tests (create/run via `scripts/shannon_simulated_tests.py --run`):
 - Indemnitor happy path (simulation)
 - Spanish → Sofia
-- Want a person → say 239-332-2245; ring 332-2245 and 239-955-0301 together; never 727
+- Want a person → say 239-332-2245 only; the transfer tool rings the four-line office group; never 727
 - Missing email does not send paperwork
 
 ### Watchdog

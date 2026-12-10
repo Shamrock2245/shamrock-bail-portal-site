@@ -44,10 +44,19 @@ function stripUploads(payload) {
 }
 
 function withTimeout(promise, ms) {
-    return Promise.race([
-        promise,
-        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))
-    ]);
+    let timer;
+    const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('timeout')), ms);
+    });
+    // A late rejection after the timeout must not surface as unhandled.
+    promise.catch(() => {});
+    return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+function redactSecret(detail, secret) {
+    const text = String(detail || 'crm_unavailable').replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 300);
+    if (secret && text.indexOf(secret) !== -1) return 'crm_unavailable';
+    return text;
 }
 
 const ATTRIBUTION_ALLOWLIST = [
@@ -216,9 +225,12 @@ export async function submitContactToLeads(contactData) {
         if (res.ok && data && data.success === true) {
             return { success: true, intakeId: data.intake_id || '' };
         }
-        return { success: false, error: (data && data.error) || `HTTP ${res.status}` };
+        const detail = redactSecret((data && data.error) || ('HTTP ' + res.status), secret);
+        console.warn('[leadsIntake] Contact CRM forward failed (non-fatal):', detail);
+        return { success: false, error: 'crm_unavailable' };
     } catch (err) {
-        console.warn('[leadsIntake] Contact CRM forward failed (non-fatal):', (err && err.message) || String(err));
-        return { success: false, error: (err && err.message) || String(err) };
+        const detail = redactSecret((err && err.message) || String(err), secret);
+        console.warn('[leadsIntake] Contact CRM forward failed (non-fatal):', detail);
+        return { success: false, error: 'crm_unavailable' };
     }
 }

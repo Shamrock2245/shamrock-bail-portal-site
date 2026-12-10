@@ -247,11 +247,17 @@ async function handleSubmit() {
     try {
         const res = await submitContactForm(formData);
         if (res && res.success) {
-            safeSetText('#textSuccess', "Thank you. A bondsman will call you back. Ready to start paperwork? Tap 'Start Paperwork Online'.");
+            const savedOnly = res.meta === 'notification_failed_but_queued';
+            safeSetText('#textSuccess', savedOnly
+                ? 'We saved your message. If you do not hear back shortly, call (239) 332-2245.'
+                : "Thank you. A bondsman will call you back. Ready to start paperwork? Tap 'Start Paperwork Online'.");
             safeShow('#textSuccess');
             safeSetText('#btnSubmit', "Message Sent ✅");
         } else {
-            throw new Error(res?.message || "Failed to submit");
+            safeSetText('#textError', 'We could not send your message. Please call (239) 332-2245.');
+            safeShow('#textError');
+            safeEnable('#btnSubmit');
+            safeSetText('#btnSubmit', "Send Message");
         }
     } catch (e) {
         safeSetText('#textError', "Error submitting form. Call (239) 332-2245 for help.");
@@ -561,6 +567,7 @@ function safeOnClick(id, handler) {
                     name: name,
                     phone: phone,
                     email: email,
+                    county: county,
                     defendantName: inmateName,
                     jail: jail,
                     notes: message,
@@ -569,11 +576,14 @@ function safeOnClick(id, handler) {
                     attribution: readStoredAttribution(session)
                 });
                 if (result && result.success) {
+                    if (result.meta === 'notification_failed_but_queued') {
+                        setText(el('#textSuccess'), 'We saved your message. If you do not hear back shortly, call (239) 332-2245.');
+                    }
                     call(successBox, 'expand');
                     resetFormFields();
                     trackEvent('contact_form_submitted', county);
                 } else {
-                    showError((result && (result.error || result.message)) || 'We could not send your message. Please call (239) 332-2245.');
+                    showError('We could not send your message. Please call (239) 332-2245.');
                 }
             } catch (err) {
                 console.error('Submission failed:', err);

@@ -122,7 +122,7 @@ DISCLAIMER = (
 CTA = (
     "Phones are answered 24/7. Need help securing release for a loved one in Florida? "
     "Shamrock Bail Bonds provides 24/7 licensed bail underwriting and digital paperwork statewide. "
-    "Call our dispatch desk at (239) 332-2245 or initiate your secure digital intake online at shamrockbailbonds.biz."
+    "Call the Shamrock office at (239) 332-2245 or start secure digital intake at shamrockbailbonds.biz."
 )
 
 
