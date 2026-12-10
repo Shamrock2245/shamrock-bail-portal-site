@@ -962,7 +962,7 @@ function toolCheckCallerHistory(payload) {
 
 // Spoken greeting. Conversation-init overrides the agent first_message, so
 // this must match the live agent exactly.
-var SHANNON_FIRST_MESSAGE = "Hi, this is Brendan's assistant at Shamrock Bail Bonds. How can I help?";
+var SHANNON_FIRST_MESSAGE = "Hi, this is Brendan at Shamrock Bail Bonds. How can I help?";
 
 /**
  * handleElevenLabsConversationInit
