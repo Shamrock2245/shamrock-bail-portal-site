@@ -124,7 +124,6 @@ COUNTIES = [
             ("Falkenburg Road Jail", "520 N Falkenburg Rd, Tampa, FL 33619", "(813) 247-8300"),
             ("Orient Road Jail (Central Intake)", "1201 Orient Rd, Tampa, FL 33619", "(813) 247-8379")
         ],
-        "release_hours": "4 to 8 hours",
         "magistration": "Daily at 9:00 AM (Falkenburg Video Courtroom)",
         "image_key": "jail_facility",
         "alt": "Hillsborough County Jail Falkenburg Road and Orient Road in Tampa Florida"
@@ -136,7 +135,6 @@ COUNTIES = [
         "facilities": [
             ("Pinellas County Jail Complex", "14400 49th St N, Clearwater, FL 33762", "(727) 464-6415")
         ],
-        "release_hours": "4 to 6 hours",
         "magistration": "Daily at 8:30 AM & 1:30 PM (North County Criminal Justice Center)",
         "image_key": "courthouse",
         "alt": "Pinellas County Jail and Justice Center on 49th Street North in Clearwater Florida"
@@ -148,7 +146,6 @@ COUNTIES = [
         "facilities": [
             ("Orange County Inmate Release Center (33rd Street)", "3855 S John Young Pkwy, Orlando, FL 32839", "(407) 836-3400")
         ],
-        "release_hours": "6 to 10 hours",
         "magistration": "Daily at 8:30 AM & 1:00 PM (Orange County Courthouse Video)",
         "image_key": "jail_facility",
         "alt": "Orange County Inmate Release Center on 33rd Street in Orlando Florida"
@@ -161,7 +158,6 @@ COUNTIES = [
             ("BSO Main Jail", "555 SE 1st Ave, Fort Lauderdale, FL 33301", "(954) 831-5900"),
             ("Joseph V. Conte Facility", "1351 NW 27th Ave, Pompano Beach, FL 33069", "(954) 831-5900")
         ],
-        "release_hours": "5 to 9 hours",
         "magistration": "Daily at 8:30 AM & 1:30 PM (Broward County Central Courthouse Video)",
         "image_key": "courthouse",
         "alt": "Broward County Sheriff Main Jail in downtown Fort Lauderdale Florida"
@@ -174,7 +170,6 @@ COUNTIES = [
             ("Turner Guilford Knight Correctional Center (TGK)", "7000 NW 41st St, Miami, FL 33166", "(786) 263-5600"),
             ("Metro West Detention Center", "13850 NW 41st St, Miami, FL 33178", "(786) 263-5600")
         ],
-        "release_hours": "6 to 12 hours",
         "magistration": "Daily at 9:00 AM (Richard E. Gerstein Justice Building)",
         "image_key": "jail_facility",
         "alt": "Turner Guilford Knight Correctional Center TGK jail in Miami Florida"
@@ -186,7 +181,6 @@ COUNTIES = [
         "facilities": [
             ("Main Detention Center (Gun Club)", "3228 Gun Club Rd, West Palm Beach, FL 33406", "(561) 688-4400")
         ],
-        "release_hours": "4 to 8 hours",
         "magistration": "Daily at 9:00 AM & 1:00 PM (Criminal Justice Complex Video)",
         "image_key": "courthouse",
         "alt": "Palm Beach County Main Detention Center on Gun Club Road in West Palm Beach Florida"
@@ -199,7 +193,6 @@ COUNTIES = [
             ("Central County Jail", "2390 Bob Phillips Rd, Bartow, FL 33830", "(863) 534-6300"),
             ("South County Jail", "1103 US-98, Frostproof, FL 33843", "(863) 635-6920")
         ],
-        "release_hours": "4 to 7 hours",
         "magistration": "Daily at 8:00 AM (Bartow Courthouse Video Court)",
         "image_key": "jail_facility",
         "alt": "Polk County Central County Jail in Bartow Florida"
@@ -211,7 +204,6 @@ COUNTIES = [
         "facilities": [
             ("Osceola County Corrections Department", "402 Simpson Rd, Kissimmee, FL 34744", "(407) 742-4444")
         ],
-        "release_hours": "4 to 6 hours",
         "magistration": "Daily at 9:00 AM (Osceola County Courthouse Video)",
         "image_key": "courthouse",
         "alt": "Osceola County Corrections Facility in Kissimmee Florida"
@@ -223,7 +215,6 @@ COUNTIES = [
         "facilities": [
             ("John E. Polk Correctional Facility", "211 Bush Blvd, Sanford, FL 32773", "(407) 665-1200")
         ],
-        "release_hours": "3 to 6 hours",
         "magistration": "Daily at 9:00 AM & 1:30 PM (Seminole County Criminal Justice Center)",
         "image_key": "jail_facility",
         "alt": "John E Polk Correctional Facility in Sanford Florida Seminole County"
@@ -235,7 +226,6 @@ COUNTIES = [
         "facilities": [
             ("Brevard County Jail Complex", "860 Camp Rd, Sharpes, FL 32959", "(321) 690-1500")
         ],
-        "release_hours": "4 to 7 hours",
         "magistration": "Daily at 9:00 AM (Moore Justice Center Video Court)",
         "image_key": "courthouse",
         "alt": "Brevard County Jail Complex on Camp Road in Sharpes Titusville Florida"
@@ -247,7 +237,6 @@ COUNTIES = [
         "facilities": [
             ("Volusia County Branch Jail", "1300 Red John Dr, Daytona Beach, FL 32124", "(386) 254-1565")
         ],
-        "release_hours": "4 to 8 hours",
         "magistration": "Daily at 8:30 AM (S. James Foxman Justice Center Video)",
         "image_key": "jail_facility",
         "alt": "Volusia County Branch Jail on Red John Drive in Daytona Beach Florida"
@@ -259,7 +248,6 @@ COUNTIES = [
         "facilities": [
             ("John E. Goode Pre-Trial Detention Facility (PTDF)", "500 E Adams St, Jacksonville, FL 32202", "(904) 630-5760")
         ],
-        "release_hours": "6 to 10 hours",
         "magistration": "Daily at 9:00 AM & 1:00 PM (Duval County Courthouse)",
         "image_key": "courthouse",
         "alt": "John E Goode Pre-Trial Detention Facility PTDF in downtown Jacksonville Florida"
@@ -271,7 +259,6 @@ COUNTIES = [
         "facilities": [
             ("Land O' Lakes Detention Center", "20101 Central Blvd, Land O' Lakes, FL 34637", "(813) 996-6982")
         ],
-        "release_hours": "4 to 7 hours",
         "magistration": "Daily at 8:30 AM & 1:30 PM (Robert D. Sumner Judicial Center Video)",
         "image_key": "jail_facility",
         "alt": "Pasco County Land O Lakes Detention Center in Florida"
@@ -283,7 +270,6 @@ COUNTIES = [
         "facilities": [
             ("Alachua County Jail", "3333 NE 39th Ave, Gainesville, FL 32609", "(352) 491-4444")
         ],
-        "release_hours": "3 to 6 hours",
         "magistration": "Daily at 9:00 AM (Alachua Criminal Justice Center)",
         "image_key": "court_dates",
         "alt": "Alachua County Jail on 39th Avenue in Gainesville Florida"
@@ -295,7 +281,6 @@ COUNTIES = [
         "facilities": [
             ("Marion County Jail", "700 NW 30th Ave, Ocala, FL 34475", "(352) 351-8077")
         ],
-        "release_hours": "4 to 7 hours",
         "magistration": "Daily at 9:00 AM (Marion County Judicial Center Video)",
         "image_key": "courthouse",
         "alt": "Marion County Jail on NW 30th Avenue in Ocala Florida"
@@ -307,7 +292,6 @@ COUNTIES = [
         "facilities": [
             ("Leon County Detention Facility", "535 Appleyard Dr, Tallahassee, FL 32304", "(850) 606-3500")
         ],
-        "release_hours": "3 to 6 hours",
         "magistration": "Daily at 8:30 AM (Leon County Courthouse Video)",
         "image_key": "courthouse",
         "alt": "Leon County Detention Facility on Appleyard Drive in Tallahassee Florida"
@@ -319,7 +303,6 @@ COUNTIES = [
         "facilities": [
             ("Escambia County Jail", "3080 N Pace Blvd, Pensacola, FL 32505", "(850) 436-9831")
         ],
-        "release_hours": "4 to 8 hours",
         "magistration": "Daily at 9:00 AM (M.C. Blanchard Judicial Building)",
         "image_key": "courthouse",
         "alt": "Escambia County Jail on North Pace Boulevard in Pensacola Florida"
@@ -331,7 +314,6 @@ COUNTIES = [
         "facilities": [
             ("St. Johns County Detention Center", "3995 Inman Rd, St. Augustine, FL 32084", "(904) 824-8304")
         ],
-        "release_hours": "3 to 6 hours",
         "magistration": "Daily at 8:30 AM (Richard O. Watson Judicial Center)",
         "image_key": "jail_facility",
         "alt": "St Johns County Detention Center on Inman Road in St Augustine Florida"
@@ -343,7 +325,6 @@ COUNTIES = [
         "facilities": [
             ("Lake County Detention Center", "551 W Main St, Tavares, FL 32778", "(352) 742-4000")
         ],
-        "release_hours": "3 to 6 hours",
         "magistration": "Daily at 8:30 AM (Lake County Judicial Center)",
         "image_key": "courthouse",
         "alt": "Lake County Detention Center on West Main Street in Tavares Florida"
@@ -355,7 +336,6 @@ COUNTIES = [
         "facilities": [
             ("Hernando County Detention Center", "16425 Spring Hill Dr, Brooksville, FL 34604", "(352) 799-3903")
         ],
-        "release_hours": "3 to 6 hours",
         "magistration": "Daily at 9:00 AM (Hernando County Government Center Video)",
         "image_key": "jail_facility",
         "alt": "Hernando County Detention Center on Spring Hill Drive in Brooksville Florida"
@@ -367,7 +347,6 @@ COUNTIES = [
         "facilities": [
             ("Citrus County Detention Facility", "2604 W Woodland Ridge Dr, Lecanto, FL 34461", "(352) 527-3332")
         ],
-        "release_hours": "3 to 5 hours",
         "magistration": "Daily at 9:00 AM (Citrus County Courthouse Video)",
         "image_key": "courthouse",
         "alt": "Citrus County Detention Facility in Lecanto Florida"
@@ -379,7 +358,6 @@ COUNTIES = [
         "facilities": [
             ("Rock Road Correctional Facility", "4700 W Midway Rd, Fort Pierce, FL 34981", "(772) 462-7300")
         ],
-        "release_hours": "4 to 7 hours",
         "magistration": "Daily at 8:30 AM (St. Lucie County Courthouse Video)",
         "image_key": "jail_facility",
         "alt": "Rock Road Correctional Facility in Fort Pierce Florida St Lucie County"
@@ -391,7 +369,6 @@ COUNTIES = [
         "facilities": [
             ("Martin County Jail", "800 SE Monterey Rd, Stuart, FL 34994", "(772) 220-7200")
         ],
-        "release_hours": "3 to 6 hours",
         "magistration": "Daily at 8:30 AM (Martin County Constitutional Courthouse)",
         "image_key": "courthouse",
         "alt": "Martin County Jail on Monterey Road in Stuart Florida"
@@ -403,7 +380,6 @@ COUNTIES = [
         "facilities": [
             ("Indian River County Jail", "4055 41st Ave, Vero Beach, FL 32967", "(772) 569-6300")
         ],
-        "release_hours": "3 to 6 hours",
         "magistration": "Daily at 8:30 AM (Indian River County Courthouse)",
         "image_key": "jail_facility",
         "alt": "Indian River County Jail on 41st Avenue in Vero Beach Florida"
@@ -416,7 +392,6 @@ COUNTIES = [
             ("Stock Island Detention Center", "5501 College Rd, Key West, FL 33040", "(305) 293-7300"),
             ("Marathon Jail Facility", "3981 Ocean Ter, Marathon, FL 33050", "(305) 289-2430")
         ],
-        "release_hours": "3 to 6 hours",
         "magistration": "Daily at 9:00 AM (Freeman Justice Center Video)",
         "image_key": "courthouse",
         "alt": "Monroe County Stock Island Detention Center in Key West Florida"
@@ -425,7 +400,7 @@ COUNTIES = [
 
 LEGAL_TOPICS = [
     {
-        "slug_file": "26-florida-first-appearance-hearing-rule-3131-guide.md",
+        "slug_file": "26-florida-first-appearance-hearing-rule-3130-guide.md",
         "title": "Florida First Appearance Hearings (Rule 3.130): What Happens in 24 Hours",
         "category": "Florida Legal Updates",
         "image_key": "gavel",
@@ -434,7 +409,7 @@ LEGAL_TOPICS = [
         "meta_desc": "What happens at a Florida First Appearance hearing within 24 hours of arrest? Learn bond setting, pretrial conditions, and how bond is set.",
         "summary": "Under Florida Rule of Criminal Procedure 3.130, every arrested individual must be brought before a judicial officer within 24 hours of arrest for a First Appearance hearing. This critical proceeding determines probable cause, establishes bail amounts, and imposes pretrial release conditions.",
         "core_points": [
-            ("The 24-Hour Statutory Window", "If an arrestee is not brought before a magistrate within 24 hours, defense counsel or a licensed bondsman can immediately challenge unlawful detention. Florida courts strictly enforce this constitutional liberty safeguard."),
+            ("The 24-Hour Statutory Window", "If an arrestee is not brought before a magistrate within 24 hours, defense counsel can ask the court to review that detention. Florida courts enforce this liberty safeguard."),
             ("Three Judicial Determinations", "The judge makes three determinations: (1) whether probable cause supports the arrest, (2) whether the defendant qualifies for pretrial release or monetary bail, and (3) appointment of counsel if indigent."),
             ("Standard Bond Schedules vs. Judge Discretion", "While many offenses carry standard administrative bond schedules allowing release prior to First Appearance, felony domestic violence, DUI with injury, and probation violations require mandatory judicial appearance before any bond can be posted.")
         ],
@@ -455,13 +430,13 @@ LEGAL_TOPICS = [
         "summary": "When a defendant is arrested in one Florida county on an active warrant issued by another county, posting bail requires a Transfer Bond. Under Florida Statutes Chapter 648, a licensed bail agency can coordinate statewide surety posting without family members traveling across the state.",
         "core_points": [
             ("How Transfer Bonds Function", "A local indemnitor visits or digitally contracts with Shamrock Bail Bonds. Shamrock executes the surety bond paperwork and coordinates with a collaborating agent or direct clerk transfer in the holding county to post the surety bond in the holding county."),
-            ("Statutory Fee Rules for Transfer Bonds", "Florida law strictly caps bail premiums at 10% (minimum $100 per charge). An out-of-county transfer may incur a modest administrative transfer fee permitted by insurance department regulations, but the core 10% rate remains unchanged."),
+            ("Premium on a Transfer Bond", "The premium is 10% of the bond amount or $100 per charge, whichever is higher, including when the warrant comes from another Florida county."),
             ("Avoiding Extradition Transport Delays", "If bail is not posted on an out-of-county warrant, the defendant will be placed on an inmate transport bus between county jails, adding days or weeks of unnecessary incarceration.")
         ],
         "faqs": [
             ("Can Shamrock Bail Bonds post bail in any Florida county?", "Yes. Shamrock holds statewide corporate underwriting authority under Florida Statutes Chapter 648 and can post bonds in all 67 Florida counties."),
             ("What happens if someone has warrants in multiple counties?", "Separate bonds must be posted for each jurisdiction. Shamrock coordinates all required surety powers simultaneously so the inmate is released without lingering holds."),
-            ("How long does an out-of-county release take?", "Once the transfer bond is received and accepted by the holding jail's booking desk, physical discharge typically takes 4 to 8 hours depending on facility volume.")
+            ("How long does an out-of-county release take?", "Once the holding jail accepts the transfer bond, that jail controls discharge. Timing depends on booking volume and any other holds.")
         ]
     },
     {
@@ -491,10 +466,10 @@ LEGAL_TOPICS = [
         "image_key": "payment_plans",
         "alt": "Commercial bail bonds compared to county supervised pretrial release in Florida",
         "seo_title": "Bail Bonds vs Pretrial Release Florida | Full Comparison",
-        "meta_desc": "Is county pretrial release actually free? Compare commercial bail bonds vs supervised pretrial release in Florida: fees, monitoring, and privacy.",
+        "meta_desc": "Compare commercial bail bonds and supervised pretrial release in Florida: fees, monitoring, and privacy.",
         "summary": "When arrested in Florida, defendants and their families often hear about 'Pretrial Release' (PTR) as an alternative to posting a commercial surety bail bond. While PTR is marketed as low initial cost, it comes with intrusive government supervision, monthly fees, GPS mandates, and severe forfeiture risks that commercial surety bonds eliminate.",
         "core_points": [
-            ("The Hidden Costs of Pretrial Supervision", "Pretrial programs frequently mandate monthly supervision fees ($50-$150/month), mandatory weekly in-person urine screening fees ($20-$40/test), and expensive GPS monitor leasing ($10-$15/day). Over a 6-to-12 month case, PTR often costs significantly more than a single 10% bail bond fee."),
+            ("The Hidden Costs of Pretrial Supervision", "Pretrial programs frequently mandate monthly supervision fees ($50-$150/month), mandatory weekly in-person urine screening fees ($20-$40/test), and GPS monitor leasing ($10-$15/day). Over a 6-to-12 month case, PTR often costs more than one premium of 10% of the bond amount or $100 per charge, whichever is higher."),
             ("Privacy & Lifestyle Restrictions", "Pretrial release officers can conduct unannounced home visits, impose strict curfews, restrict out-of-county travel for work, and require daytime reporting that jeopardizes employment. A commercial bail bond imposes zero government curfews."),
             ("Hair-Trigger Technical Violations", "Missing a single check-in phone call or arriving 15 minutes late to a PTR drug screen can result in an immediate 'Affidavit of Violation' and an unbondable arrest warrant. Commercial bail bonds offer vastly superior stability and legal dignity.")
         ],
@@ -505,7 +480,7 @@ LEGAL_TOPICS = [
         ]
     },
     {
-        "slug_file": "30-digital-fast-track-bail-bonds-florida-guide.md",
+        "slug_file": "30-digital-bail-paperwork-florida-guide.md",
         "title": "Digital Bail Paperwork in Florida: Smartphone ID Scanning and Remote Intake",
         "category": "How Bail Bonds Work",
         "image_key": "release_steps",
@@ -521,7 +496,7 @@ LEGAL_TOPICS = [
         "faqs": [
             ("Do I have to leave my house to bail someone out in Florida?", "No. The entire process—from inmate verification to signing legal paperwork and paying the premium—is completed 100% online from your phone or computer."),
             ("What documents do I need to complete digital bail intake?", "All you need is a valid government-issued photo ID (driver license, state ID, or passport), a smartphone with a camera, and a debit or credit card."),
-            ("When does the jail begin release processing?", "Once Shamrock delivers the executed Appearance Bond to the jail bond window, the jail runs its own release process. Facility release times range from 2 to 8 hours depending on jail volume.")
+            ("When does the jail begin release processing?", "Once Shamrock delivers the executed Appearance Bond to the jail bond window, the jail runs its own release process. The facility controls the timing.")
         ]
     }
 ]
@@ -531,7 +506,6 @@ def generate_county_article(c_data, publish_date_str):
     cities = c_data["cities"]
     circuit = c_data["circuit"]
     facilities = c_data["facilities"]
-    release_hours = c_data["release_hours"]
     magistration = c_data["magistration"]
 
     fac_lines = []
@@ -551,10 +525,10 @@ def generate_county_article(c_data, publish_date_str):
 When a family member or loved one is arrested in **{county}, Florida**, start by understanding the exact booking protocols, statutory fees, and detention facilities of the **{circuit}**. Florida law mandates that bail bond premiums are set at strictly **10% of the total bail amount** (with a statutory $100 minimum per charge) under Florida Statutes § 648.44. Shamrock Bail Bonds provides 24/7 licensed digital underwriting for all {county} detention facilities. Families can complete paperwork from a smartphone. Phones are answered 24/7.
 
 - **Primary Facilities**: Serving {cities}.
-- **Average Release Time**: **{release_hours}** following bond delivery.
-- **Statutory Fee**: 10% Florida regulated premium (no hidden broker fees).
+- **Release timing**: The jail controls discharge after the bond is accepted. It depends on booking volume, shift changes, and any holds.
+- **Premium**: 10% of the bond amount or $100 per charge, whichever is higher.
 - **First Appearance Schedule**: **{magistration}**.
-- **24/7 Assistance**: Call Shamrock 24/7 dispatch at **(239) 332-2245**.
+- **24/7 Assistance**: Call Shamrock Bail Bonds at **(239) 332-2245**.
 
 ---
 
@@ -592,7 +566,7 @@ Using our secure mobile intake system, the indemnitor (co-signer) reviews and si
 Shamrock executes the official Appearance Bond and powers of attorney, delivering them directly to the {county} jail bond desk.
 
 ### Step 4: Physical Discharge & Release
-The detention facility processes the discharge paperwork, verifies warrants, returns personal property, and releases the defendant. Discharge typically takes **{release_hours}** depending on current facility intake volume.
+The detention facility processes the discharge paperwork, verifies warrants, returns personal property, and releases the defendant. The jail controls when that discharge happens.
 
 ---
 
@@ -636,7 +610,7 @@ Have the defendant's full legal name, date of birth, and booking number (if know
         "image_key": c_data["image_key"],
         "image_alt": c_data["alt"],
         "seo_title": f"{county} Bail Bonds | 2026 Jail & Release Guide"[:60],
-        "meta_desc": f"Bail bonds in {county}, FL. Phones answered 24/7. 10% regulated rate, mobile paperwork. Call (239) 332-2245."[:160],
+        "meta_desc": f"Bail bonds in {county}, FL. Phones answered 24/7. Regulated premium, mobile paperwork. Call (239) 332-2245."[:160],
         "body": body.strip()
     }
 
@@ -672,7 +646,7 @@ def generate_legal_article(l_data, publish_date_str):
 - **Governing Law**: Florida Statutes Chapters 903 & 648, Florida Rules of Criminal Procedure.
 - **Immediate Rights**: The constitutional guarantee against excessive bail and unreasonable detention.
 - **24/7 Professional Guidance**: Shamrock Bail Bonds provides statewide underwriting and procedural guidance across all 67 Florida counties.
-- **Call Dispatch**: Speak with a licensed bondsman 24/7 at **(239) 332-2245**.
+- **Call the office**: Speak with a licensed bondsman 24/7 at **(239) 332-2245**.
 
 ---
 
