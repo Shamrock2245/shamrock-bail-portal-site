@@ -6,6 +6,12 @@ Format: **[Date] — [Version] — [Category] — [Change]**
 
 ---
 
+### 2026-12-10 — v2.8.46 — Harden the 12/10 persona, blog templates, and contact forward
+
+- **Voice persona:** `scripts/push_shannon_agent.py` now reads `firstMessage` from `ElevenLabs_AfterHoursAgent.js` and the greet node says Brendan. Simulated-test greetings match. The spoken office number stays 239-332-2245. The prompt and the 727 guardrail tell Brendan not to say 239-955-0301. The four-line transfer ring is unchanged.
+- **Blog templates:** County, facility, and legal generators no longer emit release-time ranges, a bare "10%" sentence, the bondsman-challenge-detention hold, a "free" pretrial meta line, or the Lee County Ortiz booking name. Lee County booking copy names the Downtown jail on Dr. Martin Luther King Jr. Blvd. `test_blog_quality_gate.py` runs those templates through the compliance gate.
+- **Contact form:** If the CRM, the GAS notification, and the IntakeQueue write all fail, the page gets a fixed office-phone error and no CRM body. A saved queue row still succeeds with `notification_failed_but_queued`. CRM error text is redacted before it is logged and is not returned to the browser.
+
 ### 2026-12-10 — v2.8.45 — Blog Generator Compliance Alignment & Voice Persona Sync
 
 - **Blog generator & calendar templates (`scripts/blog/generate_annual_calendar.py`, `scripts/blog/generate_october_november_calendar.py`, `scripts/blog/publish_due_posts.py`):** Removed banned quality-gate compliance triggers (`"Statutory 10% rates"` in SEO meta, `"15% statutory"` federal/immigration hold line, `"3 and 7 hours"` / `"2 to 4 hours"` speed claims, and `Rule 3.131` → `Rule 3.130`) so newly generated county/monthly blog posts pass the fail-closed compliance gate cleanly.

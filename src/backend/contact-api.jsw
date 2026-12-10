@@ -7,6 +7,7 @@
 
 import { sendAdminNotification, NOTIFICATION_TYPES } from 'backend/notificationService';
 import { submitContactToLeads } from 'backend/leadsIntake';
+import { contactDeliveryResult } from 'backend/contactDelivery';
 import wixData from 'wix-data';
 
 /**
@@ -93,38 +94,46 @@ export async function submitContactForm(formData) {
             if (cleanAttr.landing_county) notificationData.landing_county = cleanAttr.landing_county;
         }
 
-        // 3. Save to Queue (New Feature)
+        // 3. Save to Queue. A failed insert is not "queued".
+        let queued = false;
         try {
             await wixData.insert('IntakeQueue', {
                 ...notificationData,
                 status: 'Pending',
                 isRead: false
             });
-        } catch (dbError) {
-            console.error("Queue Insert Failed (Non-fatal):", dbError);
-            // We proceed to notifications anyway
+            queued = true;
+        } catch (_dbError) {
+            console.error('Queue Insert Failed: queue_insert_failed');
         }
 
         // 4. Forward to CRM intake_queue (triggers Sheets + Slack + Staff SMS to 9365/7008/0178)
         //    and send legacy GAS admin notification in parallel.
-        const [crmResult, result] = await Promise.all([
+        //    CRM/GAS error strings stay on the server. The client result is contactDeliveryResult.
+        const [crmResult, gasResult] = await Promise.all([
             submitContactToLeads({
                 ...notificationData,
                 consent: !!consent,
                 attribution: cleanAttr || undefined
-            }).catch((err) => ({ success: false, error: (err && err.message) || 'crm_error' })),
+            }).catch(() => ({ success: false, error: 'crm_unavailable' })),
             sendAdminNotification(
                 NOTIFICATION_TYPES.NEW_CONTACT_INQUIRY,
                 notificationData
-            ).catch((err) => ({ success: false, error: (err && err.message) || 'gas_error' }))
+            ).catch(() => ({ success: false, error: 'gas_unavailable' }))
         ]);
 
-        if (!result.success && !crmResult.success) {
-            console.error("Failed to send contact notification:", result.error, crmResult.error);
-            return { success: true, meta: "notification_failed_but_queued" };
+        const delivered = contactDeliveryResult({
+            queued: queued,
+            crmOk: !!(crmResult && crmResult.success),
+            gasOk: !!(gasResult && gasResult.success),
+            intakeId: (crmResult && crmResult.intakeId) || ''
+        });
+        if (!delivered.success) {
+            console.error('Contact delivery failed: queue, CRM, and GAS all missed');
+        } else if (delivered.meta) {
+            console.error('Contact notifications missed; inquiry stayed in IntakeQueue');
         }
-
-        return { success: true, intakeId: (crmResult && crmResult.intakeId) || '' };
+        return delivered;
 
     } catch (error) {
         console.error("submitContactForm Error:", error);

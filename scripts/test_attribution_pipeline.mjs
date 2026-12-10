@@ -230,3 +230,39 @@ test('leadsIntake.jsw forwards attribution and top-level UTM keys', () => {
     assert.match(leads, /body\.attribution = attr/);
     assert.match(leads, /ATTRIBUTION_ALLOWLIST/);
 });
+
+test('contact CRM forward fails closed without putting secrets or CRM errors on the client', async () => {
+    const { contactDeliveryResult, CONTACT_SAFE_ERROR, CONTACT_QUEUED_META } = await import('../src/backend/contactDelivery.js');
+    const leads = read('src/backend/leadsIntake.jsw');
+    const contactApi = read('src/backend/contact-api.jsw');
+    const page = read('src/pages/Contact.rvjs8.js');
+
+    assert.equal(contactDeliveryResult({ queued: false, crmOk: false, gasOk: false }).success, false);
+    assert.equal(contactDeliveryResult({ queued: false, crmOk: false, gasOk: false }).error, CONTACT_SAFE_ERROR);
+    assert.equal(contactDeliveryResult({ queued: true, crmOk: false, gasOk: false }).meta, CONTACT_QUEUED_META);
+    assert.equal(contactDeliveryResult({ queued: false, crmOk: false, gasOk: true }).success, true);
+    assert.equal(contactDeliveryResult({ queued: false, crmOk: true, gasOk: false, intakeId: 'IN-1' }).intakeId, 'IN-1');
+    assert.doesNotMatch(CONTACT_SAFE_ERROR, /secret|webhook|HTTP|crm_unavailable/i);
+
+    const forward = leads.slice(leads.indexOf('export async function submitContactToLeads'));
+    assert.match(forward, /return \{ success: false, error: 'crm_unavailable' \}/);
+    assert.doesNotMatch(forward, /error: \(data && data\.error\)/);
+    assert.doesNotMatch(forward, /error: \(err && err\.message\)/);
+    assert.match(forward, /redactSecret/);
+    assert.match(contactApi, /contactDeliveryResult/);
+    assert.doesNotMatch(contactApi, /crmResult\.error/);
+    assert.doesNotMatch(contactApi, /gasResult\.error/);
+
+    assert.doesNotMatch(page, /X-Wix-Webhook-Secret|LEADS_WEBHOOK_SECRET/);
+    assert.doesNotMatch(page, /showError\(\(result/);
+    assert.doesNotMatch(page, /res\?\.error|result\.error/);
+    for (const rel of ['src/pages', 'src/public', 'src/lightboxes']) {
+        const dir = path.join(root, rel);
+        if (!fs.existsSync(dir)) continue;
+        for (const name of fs.readdirSync(dir)) {
+            if (!/\.(js|html)$/.test(name)) continue;
+            const src = fs.readFileSync(path.join(dir, name), 'utf8');
+            assert.doesNotMatch(src, /X-Wix-Webhook-Secret|LEADS_WEBHOOK_SECRET/, `${rel}/${name} exposes the CRM webhook secret`);
+        }
+    }
+});
