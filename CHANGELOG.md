@@ -6,6 +6,11 @@ Format: **[Date] — [Version] — [Category] — [Change]**
 
 ---
 
+### 2026-12-10 — v2.8.45 — Blog Generator Compliance Alignment & Voice Persona Sync
+
+- **Blog generator & calendar templates (`scripts/blog/generate_annual_calendar.py`, `scripts/blog/generate_october_november_calendar.py`, `scripts/blog/publish_due_posts.py`):** Removed banned quality-gate compliance triggers (`"Statutory 10% rates"` in SEO meta, `"15% statutory"` federal/immigration hold line, `"3 and 7 hours"` / `"2 to 4 hours"` speed claims, and `Rule 3.131` → `Rule 3.130`) so newly generated county/monthly blog posts pass the fail-closed compliance gate cleanly.
+- **GAS ElevenLabs voice persona (`backend-gas/ElevenLabs_AfterHoursAgent.js`, `backend-gas/ElevenLabs_WebhookHandler.js`, `scripts/test_gas_transfer_ring.mjs`):** Aligned all voice prompts and tests to **"Brendan"** (never `"Brendan's assistant"`).
+
 ### 2026-12-09 — v2.8.44 — Contact Form CRM Forwarding, Wix Studio uiVersion 739 & GAS V518
 
 - **Website Contact Form → Super CRM (`src/backend/leadsIntake.jsw`, `src/backend/contact-api.jsw`):** Added `submitContactToLeads()` and wired `submitContactForm()` to forward contact inquiries to `/api/webhooks/wix-intake` (`source: 'wix_contact'`, `form_type: 'contact_inquiry'`) in parallel with legacy GAS notifications, triggering Sheets ledger + Slack + immediate BlueBubbles/SMS staff alerts (`9365`, `7008`, `0178`).

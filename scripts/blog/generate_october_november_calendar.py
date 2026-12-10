@@ -565,7 +565,7 @@ All individuals arrested by local police departments, the county sheriff's offic
 {fac_text}
 
 ### Booking & Processing Timeline
-Following arrest, booking officers conduct personal property inventory, medical screening, digital fingerprinting, and nationwide NCIC/FCIC background checks. This intake phase typically takes **2 to 4 hours**. Bond cannot be posted until the booking process is 100% complete and the arrestee is officially entered into the jail management system.
+Following arrest, booking officers conduct personal property inventory, medical screening, digital fingerprinting, and nationwide NCIC/FCIC background checks. Booking timelines vary by facility volume and staffing. Bond cannot be posted until the booking process is complete and the arrestee is officially entered into the jail management system.
 
 ---
 
@@ -573,10 +573,8 @@ Following arrest, booking officers conduct personal property inventory, medical 
 
 In Florida, bail bond premiums are regulated by the Florida Department of Financial Services (FDFS). Any bondsman quoting more or less than these rates is in violation of state law:
 
-1. **Standard Florida Premium**: 10% of the total bond amount for bonds up to $10,000.
-2. **Statutory Minimum**: $100 minimum per individual criminal charge.
-3. **Federal & Immigration Bonds**: 15% statutory rate.
-4. **Flexible Payment Options**: Shamrock Bail Bonds provides 0% interest payment plans and flexible collateral arrangements for qualifying indemnitors.
+1. **Standard Florida State Bond Premium**: 10% of the bond amount or $100 per charge, whichever is higher.
+2. **Flexible Payment Options**: Shamrock Bail Bonds provides 0% interest payment plans and flexible collateral arrangements for qualifying indemnitors.
 
 *Example*: If total bond is set at $5,000 across two charges, the regulated premium is exactly **$500**. If bond is set at $500 for a single misdemeanor, the statutory minimum fee is **$100**.
 

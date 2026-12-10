@@ -311,7 +311,7 @@ def build_article_markdown(item: dict, pub_date: date) -> dict:
         slug = sanitize_slug(f"{c_name}-bail-bonds-guide")
         title = f"Bail Bonds in {c_name}: Complete {pub_date.year} Jail & Release Guide"
         seo_title = f"{c_name} Bail Bonds | {pub_date.year} Jail Release Guide"
-        meta_desc = f"Need bail bonds in {c_name}, FL? 24/7 licensed jail release guide for {fac} in {city}. Statutory 10% rates, digital intake. Call (239) 332-2245."
+        meta_desc = f"Need bail bonds in {c_name}, FL? 24/7 licensed jail release guide for {fac} in {city}. State-regulated premiums, digital intake. Call (239) 332-2245."
         category = "County Spotlight"
         image_key = item.get("image", "courthouse")
 
@@ -336,7 +336,6 @@ If your loved one has been booked into the **{fac}**, the family has to navigate
 In {c_name} and across Florida, bail bond premiums are strictly regulated by the Florida Department of Financial Services (FLDFS). Bail bond agencies cannot discount or mark up these statutory rates:
 
 *   **State bonds:** 10% of the bond amount or $100 per charge, whichever is higher.
-*   **Federal or Immigration Bonds:** 15% statutory premium.
 
 ---
 
@@ -352,7 +351,7 @@ In {c_name} and across Florida, bail bond premiums are strictly regulated by the
 ## 4. Frequently Asked Questions in {c_name}
 
 ### How long does release take at {fac}?
-Typically between **3 and 7 hours** after the surety bond is posted, depending on jail shift changes and processing volume.
+Release timing is controlled entirely by the jail and varies based on shift changes, intake volume, and any holds.
 
 ### Can I post bail if I live outside {c_name}?
 Yes. Shamrock Bail Bonds offers 100% remote digital paperwork via secure DocuSeal and smartphone ID verification.
@@ -636,7 +635,7 @@ def save_manifests(results: list[dict]):
         "# Shamrock Bail Bonds — 1-Year Florida Statewide Editorial Calendar",
         f"**Active Horizon:** November 6, 2026 – October 6, 2027",
         f"**Cadence:** 2 to 3 Posts per Week (~10-12 Posts/Month) · **Total Posts:** {len(results)}",
-        "**Compliance:** Fla. Stat. Chapters 648 & 903, Fla. R. Crim. P. 3.131",
+        "**Compliance:** Fla. Stat. Chapters 648 & 903, Fla. R. Crim. P. 3.130",
         "",
         "| # | Target Date | Topic / Locality | Category | Status | Draft ID | Hero Image |",
         "|---|---|---|---|---|---|---|",
