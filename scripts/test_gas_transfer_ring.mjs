@@ -105,7 +105,8 @@ check('prompt names all four ring lines and still speaks only the office number'
   assert(prompt.includes('Tell them the office is 239-332-2245.'), 'spoken office')
   assert(prompt.includes('Tell the caller the office is 239-332-2245.'), 'tool spoken office')
   assert(prompt.includes('Never say 727-295-2245'), 'never speak 727')
-  assert(prompt.includes('Never tell them to call 727-295-2245'), 'never give 727')
+  assert(prompt.includes('Never say 239-955-0301.'), 'never speak 955-0301')
+  assert(prompt.includes('Never tell them to call 727-295-2245 or 239-955-0301.'), 'never give 727 or 955')
   assert(!prompt.includes("Brendan's assistant"), 'persona is Brendan, never Brendan assistant')
   assert(prompt.includes('You are Brendan at Shamrock Bail Bonds in Fort Myers.'), 'brendan identity')
   assert(!prompt.includes(OLD_TWO), 'prompt still has two-number list')
@@ -171,6 +172,26 @@ check('missing tool secret does not invent a Dial and still alerts the ring', ()
   assert(body.status === 'transfer_requested', 'fallback when Dial cannot start')
   assert(body.message.includes('239-332-2245'), 'office number')
   assert(h.desk[0].message.includes(LABEL), 'desk ring')
+})
+
+check('Brendan persona is the same greeting in GAS, the push script, and the simulated tests', () => {
+  const greeting = 'Hi, this is Brendan at Shamrock Bail Bonds. How can I help?'
+  const banned = "Brendan's assistant"
+  const files = [
+    ['backend-gas/ElevenLabs_AfterHoursAgent.js', agentSrc],
+    ['backend-gas/ElevenLabs_WebhookHandler.js', webhookSrc],
+    ['scripts/push_shannon_agent.py', fs.readFileSync(path.join(root, 'scripts/push_shannon_agent.py'), 'utf8')],
+    ['scripts/shannon_simulated_tests.py', fs.readFileSync(path.join(root, 'scripts/shannon_simulated_tests.py'), 'utf8')],
+    ['scripts/test_tune_workflow.py', fs.readFileSync(path.join(root, 'scripts/test_tune_workflow.py'), 'utf8')],
+  ]
+  for (const [name, text] of files) {
+    assert(!text.includes(banned), name + ' still says ' + banned)
+  }
+  assert(agentSrc.includes('firstMessage: "' + greeting + '"'), 'agent firstMessage')
+  assert(webhookSrc.includes('var SHANNON_FIRST_MESSAGE = "' + greeting + '";'), 'webhook greeting')
+  assert(files[2][1].includes('def _extract_first_message'), 'push script reads the GAS greeting')
+  assert(files[2][1].includes('You are Brendan at Shamrock Bail Bonds.'), 'greet node persona')
+  assert(files[3][1].includes(greeting), 'simulated tests use the live greeting')
 })
 
 if (failed) {

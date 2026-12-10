@@ -137,7 +137,7 @@ def test_gather_can_route_to_id_upload():
     assert "request_id_photo" in out["nodes"]["n_a_gather"]["additional_prompt"]
 
 
-def test_greet_node_is_assistant_not_brendan_or_shannon():
+def test_greet_node_is_brendan_not_an_assistant():
     wf = {
         "nodes": {"n_greet": {"edge_order": ["e02"], "additional_prompt": "Shannon. this is Brendan."}},
         "edges": {},
@@ -145,11 +145,11 @@ def test_greet_node_is_assistant_not_brendan_or_shannon():
     out = _mod._tune_workflow(wf, "email_tid", "id_tid")
     text = out["nodes"]["n_greet"]["additional_prompt"]
     lowered = text.lower()
-    assert "brendan's assistant" in lowered
-    assert "not brendan himself" in lowered
+    assert "you are brendan at shamrock bail bonds" in lowered
+    assert "brendan's assistant" not in lowered
+    assert "not brendan himself" not in lowered
     assert "shannon" not in lowered
-    assert "this is brendan" not in lowered
-    assert _mod.FIRST_MESSAGE == "Hi, this is Brendan's assistant at Shamrock Bail Bonds. How can I help?"
+    assert _mod.FIRST_MESSAGE == "Hi, this is Brendan at Shamrock Bail Bonds. How can I help?"
     assert _mod.VOICE_ID == "2cx6OnG1GDLOtE8L9l9O"
     assert _mod.TTS_MODEL_ID == "eleven_flash_v2"
     assert _mod.TRANSFER_RING_E164 == (
@@ -164,6 +164,8 @@ def test_greet_node_is_assistant_not_brendan_or_shannon():
     guard = next(item for item in _mod.SHANNON_CUSTOM_GUARDRAILS if item["name"] == "Never send them to 727")
     assert "727-295-2245" in guard["prompt"]
     assert "Never 727-295-2245" in guard["prompt"]
+    assert "239-955-0301" in guard["prompt"]
+    assert "239-332-2245" in guard["prompt"]
 
 
 def test_sync_sources_match_live_greeting_and_ring():
@@ -171,11 +173,11 @@ def test_sync_sources_match_live_greeting_and_ring():
     agent = (root / "backend-gas" / "ElevenLabs_AfterHoursAgent.js").read_text(encoding="utf-8")
     webhook = (root / "backend-gas" / "ElevenLabs_WebhookHandler.js").read_text(encoding="utf-8")
     tests = (root / "scripts" / "shannon_simulated_tests.py").read_text(encoding="utf-8")
-    greeting = "Hi, this is Brendan's assistant at Shamrock Bail Bonds. How can I help?"
+    greeting = "Hi, this is Brendan at Shamrock Bail Bonds. How can I help?"
     for text in (agent, webhook, tests):
         assert greeting in text
-        assert "This is Brendan" not in text
-    assert "You are Brendan's assistant at Shamrock Bail Bonds in Fort Myers, not Brendan himself." in agent
+        assert ("Brendan" + "'s assistant") not in text
+    assert "You are Brendan at Shamrock Bail Bonds in Fort Myers." in agent
     assert "voiceId: '2cx6OnG1GDLOtE8L9l9O'" in agent
     assert "modelId: 'eleven_flash_v2'" in agent
     assert "Never tell them to call 727-295-2245." in agent
@@ -227,7 +229,7 @@ if __name__ == "__main__":
     test_present_node_prefers_paperwork_over_office()
     test_id_wait_before_paperwork_email()
     test_gather_can_route_to_id_upload()
-    test_greet_node_is_assistant_not_brendan_or_shannon()
+    test_greet_node_is_brendan_not_an_assistant()
     test_sync_sources_match_live_greeting_and_ring()
     test_greet_skips_blocking_history_lookup()
     test_workflow_transfer_node_is_office_not_0178()
