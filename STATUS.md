@@ -1,8 +1,8 @@
 # Portal Site — True Status
 
-> **Last verified:** 2026-12-07  
+> **Last verified:** 2026-12-10  
 > **Repo:** `Shamrock2245/shamrock-bail-portal-site` · branch `main`  
-> **Product URL:** `https://shamrockbailbonds.biz` (Live public site on Wix Studio, `uiVersion` 705 — auto-published from `main` via `.github/workflows/wix-deploy.yml`)  
+> **Product URL:** `https://shamrockbailbonds.biz` (Live public site on Wix Studio, `uiVersion` 739 — auto-published from `main` via `.github/workflows/wix-deploy.yml`)  
 > **Role:** Brand clipboard + GAS factory — **Shamrock’s Platform** factory layer  
 > **Platform prod checklist:** `shamrock-leads/docs/ECOSYSTEM_PROD_CHECKLIST.md`
 
@@ -12,9 +12,9 @@
 
 | Layer | Tech | Role |
 |---|---|---|
-| **Frontend (Public / Studio Live)** | Wix Studio / Velo (`src/`) | ✅ **Live on Wix Studio** (`shamrockbailbonds.biz`, site `a00e3857-675a-493b-91d8-a1dbc5e7c499`, `uiVersion` 705). |
-| **Backend Clipboard Services** | Wix Velo Backend (`src/backend/*.jsw`) | ✅ **Live on Wix Studio** — ID OCR, verbatim case hydrator, drafts, canonical sync, signing launchpad, ServiceAreas, session-bound portal reads, BlueBubbles/SMS controls, UTM attribution intake forwarding. Default surety is OSI. |
-| **Backend Factory** | Google Apps Script (`backend-gas/`, 190+ files) | ✅ **Live @517 (`V517`)** on both stable `/exec` deployments (`…CvP-Z`, `…Qa_DMg`) — webhook processing, TheCloser dry-run & portal resume URLs, review candidate opt-out/FTA/dedup guards, school unlocks, `test_gas_version_sync.mjs` synced. |
+| **Frontend (Public / Studio Live)** | Wix Studio / Velo (`src/`) | ✅ **Live on Wix Studio** (`shamrockbailbonds.biz`, site `a00e3857-675a-493b-91d8-a1dbc5e7c499`, `uiVersion` 739). |
+| **Backend Clipboard Services** | Wix Velo Backend (`src/backend/*.jsw`) | ✅ **Live on Wix Studio** — ID OCR, verbatim case hydrator, drafts, canonical sync, signing launchpad, ServiceAreas, session-bound portal reads, BlueBubbles/SMS controls, UTM attribution intake forwarding, and Contact Form → CRM forwarding (`contact-api.jsw` → `leadsIntake.jsw`). Default surety is OSI. |
+| **Backend Factory** | Google Apps Script (`backend-gas/`, 190+ files) | ✅ **Live @518 (`V518`) leads / @519 school** on both stable `/exec` deployments (`…CvP-Z`, `…Qa_DMg`) — webhook processing, aligned staff desk phones (`9365`/`7008`/`0178`), TheCloser dry-run & portal resume URLs, review candidate opt-out/FTA/dedup guards, school unlocks, `test_gas_version_sync.mjs` synced. |
 | **Related** | Netlify embeds & Mini-Apps | Netlify paperwork launchpad, Telegram WebApps, Bail School embed, Communication Preferences embed. |
 
 **Not** the student LMS (that is `shamrock-bail-school`).  
@@ -26,7 +26,7 @@
 
 | Area | Status |
 |---|---|
-| **Wix Studio Cutover & Public SEO/CRO** | ✅ **Live on `main`** — Studio `uiVersion` 705 live; 67-county + city + jail pages, quick facts SSR fix (`#text67`), county SMS button binding (`#smsBondsmanBtn`), WCAG AA button contrast & mobile dark-canvas sweep, dynamic county sitemap & `robots.txt` AI/LLM indexing, Service/FAQ JSON-LD, verbatim charge hydrator. |
+| **Wix Studio Cutover & Public SEO/CRO** | ✅ **Live on `main`** — Studio `uiVersion` 739 live (DOM order & accessibility pass + fail-closed blog quality gate `v2.8.43`); 67-county + city + jail pages, quick facts SSR fix (`#text67`), county SMS button binding (`#smsBondsmanBtn`), WCAG AA button contrast & mobile dark-canvas sweep, dynamic county sitemap & `robots.txt` AI/LLM indexing, Service/FAQ JSON-LD, verbatim charge hydrator. |
 | **UTM Attribution & GA4 Pipeline** | ✅ **Live on `main` (2026-12-07)** — Isomorphic capture & PII-free `CustomEvent` tracking (`src/public/attribution.js`, `masterPage.js`), live Wix Marketing Tags (`G-2GR9NGRNRF`, `GTM-M5HK4JZ`, Meta Pixel `878001080070717`), non-`ht` launchpad param forwarding, and CRM webhook persistence (`docs/ANALYTICS_TRACKING_PLAN.md`). |
 | **Netlify Embeds Parity & Hardening** | ✅ **Live on `main` (2026-12-03)** — Private/auth embed routes hardened with `noindex/no-store/no-referrer` (`netlify-embeds/_headers`), automated Netlify deploy workflow (`.github/workflows/deploy-netlify-embeds.yml`), byte-parity check (`test_netlify_embeds_parity.mjs`), and 20-endpoint live uptime probe (`check-live-site.mjs`). |
 | **Shannon Voice Direct ID Capture** | ✅ **Live on `main` (2026-12-02)** — `request_id_photo` and `check_id_upload` route directly to Hetzner FastAPI (`leads.shamrockbailbonds.biz/api/paperwork/shannon/*`) to eliminate GAS cold-start retries. |
@@ -36,7 +36,7 @@
 | **Bail School Education Management** | ✅ GAS unlock poller, SwipeSimple integration ($199 20hr / $649 120hr / $49 simulator) inside `shamrock-bail-school`; public Wix `/bail-school` displays "Pending course approval" pending FLDFS approval. |
 | **Security & Secrets Scrub** | ✅ Hardcoded secrets scrubbed; HMAC webhook signatures fail closed; GAS risk/Mini App/`caller_context` endpoints require `GAS_API_KEY`; BlueBubbles/SMS web methods owner-only. |
 | **MongoDB Atlas Event Logging** | ✅ `MongoLogger.gs` + `mongo_writer.py` logging business events to Atlas. |
-| **GAS Closer & Review Hardening** | ✅ **Live @517 (`V517`):** `TheCloser.js` dry-run mode + `/portal-landing` resume links; `NodeRedHandlers.js` review candidate DNC/FTA/dedup guards & limit clamping; VM behavioral test suite in CI. |
+| **GAS Closer, Staff Alerts & Review Hardening** | ✅ **Live @518 (`V518`):** `Shannon_PaperworkTools.js` staff desk phones aligned to `9365`/`7008`/`0178`; `TheCloser.js` dry-run mode + `/portal-landing` resume links; `NodeRedHandlers.js` review candidate DNC/FTA/dedup guards & limit clamping; VM behavioral test suite in CI. |
 
 ---
 

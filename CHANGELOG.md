@@ -6,6 +6,12 @@ Format: **[Date] — [Version] — [Category] — [Change]**
 
 ---
 
+### 2026-12-09 — v2.8.44 — Contact Form CRM Forwarding, Wix Studio uiVersion 739 & GAS V518
+
+- **Website Contact Form → Super CRM (`src/backend/leadsIntake.jsw`, `src/backend/contact-api.jsw`):** Added `submitContactToLeads()` and wired `submitContactForm()` to forward contact inquiries to `/api/webhooks/wix-intake` (`source: 'wix_contact'`, `form_type: 'contact_inquiry'`) in parallel with legacy GAS notifications, triggering Sheets ledger + Slack + immediate BlueBubbles/SMS staff alerts (`9365`, `7008`, `0178`).
+- **GAS `V518` & Staff Alert Alignment (`backend-gas/Shannon_PaperworkTools.js`, `backend-gas/Code.js`, `.gas-config.json`):** Aligned `SHANNON_STAFF_DESK_PHONES` to `+12397849365`, `+12393197008`, and `+12399550178`, bumped health version constant to `V518`, and redeployed onto both existing stable `/exec` deployment IDs (`@518` leads `…CvP-Z`, `@519` school `…Qa_DMg`).
+- **Wix Studio Sync (`wix.config.json`):** Synced and published Wix Studio `uiVersion` `739` (`Deploy to Wix` workflow green).
+
 ### 2026-12-09 — v2.8.43 — Blog auto-publisher: fail-closed pre-publish quality gate
 
 **Blog publisher (`scripts/blog/publish_due_posts.py`, `scripts/blog/quality_gate.py`, `scripts/blog/quality_gate_config.json`):**
