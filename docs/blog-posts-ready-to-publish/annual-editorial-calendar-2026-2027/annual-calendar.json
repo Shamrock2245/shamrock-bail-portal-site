@@ -160,7 +160,19 @@
     "category": "County Spotlight",
     "hero_image": "sarasota-county-jail-bail-bonds.jpg",
     "draft_id": "d4e7b4fe-cb17-440d-927d-af3660da08d5",
-    "status": "DRAFT_SCHEDULED"
+    "status": "PUBLISHED_LIVE",
+    "quality_gate": {
+      "decision": "WARN",
+      "checked_at": "2026-12-11T06:31:35.925802+00:00",
+      "reasons": [
+        "metadata.hero_reused: hero image also used by a post dated 2026-12-06 (within 14 days) (+2 more)",
+        "metadata.similar_title: title is 97% similar to another post",
+        "structure.meta_too_long: meta description is 184 chars (> 160)"
+      ],
+      "report": "docs/blog-posts-ready-to-publish/quality-gate-reports/d4e7b4fe-cb17-440d-927d-af3660da08d5.json"
+    },
+    "post_id": "d4e7b4fe-cb17-440d-927d-af3660da08d5",
+    "published_at": "2026-12-11T06:31:36.186667+00:00"
   },
   {
     "number": 16,

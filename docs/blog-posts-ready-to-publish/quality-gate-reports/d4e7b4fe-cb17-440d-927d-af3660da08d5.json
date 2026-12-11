@@ -1,0 +1,72 @@
+{
+  "post_id": "d4e7b4fe-cb17-440d-927d-af3660da08d5",
+  "title": "Bail Bonds in Clay County: Complete 2026 Jail & Release Guide",
+  "target_date": "2026-12-11",
+  "decision": "WARN",
+  "checked_at": "2026-12-11T06:31:35.925802+00:00",
+  "failures": [],
+  "warnings": [
+    {
+      "check": "metadata.hero_reused",
+      "severity": "warn",
+      "message": "hero image also used by a post dated 2026-12-06 (within 14 days) (+2 more)",
+      "evidence": "Bail Bonds in Flagler County: Complete 2026 Jail & Release Guide [published:5f20cfda-c1fd-4a0f-824f-007b69c86cf2]"
+    },
+    {
+      "check": "metadata.similar_title",
+      "severity": "warn",
+      "message": "title is 97% similar to another post",
+      "evidence": "Bail Bonds in Bay County: Complete 2027 Jail & Release Guide [draft:0a5fe3f8-05ab-462a-8d98-25e0bc31a493]"
+    },
+    {
+      "check": "structure.meta_too_long",
+      "severity": "warn",
+      "message": "meta description is 184 chars (> 160)"
+    }
+  ],
+  "scores": {
+    "similarity": {
+      "max_full_jaccard": 0.889,
+      "max_full_match": "Bail Bonds in Hamilton County: Complete 2027 Jail & Release Guide [draft:d8c1be08-259a-4a85-83b0-a976a5570420]",
+      "max_unique_jaccard": 0.632,
+      "max_unique_jaccard_match": "Bail Bonds in DeSoto County: Complete 2026 Jail & Release Guide [published:6aa3203d-851e-433b-b190-08b0b250c2e8]",
+      "max_unique_cosine": 0.426,
+      "max_unique_cosine_match": "Bail Bonds in Okeechobee County: Complete 2027 Jail & Release Guide [draft:487b75eb-7546-40c1-ae5d-715825694089]",
+      "copy_score": 0.111,
+      "copy_unique_containment": 0.625,
+      "copy_fact_containment": 0.111,
+      "copy_match": "Bail Bonds in Jefferson County: Complete 2027 Jail & Release Guide [draft:aa2bdbbc-57d9-4014-a77e-dec64f539bc6]",
+      "unique_words": 133,
+      "facts": 9,
+      "same_subject_fact_overlap": 0.222,
+      "same_subject_reverse_overlap": 0.143,
+      "same_subject_match": "Bail Bonds in Orange County: Complete 2026 Jail & Release Guide [published:300a64a7-4b75-4df6-85b4-8886b740a5c6]",
+      "body_words": 466,
+      "boilerplate_share": 0.715
+    },
+    "voice": {
+      "ai_phrases": [],
+      "ai_phrase_hits": 0,
+      "soft_phrases": {
+        "navigating": 1,
+        "institutional information": 1,
+        "executive summary": 1
+      },
+      "em_dash_per_1000": 0.0,
+      "sentences": 18,
+      "sentence_length_cv": 0.48,
+      "top_opener": "shamrock",
+      "top_opener_share": 0.11,
+      "max_consecutive_opener": 1,
+      "paragraph_length_cv": 0.62,
+      "fk_grade": 10.7,
+      "list_word_share": 0.23,
+      "headings_per_100_words": 1.5
+    },
+    "word_count": 466,
+    "links": {
+      "count": 0,
+      "checked": false
+    }
+  }
+}
