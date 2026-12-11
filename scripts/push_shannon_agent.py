@@ -6,6 +6,7 @@ from the environment or shamrock-leads/.env. Does not print secrets.
 """
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -609,12 +610,38 @@ def _ensure_pronunciation(tts: dict) -> dict:
     return tts
 
 
+def _kb_plain(value: str) -> str:
+    """Normalize KB text so HTML wrapping from ElevenLabs still compares equal."""
+    raw = html.unescape(str(value or ""))
+    raw = re.sub(r"(?i)<br\s*/?>", "\n", raw)
+    raw = re.sub(r"(?i)</p\s*>", "\n", raw)
+    raw = re.sub(r"<[^>]+>", " ", raw)
+    raw = raw.replace("\r\n", "\n").replace("\r", "\n")
+    raw = re.sub(r"[ \t\f\v]+", " ", raw)
+    raw = re.sub(r" *\n *", "\n", raw)
+    raw = re.sub(r"\n{2,}", "\n", raw)
+    return raw.strip()
+
+
+def _kb_same_content(local_text: str, live_text: str) -> bool:
+    """True only when the live document is the same words as the local file.
+
+    A heading check plus a length floor treated a longer old document as
+    current, so deleting release-time claims never refreshed RAG.
+    """
+    local = _kb_plain(local_text)
+    live = _kb_plain(live_text)
+    if not local or not live:
+        return False
+    return local == live
+
+
 def _ensure_knowledge_base(agent: dict) -> list[dict]:
     """Refresh Shannon RAG from docs/shannon-knowledge-base.txt.
 
     ElevenLabs KB text documents ignore `text` on PATCH (only `name` updates),
-    so compare against the live doc text and POST a new KB document + trigger
-    RAG indexing whenever the local file changed.
+    so compare the live document text to the local file and POST a new KB
+    document + trigger RAG indexing whenever the content changed.
     """
     prompt_cfg = ((agent.get("conversation_config") or {}).get("agent") or {}).get("prompt") or {}
     existing_kb = list(prompt_cfg.get("knowledge_base") or [])
@@ -638,9 +665,10 @@ def _ensure_knowledge_base(agent: dict) -> list[dict]:
         try:
             live_doc = _el_request("GET", f"/v1/convai/knowledge-base/{existing_id}")
             live_text = str(live_doc.get("extracted_inner_html") or live_doc.get("text") or "")
-            if "WHEN WILL MY LOVED ONE BE RELEASED?" in live_text and len(live_text) >= len(text) - 200:
+            if _kb_same_content(text, live_text):
                 print(f"Knowledge base {wanted_name} already current: {existing_id}")
                 return existing_kb
+            print(f"Knowledge base {wanted_name} content changed; uploading a new document")
         except Exception as exc:
             print("Knowledge base GET check skipped:", exc)
 
