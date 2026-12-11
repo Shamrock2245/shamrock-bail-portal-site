@@ -89,6 +89,9 @@ jobs:
       - name: County FAQ repeater (ygoim)
         run: node --import ./scripts/testing/register-extensionless.mjs scripts/testing/test-county-faq-ygoim.mjs
 
+      - name: County Pulse consumer
+        run: node scripts/test_county_pulse.mjs
+
       - name: JSON-LD structured data (T3)
         run: node --import ./scripts/testing/register-extensionless.mjs scripts/testing/test-jsonld-t3.mjs
 

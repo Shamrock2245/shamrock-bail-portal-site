@@ -6,6 +6,12 @@ Format: **[Date] — [Version] — [Category] — [Change]**
 
 ---
 
+### 2026-12-11 — v2.8.47 — County Pulse on Florida county pages
+
+- **County Pulse (`src/public/countyPulse.js`, `src/pages/Florida Counties (Item).ygoim.js`):** The Florida county item page now reads `GET https://leads.shamrockbailbonds.biz/api/public/county-pulse/{slug}` in the browser. A 4 second timeout, HTTP 404, network failure, bad JSON, or `unavailable: true` leaves the page on its CMS copy. Booking counts render only as a positive whole number, so a suppressed or empty count is omitted instead of showing 0 or null. A bond range renders only when the payload has a real median or typical min and max. Verified CMS jail, courthouse, and first-appearance text stays in place; the API fills a field only when that CMS field is empty. The Lee API address that labels the Downtown MLK Blvd jail as Core is not written over the verified Downtown / Ortiz split, and that swapped label is corrected when the API string is the only address we have. `typical_release_window` is not rendered. First appearance cites Fla. R. Crim. P. 3.130. The office line stays on the optional Shamrock office slot with `Office walk-in hours Mon–Fri 9–5 · Phones answered 24/7`.
+- **Tests:** `scripts/test_county_pulse.mjs` covers slug normalization, the Lee, Collier, and Miami-Dade payload shapes, unavailable, 404, timeout, and the facility fallback. It runs in `npm test` and in PR CI.
+- **Quick facts:** A CMS jail or courthouse row that has a name and no address keeps that name and gains the API address on the same row. A verified address already on the row is not replaced.
+
 ### 2026-12-10 — v2.8.46 — Harden the 12/10 persona, blog templates, and contact forward
 
 - **Voice persona:** `scripts/push_shannon_agent.py` now reads `firstMessage` from `ElevenLabs_AfterHoursAgent.js` and the greet node says Brendan. Simulated-test greetings match. The spoken office number stays 239-332-2245. The prompt and the 727 guardrail tell Brendan not to say 239-955-0301. The four-line transfer ring is unchanged.

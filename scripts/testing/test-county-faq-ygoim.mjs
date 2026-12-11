@@ -74,6 +74,20 @@ registerHooks({
                 shortCircuit: true
             };
         }
+        if (specifier === 'public/countyPulse') {
+            const src = [
+                'export function normalizeCountySlug(v){return String(v||"").toLowerCase();}',
+                'export function fetchCountyPulse(){return Promise.resolve({ok:false,status:"empty",payload:null,slug:""});}',
+                'export function formatCountyPulse(){return {summary:"",heading:"",lines:[],facts:[],bookings24h:{visible:false,text:""},bookings7d:{visible:false,text:""},bondRange:{visible:false,text:""},jail:{visible:false,text:""},courthouse:{visible:false,text:""},firstAppearance:{visible:false,text:""},office:{visible:false,text:""}};}',
+                'export function verifiedFacilityFromCountyItem(){return {};}',
+                'export function mergePulseFacts(facts){return Array.isArray(facts)?facts:[];}',
+                'export const COUNTY_PULSE_OPTIONAL_IDS={section:"#countyPulseSection",heading:"#countyPulseHeading",text:"#countyPulseText",bookings24h:"#countyPulseBookings24h",bookings7d:"#countyPulseBookings7d",bondRange:"#countyPulseBondRange",jail:"#countyPulseJail",courthouse:"#countyPulseCourthouse",firstAppearance:"#countyPulseFirstAppearance",office:"#countyPulseOffice"};'
+            ].join('');
+            return {
+                url: 'data:text/javascript,' + encodeURIComponent(src),
+                shortCircuit: true
+            };
+        }
         return nextResolve(specifier, context);
     }
 });
