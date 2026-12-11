@@ -11,6 +11,15 @@
  * Element IDs for Brendan to confirm in Studio:
  * - Dynamic dataset ID: #dynamicDataset (or #countyDataset)
  * - Repeater child text IDs inside #countyFaqRepeater: #faqQuestion (title) and #faqAnswer (answer)
+ *
+ * County Pulse reuses the quick-facts repeater already on the canvas:
+ * - #text67, #leeAnswersRepeater, #leeAnswerQuestion, #leeAnswerText, #leeAnswersSection
+ * Optional slots (not on the canvas; missing ids are no-ops) live in
+ * COUNTY_PULSE_OPTIONAL_IDS in public/countyPulse.js:
+ * #countyPulseSection, #countyPulseHeading, #countyPulseText,
+ * #countyPulseBookings24h, #countyPulseBookings7d, #countyPulseBondRange,
+ * #countyPulseJail, #countyPulseCourthouse, #countyPulseFirstAppearance,
+ * #countyPulseOffice
  */
 
 import wixData from 'wix-data';
@@ -24,6 +33,13 @@ import { buildFloridaCountyDirectoryHtml, buildLocalLinksHtml, FLORIDA_CITY_PAGE
 import { applyAaButtonFill, AA_BUTTONS } from 'public/aaButtonFill';
 import { applyLeeDowntownBooking, softenLeeCountyPage } from 'public/sanitizeLandingCopy';
 import { trackGa4CustomEvent } from 'public/attribution';
+import {
+    fetchCountyPulse,
+    formatCountyPulse,
+    mergePulseFacts,
+    verifiedFacilityFromCountyItem,
+    COUNTY_PULSE_OPTIONAL_IDS
+} from 'public/countyPulse';
 
 // Hero and about candidates from the classic county template. Studio Layers
 // does not have these ids. Each lookup is guarded, so a missing element is a no-op.
@@ -912,11 +928,112 @@ export function reapplyAfterDatasetBinding($wFn, element, applyFn, datasetSelect
 }
 
 /**
+ * Fill one optional County Pulse text slot. A missing id is a no-op.
+ * Hidden stats collapse so a placeholder cannot show 0 or null.
+ * @param {Function} $wFn
+ * @param {string} selector
+ * @param {string} text
+ * @param {boolean} visible
+ */
+function paintPulseSlot($wFn, selector, text, visible) {
+    const node = safeSelect($wFn, selector);
+    if (!node) return;
+    try {
+        if (!visible || !text) {
+            collapseNode(node);
+            return;
+        }
+        if ('text' in node) node.text = text;
+        expandNode(node);
+    } catch (e) { /* optional pulse element */ }
+}
+
+/**
+ * Optional Studio elements. The live page does not have these ids yet.
+ * @param {Function} $wFn
+ * @param {object} view
+ */
+function paintCountyPulseElements($wFn, view) {
+    if (!view) return;
+    const ids = COUNTY_PULSE_OPTIONAL_IDS;
+    paintPulseSlot($wFn, ids.heading, view.heading, !!view.heading);
+    paintPulseSlot($wFn, ids.text, view.summary, !!view.summary);
+    paintPulseSlot($wFn, ids.bookings24h, view.bookings24h && view.bookings24h.text, !!(view.bookings24h && view.bookings24h.visible));
+    paintPulseSlot($wFn, ids.bookings7d, view.bookings7d && view.bookings7d.text, !!(view.bookings7d && view.bookings7d.visible));
+    paintPulseSlot($wFn, ids.bondRange, view.bondRange && view.bondRange.text, !!(view.bondRange && view.bondRange.visible));
+    paintPulseSlot($wFn, ids.jail, view.jail && view.jail.text, !!(view.jail && view.jail.visible));
+    paintPulseSlot($wFn, ids.courthouse, view.courthouse && view.courthouse.text, !!(view.courthouse && view.courthouse.visible));
+    paintPulseSlot($wFn, ids.firstAppearance, view.firstAppearance && view.firstAppearance.text, !!(view.firstAppearance && view.firstAppearance.visible));
+    paintPulseSlot($wFn, ids.office, view.office && view.office.text, !!(view.office && view.office.visible));
+    const section = safeSelect($wFn, ids.section);
+    if (!section) return;
+    try {
+        if (view.summary) expandNode(section);
+        else collapseNode(section);
+    } catch (e) { /* optional pulse section */ }
+}
+
+/**
+ * Fetch County Pulse and merge it into the quick-facts repeater.
+ * CMS jail, court, and phone rows stay. The fetch cannot reject the page.
+ * @param {Function} $wFn
+ * @param {object} item
+ * @param {object} targets
+ * @param {any} repeater
+ * @param {object} [pulseOptions]
+ */
+async function applyCountyPulseToPage($wFn, item, targets, repeater, pulseOptions) {
+    const verified = verifiedFacilityFromCountyItem(item);
+    const slugInput = (targets && (targets.relatedCounty || targets.countyName))
+        || (item && (item.countyName || item.countySlug))
+        || '';
+    const countyLabel = (targets && (targets.pageLabel || targets.relatedCounty || targets.countyName)) || '';
+    let fetched = { ok: false, status: 'network_error', payload: null, slug: '' };
+    try {
+        fetched = await fetchCountyPulse(slugInput, pulseOptions);
+    } catch (e) {
+        fetched = { ok: false, status: 'network_error', payload: null, slug: '' };
+    }
+    if (!fetched || typeof fetched !== 'object') {
+        fetched = { ok: false, status: 'network_error', payload: null, slug: '' };
+    }
+    const view = formatCountyPulse(fetched.payload, verified, {
+        status: fetched.status,
+        slug: fetched.slug,
+        countyLabel: countyLabel
+    });
+    const merged = mergePulseFacts(buildLocationQuickFacts(item), view);
+    if (repeater && merged.length) {
+        const applyFacts = () => {
+            if (!refillRepeaterData(repeater, merged)) return;
+            expandNode(repeater);
+            const qfSection = safeSelect($wFn, '#leeAnswersSection');
+            addCustomClass(qfSection, 'county-quickfacts-section');
+            expandNode(qfSection);
+        };
+        try {
+            applyFacts();
+            reapplyAfterDatasetBinding($wFn, repeater, applyFacts);
+        } catch (e) { /* CMS facts already painted */ }
+    }
+    try { paintCountyPulseElements($wFn, view); } catch (e) { /* optional elements */ }
+    // unknown_county and unavailable are normal for a county the feed does not
+    // publish. Timeouts and transport failures are the ones worth a console line.
+    if (fetched.status === 'timeout' || fetched.status === 'network_error' || fetched.status === 'http_error' || fetched.status === 'malformed') {
+        console.warn('[County Pulse]', fetched.status, fetched.slug || '');
+    }
+}
+
+/**
  * Location answers heading and repeater, local links, neighbor links,
  * the How bail works button and the Call the jail button.
  * Every element is looked up safely; a missing id is a no-op.
+ * @param {Function} [$wFn]
+ * @param {typeof wixData} [dataApi]
+ * @param {typeof wixLocationFrontend} [locApi]
+ * @param {{fetch?: Function, timeoutMs?: number}} [pulseOptions] test hook; the page omits it
  */
-export async function paintLocationSections($wFn = $w, dataApi = wixData, locApi = wixLocationFrontend) {
+export async function paintLocationSections($wFn = $w, dataApi = wixData, locApi = wixLocationFrontend, pulseOptions = undefined) {
     const item = await readCurrentFloridaCountyItem($wFn, dataApi, locApi);
     if (!item) return;
     const targets = buildCountyFaqFilterTargets(item);
@@ -950,6 +1067,11 @@ export async function paintLocationSections($wFn = $w, dataApi = wixData, locApi
             collapseNode(safeSelect($wFn, '#leeAnswersSection'));
         }
     }
+
+    // Starts immediately so the neighbor-county query can overlap the pulse fetch.
+    const pulseTask = applyCountyPulseToPage($wFn, item, targets, repeater, pulseOptions).catch((err) => {
+        console.warn('[County Pulse] skipped', err && err.message ? err.message : '');
+    });
 
     const about = safeSelect($wFn, '#countyAboutText');
     const localLinks = buildLocalLinksHtml(targets.countySlug);
@@ -1033,6 +1155,8 @@ export async function paintLocationSections($wFn = $w, dataApi = wixData, locApi
             }
         } catch (e) { /* noop */ }
     }
+
+    await pulseTask;
 }
 
 export const COUNTY_SMS_URL = 'sms:+12399550178';
