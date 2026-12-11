@@ -104,7 +104,78 @@ def test_knowledge_base_is_current_and_covers_release_timelines():
     assert "NEVER promise an exact release time" in kb or "NEVER promise a defendant will be released" in kb
     assert "say and transfer to (239) 955-0301" not in kb
     assert "The live desk is (239) 955-0301" not in kb
+    assert "955-0301" not in kb
     assert "(239) 332-2245" in kb
+    assert "(239) 955-0178" in kb
+    assert "Office walk-in hours Mon–Fri 9–5 · Phones answered 24/7" in kb
+    assert "since 2012" in kb
+    assert "2115 Dr. Martin Luther King Jr. Blvd" in kb
+    assert "2501 Ortiz" not in kb
+    assert "depends on the jail and its booking process" in kb
+    for banned in (
+        "1 to 4 hours",
+        "1 to 3 hours",
+        "2 to 6 hours",
+        "2 to 5 hours",
+        "4 to 8",
+        "3 to 6",
+        "10 to 15 minutes",
+        "Typical Release Window",
+    ):
+        assert banned not in kb, banned
+
+
+def test_kb_refresh_compares_content_not_length():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "push_shannon_agent",
+        ROOT / "scripts" / "push_shannon_agent.py",
+    )
+    mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(mod)
+
+    local = (ROOT / "docs" / "shannon-knowledge-base.txt").read_text(encoding="utf-8")
+    stale = local.replace(
+        "How long that takes depends on the jail and its booking process.",
+        "typically 1 to 4 hours after arrest. " * 40,
+        1,
+    )
+    assert "WHEN WILL MY LOVED ONE BE RELEASED?" in stale
+    assert len(stale) > len(local)
+    assert len(stale) >= len(local) - 200
+    assert mod._kb_same_content(local, stale) is False
+    assert mod._kb_same_content(local, local) is True
+    assert mod._kb_same_content(local, "") is False
+    wrapped = "<p>" + html_escape_newlines(local) + "</p>"
+    assert mod._kb_same_content(local, wrapped) is True
+    source = (ROOT / "scripts" / "push_shannon_agent.py").read_text(encoding="utf-8")
+    assert "len(live_text) >= len(text) - 200" not in source
+    assert "_kb_same_content(text, live_text)" in source
+
+
+def html_escape_newlines(value: str) -> str:
+    return value.replace("\n", "<br>")
+
+
+def test_voice_prompts_do_not_promise_release_hours():
+    prompt = _prompt()
+    assert "two to six hours" not in prompt
+    assert "released right away" not in prompt
+    assert "without sitting in a jail cell" not in prompt
+    assert "depends on the jail and its booking process" in prompt
+    assert "Office walk-in hours are Monday through Friday, 9 to 5" in prompt
+    push = PUSH
+    assert "1 to 3 hours" not in push
+    assert "2-6 hours" not in push
+    assert "4-8+" not in push
+    secondary = (ROOT / "scripts" / "sync_secondary_voice_agents.py").read_text(encoding="utf-8")
+    assert "1–4 hours" not in secondary
+    assert "1 a 4 horas" not in secondary
+    assert "2–6 hours" not in secondary
+    assert "2 a 6 horas" not in secondary
+    assert "10–15 minutos" not in secondary
 
 
 if __name__ == "__main__":
@@ -119,4 +190,6 @@ if __name__ == "__main__":
     test_premium_accepts_bond_amount_alias()
     test_send_sms_uses_e164_and_blocks_727()
     test_knowledge_base_is_current_and_covers_release_timelines()
+    test_kb_refresh_compares_content_not_length()
+    test_voice_prompts_do_not_promise_release_hours()
     print("ok")

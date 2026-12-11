@@ -6,6 +6,7 @@ from the environment or shamrock-leads/.env. Does not print secrets.
 """
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -284,8 +285,8 @@ def _tune_workflow(wf: dict, email_tid: str, id_tid: str, check_tid: str = "") -
         )
     if "n_a_notset" in nodes:
         nodes["n_a_notset"]["additional_prompt"] = (
-            "Explain honestly why bond is not set yet or why a very recent arrest may take 1 to 3 hours to appear "
-            "on county feeds. Mention First Appearance within 24 hours under Florida law and any DUI 8-hour, "
+            "Explain honestly why bond is not set yet or why a very recent arrest may not appear on county feeds yet. "
+            "Booking timing depends on the jail and its booking process. Do not give an hour range. Mention First Appearance within 24 hours under Florida law and any DUI 8-hour, "
             "domestic violence, or VOP hold from release_guidance. Never promise a release time. Offer TWO clear "
             "choices: (1) take their information right now to get a head start on intake and paperwork, OR "
             "(2) schedule a callback once bond is set."
@@ -365,7 +366,7 @@ def _tune_workflow(wf: dict, email_tid: str, id_tid: str, check_tid: str = "") -
         nodes["n_c_general"]["additional_prompt"] = (
             "Answer using the knowledge base and live tools. For questions about when a loved one will be released, "
             "call check_inmate_status if they give a name/county, explain booking -> First Appearance (within 24h) -> "
-            "paperwork & posting -> jail release processing (typically 2-6 hours in SWFL, 4-8+ hours in metro jails), "
+            "paperwork & posting -> jail release processing (timing depends on the jail and its booking process; never give an hour range), "
             "mention DUI 8-hour / domestic violence / VOP holds if relevant, and NEVER promise an exact release time. "
             "Use send_directions for jail/court addresses and schedule_office_visit for 1528 Broadway visits. "
             "Never recommend a specific attorney. Never give legal advice. Office landline is 239-332-2245. "
@@ -609,12 +610,38 @@ def _ensure_pronunciation(tts: dict) -> dict:
     return tts
 
 
+def _kb_plain(value: str) -> str:
+    """Normalize KB text so HTML wrapping from ElevenLabs still compares equal."""
+    raw = html.unescape(str(value or ""))
+    raw = re.sub(r"(?i)<br\s*/?>", "\n", raw)
+    raw = re.sub(r"(?i)</p\s*>", "\n", raw)
+    raw = re.sub(r"<[^>]+>", " ", raw)
+    raw = raw.replace("\r\n", "\n").replace("\r", "\n")
+    raw = re.sub(r"[ \t\f\v]+", " ", raw)
+    raw = re.sub(r" *\n *", "\n", raw)
+    raw = re.sub(r"\n{2,}", "\n", raw)
+    return raw.strip()
+
+
+def _kb_same_content(local_text: str, live_text: str) -> bool:
+    """True only when the live document is the same words as the local file.
+
+    A heading check plus a length floor treated a longer old document as
+    current, so deleting release-time claims never refreshed RAG.
+    """
+    local = _kb_plain(local_text)
+    live = _kb_plain(live_text)
+    if not local or not live:
+        return False
+    return local == live
+
+
 def _ensure_knowledge_base(agent: dict) -> list[dict]:
     """Refresh Shannon RAG from docs/shannon-knowledge-base.txt.
 
     ElevenLabs KB text documents ignore `text` on PATCH (only `name` updates),
-    so compare against the live doc text and POST a new KB document + trigger
-    RAG indexing whenever the local file changed.
+    so compare the live document text to the local file and POST a new KB
+    document + trigger RAG indexing whenever the content changed.
     """
     prompt_cfg = ((agent.get("conversation_config") or {}).get("agent") or {}).get("prompt") or {}
     existing_kb = list(prompt_cfg.get("knowledge_base") or [])
@@ -638,9 +665,10 @@ def _ensure_knowledge_base(agent: dict) -> list[dict]:
         try:
             live_doc = _el_request("GET", f"/v1/convai/knowledge-base/{existing_id}")
             live_text = str(live_doc.get("extracted_inner_html") or live_doc.get("text") or "")
-            if "WHEN WILL MY LOVED ONE BE RELEASED?" in live_text and len(live_text) >= len(text) - 200:
+            if _kb_same_content(text, live_text):
                 print(f"Knowledge base {wanted_name} already current: {existing_id}")
                 return existing_kb
+            print(f"Knowledge base {wanted_name} content changed; uploading a new document")
         except Exception as exc:
             print("Knowledge base GET check skipped:", exc)
 
