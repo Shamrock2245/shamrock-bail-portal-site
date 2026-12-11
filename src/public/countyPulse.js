@@ -461,7 +461,9 @@ export function formatCountyPulse(payload, verified, meta) {
         jail: {
             visible: !!jailLine || !!phoneLine,
             name: jailName.value,
+            nameSource: jailName.source,
             address: jailAddress.value,
+            addressSource: jailAddress.source,
             phone: jailPhone.value,
             text: [jailLine, phoneLine].filter(Boolean).join('\n'),
             source: jailName.source || jailAddress.source || ''
@@ -469,7 +471,9 @@ export function formatCountyPulse(payload, verified, meta) {
         courthouse: {
             visible: !!courtLine,
             name: courtName.value,
+            nameSource: courtName.source,
             address: courtAddress.value,
+            addressSource: courtAddress.source,
             text: courtLine,
             source: courtName.source || courtAddress.source || ''
         },
@@ -488,26 +492,65 @@ export function formatCountyPulse(payload, verified, meta) {
 }
 
 /**
+ * A CMS row that already has a name keeps that name. An API address is added
+ * only when the row does not already contain it.
+ * @param {string} answer
+ * @param {string} name
+ * @param {string} address
+ * @returns {string}
+ */
+function enrichFacilityAnswer(answer, name, address) {
+    const current = String(answer || '').trim();
+    const addr = String(address || '').trim();
+    if (!current || !addr || current.indexOf(addr) !== -1) return current;
+    const verifiedName = String(name || '').trim();
+    if (verifiedName && current.indexOf(verifiedName) === 0) {
+        return verifiedName + ', ' + addr + current.slice(verifiedName.length);
+    }
+    return current + ', ' + addr;
+}
+
+/**
  * Keep CMS quick facts. Add pulse rows the page does not already show.
- * Premium stays last. Facility rows from the API are skipped when the CMS
- * row is already there, so a worse API address cannot replace verified copy.
+ * When a CMS jail or courthouse row has a name and no address, the API
+ * address is written into that same row. A verified address is left as the
+ * CMS row wrote it, so a worse API string cannot replace it.
+ * Premium stays last.
  * @param {Array<object>} cmsFacts
  * @param {object} view
  * @returns {Array<object>}
  */
 export function mergePulseFacts(cmsFacts, view) {
-    const facts = Array.isArray(cmsFacts) ? cmsFacts.filter((row) => row && row.answer) : [];
+    const facts = Array.isArray(cmsFacts) ? cmsFacts.filter((row) => row && row.answer).map((row) => Object.assign({}, row)) : [];
     const pulseFacts = view && Array.isArray(view.facts) ? view.facts : [];
     const hasId = (id) => facts.some((row) => row._id === id);
     const mentions = (re) => facts.some((row) => re.test(String(row.question || '')) || re.test(String(row.answer || '')));
+
+    function fillMissingAddress(matchId, questionRe, place) {
+        if (!place || place.addressSource !== 'pulse' || !place.address) return;
+        for (let i = 0; i < facts.length; i++) {
+            const row = facts[i];
+            const hit = row._id === matchId || questionRe.test(String(row.question || ''));
+            if (!hit) continue;
+            const next = enrichFacilityAnswer(row.answer, place.name, place.address);
+            if (next !== row.answer) facts[i] = Object.assign({}, row, { answer: next });
+            return;
+        }
+    }
 
     for (let i = 0; i < pulseFacts.length; i++) {
         const fact = pulseFacts[i];
         if (!fact || !fact.answer || !fact._id) continue;
         if (hasId(fact._id)) continue;
-        if (fact._id === 'qf-pulse-jail' && (hasId('qf-jail') || mentions(/where are people booked/i))) continue;
+        if (fact._id === 'qf-pulse-jail' && (hasId('qf-jail') || mentions(/where are people booked/i))) {
+            fillMissingAddress('qf-jail', /where are people booked/i, view && view.jail);
+            continue;
+        }
         if (fact._id === 'qf-pulse-phone' && (hasId('qf-phone') || mentions(/jail phone/i))) continue;
-        if (fact._id === 'qf-pulse-court' && (hasId('qf-court') || mentions(/^court$/i))) continue;
+        if (fact._id === 'qf-pulse-court' && (hasId('qf-court') || mentions(/^court$/i))) {
+            fillMissingAddress('qf-court', /^court$/i, view && view.courthouse);
+            continue;
+        }
         if (fact._id === 'qf-pulse-fa' && mentions(/first appearance/i)) continue;
         facts.push({
             _id: fact._id,

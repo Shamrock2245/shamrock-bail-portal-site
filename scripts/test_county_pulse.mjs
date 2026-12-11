@@ -218,6 +218,54 @@ test('Lee response shows the 7-day count and bond range, hides the null 24-hour 
     assert.equal(JSON.stringify(merged).includes('null'), false);
 });
 
+test('a CMS name-only jail or courthouse row gains the API address and keeps the verified name', () => {
+    const view = formatCountyPulse(COLLIER_API, {
+        jailName: 'Naples Jail Center',
+        jailAddress: '',
+        courthouseName: 'Collier County Courthouse',
+        courthouseAddress: ''
+    }, { status: 'ok', countyLabel: 'Collier County' });
+    assert.equal(view.jail.nameSource, 'verified');
+    assert.equal(view.jail.addressSource, 'pulse');
+    assert.equal(view.jail.address, '3347 Tamiami Trail E., Naples, FL 34112');
+    assert.equal(view.courthouse.nameSource, 'verified');
+    assert.equal(view.courthouse.addressSource, 'pulse');
+
+    const cms = [
+        { _id: 'qf-jail', question: 'Where are people booked?', answer: 'Naples Jail Center' },
+        { _id: 'qf-court', question: 'Court', answer: 'Collier County Courthouse · 20th Judicial Circuit' },
+        { _id: 'qf-premium', question: 'Bail bond premium', answer: '10% of the bond amount, set by Florida law, with a $100 minimum per charge' }
+    ];
+    const merged = mergePulseFacts(cms, view);
+    assert.equal(cms[0].answer, 'Naples Jail Center');
+    const jail = merged.find((row) => row._id === 'qf-jail');
+    const court = merged.find((row) => row._id === 'qf-court');
+    assert.equal(jail.answer, 'Naples Jail Center, 3347 Tamiami Trail E., Naples, FL 34112');
+    assert.equal(court.answer, 'Collier County Courthouse, 3315 Tamiami Trail E., Naples, FL 34112 · 20th Judicial Circuit');
+    assert.equal(merged.some((row) => row._id === 'qf-pulse-jail'), false);
+    assert.equal(merged.some((row) => row._id === 'qf-pulse-court'), false);
+    assert.equal(merged.find((row) => row._id === 'qf-pulse-phone').answer.includes('(239) 252-9300'), true);
+    assert.equal(merged[merged.length - 1]._id, 'qf-premium');
+
+    const leeNameOnly = formatCountyPulse(LEE_API, {
+        jailName: 'Lee County Jail',
+        jailAddress: '',
+        courthouseName: 'Lee County Justice Center',
+        courthouseAddress: '1700 Monroe St., Fort Myers, FL 33901'
+    }, { status: 'ok', countyLabel: 'Lee County' });
+    const leeMerged = mergePulseFacts([
+        { _id: 'qf-jail', question: 'Where are people booked?', answer: 'Lee County Jail' },
+        { _id: 'qf-court', question: 'Court', answer: 'Lee County Justice Center, 1700 Monroe St., Fort Myers, FL 33901' }
+    ], leeNameOnly);
+    const leeJail = leeMerged.find((row) => row._id === 'qf-jail');
+    const leeCourt = leeMerged.find((row) => row._id === 'qf-court');
+    assert.equal(leeJail.answer.indexOf('Lee County Jail'), 0);
+    assert.match(leeJail.answer, /Downtown Jail: 2115 Dr\. Martin Luther King Jr\. Blvd\./);
+    assert.equal(/Martin Luther King[^.]{0,80}\(Core\)/.test(leeJail.answer), false);
+    assert.equal(leeCourt.answer, 'Lee County Justice Center, 1700 Monroe St., Fort Myers, FL 33901');
+    assert.equal(leeCourt.answer.includes('Ortiz'), false);
+});
+
 test('Lee API address is clarified only when verified copy is missing', () => {
     const view = formatCountyPulse(LEE_API, {}, { status: 'ok', countyLabel: 'Lee County' });
     assert.equal(view.jail.address, LEE_JAIL_ADDRESS_CLARIFIED);
