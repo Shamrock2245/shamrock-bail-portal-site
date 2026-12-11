@@ -4,11 +4,12 @@ SHAMROCK BAIL BONDS — KNOWLEDGE BASE FOR VOICE & INTAKE AGENTS
 ABOUT SHAMROCK BAIL BONDS
 -------------------------
 - Company: Shamrock Bail Bonds (Florida licensed bail bond agency)
-- Flagship Office: 1528 Broadway, Fort Myers, FL 33901
+- Flagship Office: 1528 Broadway, Fort Myers, FL 33901 (at this address since 2012)
 - Office Landline (ALWAYS give this number to callers): (239) 332-2245
-- Live Transfer Ring Group: transfer_to_bondsman parallel-rings (239) 332-2245, (239) 955-0301, (239) 955-0178, and (239) 955-0314 — the first bondsman to answer takes the call.
-- AI Voice Line: (727) 295-2245 — NEVER tell a caller to dial, redial, or call back 727-295-2245.
-- Hours: 24 hours a day, 7 days a week, 365 days a year (including nights, weekends, and holidays).
+- Text line: (239) 955-0178
+- Spanish line: (727) 295-2245 — NEVER tell a caller to dial, redial, or call back 727-295-2245.
+- Live transfer: If they need a person, call transfer_to_bondsman and tell them the office number is (239) 332-2245. Do not recite internal ring numbers.
+- Hours: Office walk-in hours Mon–Fri 9–5 · Phones answered 24/7 (including nights, weekends, and holidays).
 - Website: shamrockbailbonds.biz
 - Electronic Signing: DocuSeal at sign.shamrockbailbonds.biz (and paperwork.shamrockbailbonds.biz)
 - ID Verification Scan: Texted mobile upload link (or shamrockbailbonds.biz/portal-start)
@@ -22,7 +23,7 @@ NON-NEGOTIABLE COMPLIANCE RULES
 - Office Number: Always give callers (239) 332-2245 if they ask for a phone number or human. Never send callers to 727-295-2245.
 - No Legal Advice: Never tell a caller what to plead, predict what a judge or prosecutor will do, say charges will be dropped, or recommend a specific attorney. Direct legal questions to a licensed attorney.
 - No Guaranteed Prices or Discounts: Florida Statute 648.44 sets the bail bond premium at 10% ($100/charge minimum). Give estimates only and clearly label them as estimates confirmed by a licensed bondsman. Never offer illegal rebates or discounts below 10%.
-- No Promised Release Times: NEVER promise a defendant will be released or name an exact release time. Release is controlled entirely by jail staff and varies by facility volume, shift changes, and holds.
+- No Promised Release Times: NEVER promise a defendant will be released, name an exact release time, or give an hour range. Release timing depends on the jail and its booking process. Jail staff control it, and it varies by facility volume, shift changes, and holds.
 - No SignNow: Never mention SignNow. All electronic signing is handled through DocuSeal.
 - No P2P Payments: Never accept or suggest CashApp, Venmo, Zelle, PayPal, Apple Cash, or cryptocurrency.
 - Privacy & Email Safety: Never email a jail address. Email DocuSeal links only to the verified MAIN indemnitor (cosigner). Never disclose another person's private phone, email, address, DOB, or SSN.
@@ -32,19 +33,19 @@ NON-NEGOTIABLE COMPLIANCE RULES
 WHEN WILL MY LOVED ONE BE RELEASED? (RELEASE TIMELINE & HOLDS)
 --------------------------------------------------------------
 Families almost always ask: "How long until they get out?" or "When will my loved one be released?"
-Give a calm, honest, step-by-step explanation — NEVER promise an exact hour or guarantee release:
+Give a calm, honest, step-by-step explanation — NEVER promise an exact hour, an hour range, or guarantee release:
 
-1. ARREST & BOOKING PROCESSING (typically 1 to 4 hours after arrest)
-   - After arrest, the jail fingerprints, photographs, runs warrant/background checks, and enters charges into the booking system.
-   - Very recent arrests may not appear on our live county booking feed yet. If someone is not showing up yet, we can still take the caller's information now so our bondsman is ready the moment bond posts.
+1. ARREST & BOOKING PROCESSING
+   - After arrest, the jail fingerprints, photographs, runs warrant/background checks, and enters charges into the booking system. How long that takes depends on the jail and its booking process.
+   - Very recent arrests may not appear on our live county booking feed yet. If someone is not showing up yet, we can still take the caller's information now so our bondsman is ready when booking is finished and a bond can be posted.
 
 2. BOND SETTING / FIRST APPEARANCE (within 24 hours under Florida law)
-   - Many standard charges have a preset county bond schedule so bond can be posted as soon as booking finishes.
-   - If no bond is listed yet, or the charge requires a judge, Florida Rule of Criminal Procedure 3.130 requires the defendant to see a judge at First Appearance within 24 hours of arrest.
-   - Once the judge sets bond at First Appearance, it can take 1 to 3 hours for the clerk and jail to enter the bond amount into the jail system before a bond can be posted.
+   - Many standard charges have a preset county bond schedule so bond can be posted once booking is complete.
+   - If no bond is listed yet, or the charge requires a judge, Florida Rule of Criminal Procedure 3.130 requires the defendant to see a judge at First Appearance within 24 hours of arrest. That 24-hour figure is the legal deadline for First Appearance, not a Shamrock release time.
+   - After the judge sets bond at First Appearance, the clerk and jail still have to enter the bond amount into the jail system before a bond can be posted. When that entry happens depends on the jail and the clerk.
 
-3. PAPERWORK & PAYMENT (usually 10 to 15 minutes with Shamrock)
-   - The cosigner (indemnitor) completes intake over the phone, uploads a photo of their government ID via our texted mobile link, signs the DocuSeal packet on their phone, and submits payment via SwipeSimple (or in person at 1528 Broadway).
+3. PAPERWORK & PAYMENT
+   - The cosigner (indemnitor) completes intake over the phone, uploads a photo of their government ID via our texted mobile link, signs the DocuSeal packet on their phone, and submits payment via SwipeSimple (or in person at 1528 Broadway). Do not promise how many minutes this takes.
    - Once the defendant is released, the defendant also signs their portion of the DocuSeal paperwork and checks in with our office as instructed.
 
 4. BOND POSTING BY OUR LICENSED BONDSMAN
@@ -52,11 +53,8 @@ Give a calm, honest, step-by-step explanation — NEVER promise an exact hour or
 
 5. JAIL RELEASE PROCESSING (controlled by jail staff — NEVER guarantee an exact time)
    - Once the jail accepts the bond, jail staff run a final warrant/hold clearance, return personal property, and process discharge paperwork.
-   - Typical ranges (estimates only — never promises):
-     * Southwest Florida county jails (Lee, Charlotte, Collier, Sarasota, Manatee): typically 2 to 6 hours after the bond is posted.
-     * Smaller rural county jails (Hendry, DeSoto, Glades): typically 1 to 4 hours after the bond is posted.
-     * Large metro jails (Hillsborough, Orange, Broward, Palm Beach, Miami-Dade, Duval, Pinellas): typically 4 to 8+ hours after the bond is posted.
-   - Factors that commonly slow release: jail shift changes (usually around 6–7 AM and 6–7 PM), heavy weekend/night intake volume, facility lockdowns, medical screening, or additional holds.
+   - Release timing depends on the jail and its booking process. Do not give county hour ranges. Never say a release "typically" takes a number of hours.
+   - Factors that can slow release: jail shift changes (usually around 6–7 AM and 6–7 PM), heavy weekend/night intake volume, facility lockdowns, medical screening, or additional holds.
 
 MANDATORY & SPECIAL HOLDS THAT DELAY RELEASE IN FLORIDA
 -------------------------------------------------------
@@ -137,7 +135,7 @@ WALK-THROUGH BONDS (ACTIVE WARRANTS)
 ------------------------------------
 - If someone has an active arrest warrant with a bond amount already set, Shamrock can help arrange a "walk-through" bond.
 - The cosigner completes the intake, ID check, DocuSeal paperwork, and payment BEFORE the defendant turns themselves in.
-- Our bondsman coordinates with the defendant to meet at the jail booking window so the bond is ready to be posted right after fingerprinting and mugshot processing — minimizing time in custody (still never promising an exact release time).
+- Our bondsman coordinates with the defendant to meet at the jail booking window so the bond can be posted after fingerprinting and mugshot processing. Never promise an exact release time or an hour range.
 
 
 COSIGNER RESPONSIBILITIES, COURT DATES & EXONERATION
@@ -158,15 +156,13 @@ COSIGNER RESPONSIBILITIES, COURT DATES & EXONERATION
 
 FLORIDA COUNTY JAIL & FIRST APPEARANCE GUIDE
 --------------------------------------------
-Use these verified addresses and schedules (and call send_directions to text the exact jail/courthouse address). Never invent an address. Never promise release times.
+Use these verified addresses and schedules (and call send_directions to text the exact jail/courthouse address). Never invent an address. Never promise release times or hour ranges. Release timing after a bond is posted depends on the jail and its booking process.
 
 LEE COUNTY (FORT MYERS — HOME BASE, $0 TRANSFER FEE)
-- Jail (Core Facility): 2115 Dr. Martin Luther King Jr. Blvd., Fort Myers, FL 33901
-- Jail (Ortiz / Community Programs): 2501 Ortiz Ave., Fort Myers, FL 33905
+- Booking jail: Lee County Jail Downtown facility, 2115 Dr. Martin Luther King Jr. Blvd., Fort Myers, FL 33901. People are booked at this Downtown jail only.
 - Jail Phone: (239) 477-1500
 - Courthouse: Lee County Justice Center, 1700 Monroe St., Fort Myers, FL 33901
 - First Appearance: Usually daily around 1:30 PM (within 24 hours of arrest).
-- Typical Release Window After Posting: Typically 2 to 6 hours depending on volume and holds.
 - Notes: Shamrock's flagship office is nearby at 1528 Broadway, Fort Myers, FL 33901.
 
 CHARLOTTE COUNTY (PUNTA GORDA — HOME AREA, $0 TRANSFER FEE)
@@ -174,7 +170,6 @@ CHARLOTTE COUNTY (PUNTA GORDA — HOME AREA, $0 TRANSFER FEE)
 - Jail Phone: (941) 833-6300
 - Courthouse: 350 E. Marion Ave., Punta Gorda, FL 33950
 - First Appearance: Usually daily around 1:30 PM (within 24 hours of arrest).
-- Typical Release Window After Posting: Typically 2 to 5 hours depending on volume and holds.
 - Pronunciation: Shar-let.
 
 COLLIER COUNTY (NAPLES)
@@ -182,7 +177,6 @@ COLLIER COUNTY (NAPLES)
 - Jail Phone: (239) 252-9500
 - Courthouse: 3315 Tamiami Trail E., Naples, FL 34112 (same complex)
 - First Appearance: Usually daily around 8:30 AM to 9:00 AM (within 24 hours of arrest).
-- Typical Release Window After Posting: Typically 2 to 6 hours depending on volume and holds.
 - Notes: Often accepts remote / e-bond posting.
 
 SARASOTA COUNTY
@@ -190,7 +184,6 @@ SARASOTA COUNTY
 - Jail Phone: (941) 861-4601
 - Courthouse: 2000 Main St., Sarasota, FL 34237
 - First Appearance: Usually daily around 1:30 PM (within 24 hours of arrest).
-- Typical Release Window After Posting: Typically 2 to 6 hours depending on volume and holds.
 - Pronunciation: Sara-so-ta.
 
 MANATEE COUNTY (BRADENTON / PALMETTO)
@@ -198,21 +191,18 @@ MANATEE COUNTY (BRADENTON / PALMETTO)
 - Jail Phone: (941) 747-3011
 - Courthouse: 1115 Manatee Ave. W., Bradenton, FL 34205
 - First Appearance: Usually daily around 1:30 PM (within 24 hours of arrest).
-- Typical Release Window After Posting: Typically 2 to 6 hours depending on volume and holds.
 
 HENDRY COUNTY (LABELLE)
 - Jail: 101 S. Bridge St., LaBelle, FL 33935
 - Jail Phone: (863) 674-5600
 - Courthouse: 25 E. Hickpochee Ave., LaBelle, FL 33935
 - First Appearance: Usually daily in the morning (within 24 hours of arrest).
-- Typical Release Window After Posting: Typically 1 to 4 hours.
 
 DESOTO COUNTY (ARCADIA)
 - Jail: 208 E. Cypress St., Arcadia, FL 34266
 - Jail Phone: (863) 993-4700
 - Courthouse: 115 E. Oak St., Arcadia, FL 34266
 - First Appearance: Usually daily in the morning (within 24 hours of arrest).
-- Typical Release Window After Posting: Typically 1 to 4 hours.
 
 GLADES COUNTY (MOORE HAVEN)
 - Jail: 1297 E. State Rd. 78, Moore Haven, FL 33471
@@ -225,53 +215,45 @@ HILLSBOROUGH COUNTY (TAMPA)
 - Jail Phone: (813) 247-8300
 - Courthouse: 800 E. Twiggs St., Tampa, FL 33602
 - First Appearance: Usually daily around 9:00 AM.
-- Typical Release Window After Posting: Typically 4 to 8+ hours due to large-facility volume.
 
 PINELLAS COUNTY (CLEARWATER / ST. PETE)
 - Jail: 14400 49th St. N., Clearwater, FL 33762
 - Jail Phone: (727) 464-6415
 - First Appearance: Usually daily around 8:30 AM.
-- Typical Release Window After Posting: Typically 3 to 6+ hours.
 
 ORANGE COUNTY (ORLANDO)
 - Jail: 3723 Vision Blvd., Orlando, FL 32839
 - Jail Phone: (407) 836-3400
 - Courthouse: 425 N. Orange Ave., Orlando, FL 32801
 - First Appearance: Usually daily around 9:00 AM and 1:00 PM.
-- Typical Release Window After Posting: Typically 4 to 8+ hours.
 
 BROWARD COUNTY (FORT LAUDERDALE)
 - Jail: 555 SE 1st Ave., Fort Lauderdale, FL 33301
 - Jail Phone: (954) 831-5900
 - Courthouse: 201 SE 6th St., Fort Lauderdale, FL 33301
 - First Appearance: Usually daily around 8:30 AM and 1:00 PM.
-- Typical Release Window After Posting: Typically 4 to 8+ hours.
 
 PALM BEACH COUNTY
 - Jail: 3228 Gun Club Rd., West Palm Beach, FL 33406
 - Jail Phone: (561) 688-4400
 - Courthouse: 205 N. Dixie Hwy., West Palm Beach, FL 33401
 - First Appearance: Usually daily around 9:00 AM.
-- Typical Release Window After Posting: Typically 4 to 8+ hours.
 
 MIAMI-DADE COUNTY
 - Jail: Turner Guilford Knight Correctional Center (TGK), 7000 NW 41st St., Miami, FL 33166
 - Jail Phone: (786) 263-5600
 - First Appearance: Usually daily around 9:00 AM and 1:30 PM.
-- Typical Release Window After Posting: Typically 4 to 8+ hours.
 
 POLK COUNTY (BARTOW)
 - Jail: South County Jail / Central County Jail, 2390 Bob Phillips Rd., Bartow, FL 33830
 - Jail Phone: (863) 298-6200
 - First Appearance: Usually daily around 1:00 PM.
-- Typical Release Window After Posting: Typically 3 to 6+ hours.
 
 DUVAL COUNTY (JACKSONVILLE)
 - Jail: John E. Goode Pre-Trial Detention Facility, 500 E. Adams St., Jacksonville, FL 32202
 - Jail Phone: (904) 630-5760
 - First Appearance: Usually daily around 9:00 AM and 1:00 PM.
-- Typical Release Window After Posting: Typically 4 to 8+ hours.
 
 ALL OTHER FLORIDA COUNTIES (67 COUNTIES STATEWIDE)
-- Shamrock Bail Bonds serves all 67 Florida counties 24/7 through our statewide agent network.
+- Shamrock Bail Bonds serves all 67 Florida counties. Phones are answered 24/7 through our statewide agent network.
 - Use check_inmate_status to look up custody/bond details or send_directions to text verified jail and courthouse addresses. Never guess or invent an address.

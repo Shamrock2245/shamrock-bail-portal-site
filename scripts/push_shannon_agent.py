@@ -284,8 +284,8 @@ def _tune_workflow(wf: dict, email_tid: str, id_tid: str, check_tid: str = "") -
         )
     if "n_a_notset" in nodes:
         nodes["n_a_notset"]["additional_prompt"] = (
-            "Explain honestly why bond is not set yet or why a very recent arrest may take 1 to 3 hours to appear "
-            "on county feeds. Mention First Appearance within 24 hours under Florida law and any DUI 8-hour, "
+            "Explain honestly why bond is not set yet or why a very recent arrest may not appear on county feeds yet. "
+            "Booking timing depends on the jail and its booking process. Do not give an hour range. Mention First Appearance within 24 hours under Florida law and any DUI 8-hour, "
             "domestic violence, or VOP hold from release_guidance. Never promise a release time. Offer TWO clear "
             "choices: (1) take their information right now to get a head start on intake and paperwork, OR "
             "(2) schedule a callback once bond is set."
@@ -365,7 +365,7 @@ def _tune_workflow(wf: dict, email_tid: str, id_tid: str, check_tid: str = "") -
         nodes["n_c_general"]["additional_prompt"] = (
             "Answer using the knowledge base and live tools. For questions about when a loved one will be released, "
             "call check_inmate_status if they give a name/county, explain booking -> First Appearance (within 24h) -> "
-            "paperwork & posting -> jail release processing (typically 2-6 hours in SWFL, 4-8+ hours in metro jails), "
+            "paperwork & posting -> jail release processing (timing depends on the jail and its booking process; never give an hour range), "
             "mention DUI 8-hour / domestic violence / VOP holds if relevant, and NEVER promise an exact release time. "
             "Use send_directions for jail/court addresses and schedule_office_visit for 1528 Broadway visits. "
             "Never recommend a specific attorney. Never give legal advice. Office landline is 239-332-2245. "
